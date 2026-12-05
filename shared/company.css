@@ -572,3 +572,13 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
   .hm-chip:hover .hm-die { transform: none; }
   .hm-chip:hover b { transform: none; }
 }
+
+/* Home: the Breeze demo, a phone-shaped film beside a few words */
+.hm-demo-in { display: grid; gap: 28px; align-items: center; }
+.hm-demo-copy h2 { font: 700 clamp(26px, 4vw, 38px)/1.15 var(--co-sans); letter-spacing: -.02em; margin: 6px 0 12px; }
+.hm-demo-copy p { color: var(--co-ink2); max-width: 46ch; }
+.hm-demo-copy .co-btns { margin-top: 20px; }
+.hm-demo-phone { justify-self: center; width: min(300px, 78vw); padding: 8px; border-radius: 36px; background: var(--co-ink); box-shadow: 0 24px 60px rgba(11, 13, 18, .22); }
+.hm-demo-phone video { display: block; width: 100%; height: auto; aspect-ratio: 590 / 1280; border-radius: 28px; background: #EFE9DF; object-fit: cover; }
+@media (min-width: 760px) { .hm-demo-in { grid-template-columns: 1fr auto; gap: 56px; } }
+@media (prefers-reduced-motion: reduce) { .hm-demo-phone video { animation: none; } }
