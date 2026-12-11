@@ -107,11 +107,7 @@
          <img src="/img/breeze/hero-screen.png" width="1170" height="2532" alt="…">
          or a muted, looping <video> of the same shape. -->
     <div class="bz-phone bz-phone--hero">
-      <div class="bz-shot-empty">
-        <img src="/img/breeze/breeze-icon-192.png" width="72" height="72" alt="">
-        <b>Breeze</b>
-        <span>App preview coming soon</span>
-      </div>
+      <video src="/img/breeze/demo.mp4" poster="/img/breeze/demo-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Breeze on a phone: Michael asks how to train shoulders with dumbbells, and Breeze shows the seated dumbbell press and the muscles it works, then changes his session to legs, swaps his dinner for spaghetti, shows his week and progress, and finds a training partner at his gym."></video>
     </div>
     <p class="bz-note" aria-hidden="true">opening soon</p>
   </div>
@@ -149,30 +145,39 @@
 </div></section>
 
 <!-- ══ App preview ═══════════════════════════════════════════════════════════
-     APP PREVIEW PLACEHOLDERS. For each phone, replace the .bz-shot-empty block
-     with a screenshot (1170x2532 PNG or WebP in public/img/breeze/):
-       <img src="/img/breeze/preview-coach.png" width="1170" height="2532" loading="lazy" decoding="async" alt="…">
-     or a short demo video:
-       <video src="/img/breeze/demo.mp4" poster="/img/breeze/demo-poster.jpg" muted loop playsinline controls></video> -->
+     The same five shots as the App Store and Google Play listings (Dec 2026),
+     as 720x1560 WebP in public/img/breeze/shot-*.webp. -->
 <section id="preview" class="bz-sec bz-sec--tint" aria-labelledby="preview-title"><div class="bz-wrap">
   <header class="bz-head">
     <p class="bz-kicker">Inside the app</p>
     <h2 id="preview-title">A first look at Breeze.</h2>
-    <p class="bz-sub">Screenshots and a short demo will be here before launch.</p>
   </header>
 
   <div class="bz-shots" role="list">
     <figure class="bz-shot" role="listitem">
-      <div class="bz-phone"><div class="bz-shot-empty"><b>Coach chat</b><span>Screenshot coming soon</span></div></div>
-      <figcaption><b>Coach</b>Ask for a plan and get one.</figcaption>
+      <div class="bz-phone"><img src="/img/breeze/shot-ask.webp" width="720" height="1560" loading="lazy" decoding="async"
+           alt="Breeze answering a question about shoulder training with dumbbells, showing the seated dumbbell shoulder press"></div>
+      <figcaption><b>Ask</b>Say what you need and Breeze answers, with the move in front of you.</figcaption>
     </figure>
     <figure class="bz-shot" role="listitem">
-      <div class="bz-phone"><div class="bz-shot-empty"><b>Today&rsquo;s workout</b><span>Screenshot coming soon</span></div></div>
-      <figcaption><b>Workout</b>Your routine for the day.</figcaption>
+      <div class="bz-phone"><img src="/img/breeze/shot-move.webp" width="720" height="1560" loading="lazy" decoding="async"
+           alt="The seated dumbbell shoulder press with a painted figure marking the shoulder muscles it works"></div>
+      <figcaption><b>Every move</b>Each move shows the muscles it works and how to do it.</figcaption>
     </figure>
     <figure class="bz-shot" role="listitem">
-      <div class="bz-phone"><div class="bz-shot-empty"><b>Progress</b><span>Screenshot coming soon</span></div></div>
-      <figcaption><b>Progress</b>History and goals in one place.</figcaption>
+      <div class="bz-phone"><img src="/img/breeze/shot-food.webp" width="720" height="1560" loading="lazy" decoding="async"
+           alt="Breeze swapping dinner for a red lentil and mushroom bolognese, with today’s training and meals below"></div>
+      <figcaption><b>Food</b>Change a meal by saying so, and the day still adds up.</figcaption>
+    </figure>
+    <figure class="bz-shot" role="listitem">
+      <div class="bz-phone"><img src="/img/breeze/shot-week.webp" width="720" height="1560" loading="lazy" decoding="async"
+           alt="A weekly routine of five training days, with the leg day’s moves, sets and reps listed"></div>
+      <figcaption><b>Your week</b>Five days of training, rest days included.</figcaption>
+    </figure>
+    <figure class="bz-shot" role="listitem">
+      <div class="bz-phone"><img src="/img/breeze/shot-progress.webp" width="720" height="1560" loading="lazy" decoding="async"
+           alt="A progress screen with a lifting chart, Breeze’s honest read of how the person is doing, and a weight trend"></div>
+      <figcaption><b>Progress</b>What you lift, where it is heading, and an honest read on it.</figcaption>
     </figure>
   </div>
 </div></section>
