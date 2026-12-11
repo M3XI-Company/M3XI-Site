@@ -111,7 +111,7 @@
 .co .hm-hero h1 { font-size: clamp(44px, 9vw, 84px); line-height: 1; }
 .hm-hero .co-btns { margin-top: 30px; }
 /* What M3XI is, in one sentence, under the slogan. */
-.hm-hero-lede { max-width: 34em; margin-top: 26px; font-size: clamp(16.5px, 1.6vw, 19px); line-height: 1.55; color: #C3CAD8; text-wrap: pretty; }
+.co .hm-hero-lede { max-width: 34em; margin-top: 24px; font-size: clamp(16.5px, 1.6vw, 19px); line-height: 1.55; color: #C3CAD8; text-wrap: pretty; }
 @media (min-width: 900px) {
   .hm-hero { padding: 96px 0; }
   .hm-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; }
@@ -481,16 +481,19 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
 .m3-co .btn-ghost::after { content: ''; position: absolute; top: 6px; left: 7px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .5; }
 .m3-co .btn-ghost:hover { --pin: #1D4ED8; border-color: #1D4ED8; box-shadow: 0 0 0 4px rgba(29, 78, 216, .16); transform: translateY(-1px); }
 
-/* The label at the foot of a card ("Join the waitlist", "View profile"): a small chip that powers on with its card */
+/* The link at the foot of a card ("Join the waitlist", "View profile", "Safety"):
+   plain blue text with an arrow. The pin-edged chip is kept for real buttons
+   (.co-btn), so it still means "this is the main thing to press". */
 .co-more, .co-person .co-more, .co-product .co-more {
-  --pin: var(--co-ink);
-  position: relative; display: inline-flex; align-items: center; align-self: flex-start; min-height: 34px; margin: auto 0 0 8px; padding: 0 14px;
-  background: #fff; color: var(--co-ink); border: 1.5px solid var(--co-ink); border-radius: 4px;
-  font: 600 11.5px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0;
+  background: none; border: 0; color: var(--co-accent);
+  font: 600 15px/1.3 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-transform: none; text-decoration: none;
 }
-.co-more::before { content: ''; position: absolute; top: 6px; bottom: 6px; left: -8px; right: -8px; pointer-events: none; background: repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) left / 6px 100% no-repeat, repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) right / 6px 100% no-repeat; }
-.co-product:hover .co-more, .co-person:hover .co-more { --pin: var(--co-accent); background: var(--co-accent); border-color: var(--co-accent); color: #fff; }
+.co-more::before { content: none; }
+.co-more::after { content: '\2192'; margin-left: 6px; transition: transform .15s ease; }
+a.co-more:hover, .co-product:hover .co-more, .co-person:hover .co-more { text-decoration: underline; text-underline-offset: 4px; }
+a.co-more:hover::after, .co-product:hover .co-more::after, .co-person:hover .co-more::after { transform: translateX(3px); }
+.co-product .co-more { padding-top: 0; }
 .co-product > p { margin-bottom: 24px; }
 .co-person-txt > p:last-of-type { margin-bottom: 16px; }
 
@@ -607,5 +610,3 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
 .hm-commit-ic .cm-ico { width: 22px; height: 22px; }
 .co .hm-commit h3 { font-size: 18px; }
 .hm-commit p { flex: 1; font-size: 15.5px; line-height: 1.6; color: var(--co-ink2); }
-.hm-commit .co-more { margin-top: 6px; text-decoration: none; }
-.hm-commit .co-more:hover { text-decoration: underline; text-underline-offset: 3px; }

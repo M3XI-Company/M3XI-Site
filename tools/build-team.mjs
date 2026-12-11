@@ -66,7 +66,7 @@ function page({ title, description, path, section, body }) {
 <body class="co">
 <a class="co-skip" href="#main">Skip to the page</a>
 
-${header({ path, section, cta: "breeze" })}
+${header({ path, section, cta: "company" })}
 
 <main id="main" tabindex="-1">
 ${body}
