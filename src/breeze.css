@@ -57,7 +57,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adj
 }
 .bz-skip:focus { top: 12px; }
 
-.bz-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+/* The site column: 16px gutter on a phone (as the header and footer), 24px above. */
+.bz-wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 721px) { .bz-wrap { padding: 0 24px; } }
 .bz-sec { padding: 56px 0; }
 .bz-sec--tint { background: var(--bz-tint); border-top: 1px solid var(--bz-line); border-bottom: 1px solid var(--bz-line); }
 

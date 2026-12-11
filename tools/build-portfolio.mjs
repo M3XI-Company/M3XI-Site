@@ -69,7 +69,7 @@ function page({ title, description, path, body, scripts = "" }) {
 <body class="co">
 <a class="co-skip" href="#main">Skip to the page</a>
 
-${header({ path, section: "/team/", cta: "breeze" })}
+${header({ path, section: "/team/", cta: "company" })}
 
 <nav class="bk-nav" aria-label="Michael's portfolio"><div class="co-wrap bk-nav-in">
   <a class="bk-nav-name" href="/michael/" style="text-decoration:none">Michael Gbeleyi</a>

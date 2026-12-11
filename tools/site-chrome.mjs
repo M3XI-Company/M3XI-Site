@@ -11,7 +11,9 @@
  *
  * Nav: Products (Software products: Breeze, CallMe; then CallMe's Create and
  * Events), Team, Careers, Help. The logo is the way home (the M3XI homepage). The button on the right is "Get CallMe" on
- * CallMe's pages and "Join the waitlist" (Breeze) everywhere else.
+ * CallMe's pages, "Join the waitlist" on Breeze's, and "Our products" on the
+ * company pages (home, team, careers, contact, legal), which speak for both
+ * products and so favour neither.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -21,7 +23,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // path: the page's own URL. cta: which button the header carries.
 export const PAGES = {
-  "index.html": { path: "/", cta: "breeze" },
+  "index.html": { path: "/", cta: "company" },
   "breeze/index.html": { path: "/breeze/", cta: "breeze" },
   "callme/index.html": { path: "/callme/", cta: "callme" },
   "design/index.html": { path: "/design/", cta: "callme" },
@@ -30,12 +32,12 @@ export const PAGES = {
   "j/index.html": { path: "/j/", cta: "callme" },
   "questions/index.html": { path: "/questions/", cta: "callme" },
   "safety/index.html": { path: "/safety/", cta: "callme" },
-  "delete-account/index.html": { path: "/delete-account/", cta: "breeze" },
-  "child-safety/index.html": { path: "/child-safety/", cta: "breeze" },
-  "privacy/index.html": { path: "/privacy/", cta: "breeze" },
-  "terms/index.html": { path: "/terms/", cta: "breeze" },
-  "contact/index.html": { path: "/contact/", cta: "breeze" },
-  "jobs/index.html": { path: "/jobs/", cta: "breeze" },
+  "delete-account/index.html": { path: "/delete-account/", cta: "company" },
+  "child-safety/index.html": { path: "/child-safety/", cta: "company" },
+  "privacy/index.html": { path: "/privacy/", cta: "company" },
+  "terms/index.html": { path: "/terms/", cta: "company" },
+  "contact/index.html": { path: "/contact/", cta: "company" },
+  "jobs/index.html": { path: "/jobs/", cta: "company" },
 };
 
 const PRODUCTS = ["/breeze/", "/callme/", "/design/", "/events/", "/e/", "/j/"];
@@ -43,15 +45,20 @@ const HELP = ["/questions/", "/safety/", "/contact/"];
 
 const cur = (href, path) => (href === path ? ' aria-current="page"' : "");
 
-export function header({ path, cta = "breeze", section }) {
+export function header({ path, cta = "company", section }) {
   // `section` lets a generated page (a team profile) light up a top-level entry
   // that is not its own URL.
   const here = section || path;
   const inProducts = PRODUCTS.includes(here);
   const inHelp = HELP.includes(here);
+  // The company button wears Breeze's blue (m3-get--breeze) because that is
+  // the M3XI brand blue; the class also keeps site-chrome.js from pointing it
+  // at the App Store on an iPhone.
   const button = cta === "callme"
     ? '<a class="m3-get" href="https://play.google.com/store/apps/details?id=com.m3xi.callme" rel="noopener">Get CallMe</a>'
-    : '<a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>';
+    : cta === "breeze"
+      ? '<a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>'
+      : '<a class="m3-get m3-get--breeze" href="/#products">Our products</a>';
   return `<header class="m3-head"><div class="m3-bar">
   <a class="m3-brand" href="/"><img src="/M.png" alt="" width="30" height="30"> M3XI <span class="m3-jp" aria-hidden="true">三X一</span></a>
   <nav class="m3-nav" aria-label="Main">

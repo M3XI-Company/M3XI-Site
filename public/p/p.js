@@ -34,12 +34,12 @@
   var $foot = document.getElementById('foot');
   var $get = document.getElementById('get');
 
-  // CallMe is not on the App Store yet, so an iPhone is not sent to Google
-  // Play. "Open CallMe" stays: it works wherever the app is installed.
+  // An iPhone is sent to the App Store pre-order rather than Google Play.
+  // "Open CallMe" stays: it works wherever the app is installed.
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   // style, not `hidden`: .btn sets display, which beats the hidden attribute.
-  if (isIOS && $get) $get.style.display = 'none';
+  if (isIOS && $get) $get.href = 'https://apps.apple.com/app/id6811338775';
 
   if (!code) {
     $head.textContent = 'That is not a CallMe code';

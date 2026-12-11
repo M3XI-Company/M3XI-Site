@@ -7,7 +7,8 @@
  * the footer's year. Bundled by Vite from every root page (no inline script),
  * so it runs under `script-src 'self'`.
  *
- * STORE BADGES. CallMe is on Google Play; on the App Store it is a PRE-ORDER.
+ * STORE BADGES. CallMe is on Google Play; on the App Store it is a PRE-ORDER
+ * (listing public since Dec 2026, Apple shows it as expected 20 Dec 2026).
  * Every App Store badge on the site follows the ONE object below:
  *
  *   live: false  every [data-store="appstore"] says "Pre-order on the App
@@ -38,7 +39,7 @@
  * here (see the end of this file): a missing -720.webp falls back to the PNG,
  * and a missing PNG shows "Screenshot on its way" instead of a broken image.
  */
-window.M3XI_APPSTORE = { live: false, preorderUrl: '', url: 'https://apps.apple.com/app/id6811338775' };
+window.M3XI_APPSTORE = { live: false, preorderUrl: 'https://apps.apple.com/app/id6811338775', url: 'https://apps.apple.com/app/id6811338775' };
 
 var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
 
