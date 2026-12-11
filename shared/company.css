@@ -42,8 +42,10 @@
 }
 .co-skip:focus { top: 12px; }
 
-.co-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 760px) { .co-wrap { padding: 0 24px; } }
+/* One column for the whole site: 1100px wide with a 24px gutter (16px on a
+   phone), the same as the header, the footer and every product page's .wrap. */
+.co-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 720px) { .co-wrap { padding: 0 16px; } }
 
 .co h1, .co h2, .co h3 { margin: 0; font-family: var(--co-sans); color: var(--co-ink); text-wrap: balance; }
 .co h1 { font-size: clamp(36px, 6.4vw, 64px); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; }
@@ -63,6 +65,7 @@
 .co-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--co-line); }
 .co-sec-head p { font-size: 14.5px; color: var(--co-ink2); }
 @media (min-width: 760px) { .co-hero { padding: 72px 0 16px; } .co-sec { padding: 56px 0; } }
+@media (min-width: 1024px) { .co-sec { padding: 72px 0; } }
 
 .co-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
@@ -107,6 +110,8 @@
 .hm-hero-grid { display: grid; gap: 12px; align-items: center; }
 .co .hm-hero h1 { font-size: clamp(44px, 9vw, 84px); line-height: 1; }
 .hm-hero .co-btns { margin-top: 30px; }
+/* What M3XI is, in one sentence, under the slogan. */
+.hm-hero-lede { max-width: 34em; margin-top: 26px; font-size: clamp(16.5px, 1.6vw, 19px); line-height: 1.55; color: #C3CAD8; text-wrap: pretty; }
 @media (min-width: 900px) {
   .hm-hero { padding: 96px 0; }
   .hm-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; }
@@ -151,10 +156,11 @@ a.hm-chip:hover img { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(96, 144, 255, .
 .hm-three p { margin-top: 8px; font-size: 17px; color: var(--co-ink2); }
 
 /* The closing band: black, with the network behind it. */
-.hm-close-in { display: grid; gap: 24px; padding: 56px 0; }
+/* padding-block, not padding: .co-wrap's side gutter must survive. */
+.hm-close-in { display: grid; gap: 24px; padding-block: 56px; }
 .co .hm-close h2 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -.03em; }
 .hm-close p { margin-top: 12px; max-width: 52ch; font-size: 17px; color: #B6BECC; }
-@media (min-width: 820px) { .hm-close-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 80px 0; } }
+@media (min-width: 820px) { .hm-close-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-block: 80px; } }
 
 /* ── A portrait, or a monogram until there is one ────────────────────────── */
 
@@ -572,3 +578,24 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
   .hm-chip:hover .hm-die { transform: none; }
   .hm-chip:hover b { transform: none; }
 }
+
+/* ── Homepage: our commitments ──
+   Four promises, each linking to the page that says it in full. Laid out on
+   the same 4/2/1 rhythm as the rest of the site's grids; the icon sits on a
+   small square pad, the board motif at its quietest. */
+.hm-commit { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .hm-commit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1024px) { .hm-commit { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+.hm-commit li {
+  display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  border: 1px solid var(--co-line); border-radius: 8px; background: #fff;
+}
+.hm-commit-ic {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px;
+  border: 1px solid rgba(29, 78, 216, .28); border-radius: 6px; background: #F1F5FF; color: var(--co-accent);
+}
+.hm-commit-ic .cm-ico { width: 22px; height: 22px; }
+.co .hm-commit h3 { font-size: 18px; }
+.hm-commit p { flex: 1; font-size: 15.5px; line-height: 1.6; color: var(--co-ink2); }
+.hm-commit .co-more { margin-top: 6px; text-decoration: none; }
+.hm-commit .co-more:hover { text-decoration: underline; text-underline-offset: 3px; }
