@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advertise on CallMe — M3XI</title>
+<meta name="description" content="Ask to place an advert in CallMe's Inbox. A person on our team reads every request and every advert, and may decline any of them. No tracking, no targeting." />
+<link rel="canonical" href="https://www.m3xi.com/advertise/" />
+<link rel="icon" type="image/png" href="/M.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  m3xi.com/advertise: a business asks to advertise in CallMe's Inbox (CallMe migration 0221).
+  A hand-written page in public/, like /appeal: no build step, no cookies, no analytics.
+
+  It talks to ONE address, the ad-request edge function in the CallMe repo
+  (supabase/functions/ad-request): GET for the list of what we do not advertise (that list lives
+  only there, rules.ts REFUSED_CATEGORIES, and is never copied here), POST for the request.
+  ad-request accepts POSTs only from https://www.m3xi.com and https://m3xi.com (and the dev
+  server, localhost:5175).
+
+  NOT LIVE until: 0221 is applied, ad-request is deployed (--no-verify-jwt), and this page is
+  pushed. Nothing on the site links here yet; add a link (Contact, the footer) when it is live.
+-->
+<style>
+:root{
+  --panel:#FBF6EC; --ink:#19150F; --ink2:#605747; --blue:#2B4257; --gold:#B6892F;
+  --line:rgba(25,21,15,.14); --callme:#B7566B; --callme2:#9C4357; --danger:#B3402A; --ok:#2E7D4F;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.62;
+  -webkit-font-smoothing:antialiased;background-color:#EFE7D6;
+  background-image:linear-gradient(rgba(43,66,87,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,66,87,.045) 1px,transparent 1px),
+    radial-gradient(1200px 700px at 80% -8%,rgba(255,253,247,.9),transparent 60%);
+  background-size:30px 30px,30px 30px,100% 100%}
+a{color:var(--blue)}
+.jp{font-family:'Noto Serif JP',serif;color:var(--ink2)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:2}
+header.site{border-bottom:1px solid var(--line);background:rgba(241,234,221,.82)}
+.nav{display:flex;align-items:center;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:600;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand .jp{font-size:13px}
+.wrap{max-width:720px;margin:0 auto;padding:44px 22px 64px}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5vw,48px);line-height:1.08;font-weight:600;margin:0;letter-spacing:-.012em}
+h1 i{color:var(--callme);font-weight:500}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 10px;font-weight:600}
+.lede{font-size:17px;color:#3c382f;max-width:60ch;margin:16px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--callme);border-radius:22px;padding:clamp(22px,4vw,36px);margin-top:28px;box-shadow:0 30px 60px -50px rgba(43,66,87,.5)}
+.how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:22px;font-size:14.5px;color:#46412f}
+.how h2{font-size:18px;margin-bottom:6px}
+.how ol,.how ul{margin:6px 0 0;padding-left:20px}
+.how li{margin-bottom:6px}
+.refused li{margin-bottom:4px}
+label{display:block;font-weight:600;font-size:14.5px;margin:18px 0 6px}
+label small{font-weight:400;color:var(--ink2)}
+input[type=text],input[type=email],input[type=url],input[type=date],textarea{width:100%;font:16px 'Inter',sans-serif;color:var(--ink);background:#FFFEFA;
+  border:1.5px solid #2A2320;border-radius:10px;padding:12px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--callme);box-shadow:0 0 0 3px rgba(183,86,107,.18)}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.count{font-size:12.5px;color:var(--ink2);text-align:right;margin-top:4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#46412f;margin-top:20px}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--callme);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--callme2);
+  background:var(--callme);color:#fff;font:600 16px 'Inter',sans-serif;cursor:pointer;margin-top:22px;width:100%}
+.btn:hover{background:var(--callme2)}
+.btn[disabled]{opacity:.6;cursor:default}
+.msg{border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px}
+.msg.bad{background:#FBEDE8;border:1px solid rgba(179,64,42,.35);color:#6b2a1d}
+.msg.good{background:#EAF4EC;border:1px solid rgba(46,125,79,.35);color:#1f4d33}
+.alt{font-size:14px;color:var(--ink2);margin-top:18px}
+[hidden]{display:none!important}
+footer.site{border-top:1px solid var(--line);padding:26px 24px;color:var(--ink2);font-size:13px;text-align:center;background:rgba(246,240,227,.6)}
+footer.site a{margin:0 8px;color:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="site"><div class="nav">
+  <a class="brand" href="/"><img src="/M.png" alt="" /> M3XI <span class="jp">三X一</span></a>
+</div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <p class="eyebrow">CallMe for organisations</p>
+  <h1>Advertise on <i>CallMe.</i></h1>
+  <p class="lede">CallMe's Inbox carries a small number of adverts from organisations. Every request, and every advert, is read by a person on our team before anything shows. We may decline any of them.</p>
+
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol>
+      <li>Tell us who you are and what you would like to advertise, using the form below.</li>
+      <li>A person on our team reads your request. If it is not right for CallMe, we decline it, and we may not always say why.</li>
+      <li>If we can run it, we reply by email with dates and terms, and agree the advert with you: your organisation's name, a short title, one or two lines, one picture if you like, and one link to your website.</li>
+      <li>We check the finished advert again before it goes live, and we can pause or end any advert at any time.</li>
+    </ol>
+  </section>
+
+  <section class="how" aria-labelledby="look-h">
+    <h2 id="look-h">What an advert on CallMe is like</h2>
+    <ul>
+      <li>It is always labelled <b>Advert</b>, with your organisation's name, and it never looks like a message from a person.</li>
+      <li>It shows in the Inbox of members aged 18 and over. Members with CallMe Premium see no adverts.</li>
+      <li>No targeting. We do not choose who sees an advert from anything about them or anything they do in CallMe. Everyone who can see adverts is shown the same ones.</li>
+      <li>No tracking. CallMe has no advertising tools from other companies. Your picture is shown from our own servers, so your site does not learn who saw your advert.</li>
+      <li>We count only how many times each advert was shown and tapped each day, and we can share those totals with you. Nothing about who saw it.</li>
+      <li>A tap opens your website in the member's browser, after CallMe shows them where it goes.</li>
+      <li>Members can hide any advert, or report it to us.</li>
+    </ul>
+  </section>
+
+  <section class="how refused" aria-labelledby="refused-h">
+    <h2 id="refused-h">What we do not advertise</h2>
+    <p id="refused-note" style="margin:0 0 6px">Loading the list&hellip;</p>
+    <ul id="refused" aria-live="polite"></ul>
+    <p style="margin:10px 0 0">This list is where we start. A person may also decline anything else that is not right for CallMe.</p>
+  </section>
+
+  <section class="card" aria-labelledby="form-h">
+    <h2 id="form-h">Your request</h2>
+    <form id="form" novalidate>
+      <label for="org">Organisation</label>
+      <input id="org" type="text" autocomplete="organization" maxlength="120" required />
+
+      <label for="contact">Your name</label>
+      <input id="contact" type="text" autocomplete="name" maxlength="120" required />
+
+      <label for="email">Work email <small>— we reply here</small></label>
+      <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourorganisation.com" required />
+
+      <label for="website">Website <small>— starting with https://</small></label>
+      <input id="website" type="url" inputmode="url" autocomplete="url" maxlength="500" placeholder="https://" required />
+
+      <label for="what">What you would like to advertise</label>
+      <textarea id="what" maxlength="1000" placeholder="What it is, who it is for, and what you would like the advert to say." required></textarea>
+      <div class="count"><span id="count">0</span> / 1,000</div>
+
+      <div class="row2">
+        <div>
+          <label for="start">From <small>— optional</small></label>
+          <input id="start" type="date" />
+        </div>
+        <div>
+          <label for="end">Until <small>— optional</small></label>
+          <input id="end" type="date" />
+        </div>
+      </div>
+
+      <!-- Left empty by people; filled in by bots. -->
+      <div class="hp" aria-hidden="true">
+        <label for="company_url">Leave this empty</label>
+        <input id="company_url" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label class="check"><input id="not_refused" type="checkbox" required /> <span>What I would like to advertise is not on the list of things CallMe does not advertise.</span></label>
+      <label class="check"><input id="consent" type="checkbox" required /> <span>M3XI may keep what I have sent and reply to me about it, as described under &ldquo;What we keep&rdquo; below.</span></label>
+
+      <button class="btn" id="send" type="submit">Send my request</button>
+      <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    </form>
+    <p class="alt">Rather email? Write to <a href="mailto:support@m3xi.com?subject=Advertising%20on%20CallMe">support@m3xi.com</a>.</p>
+  </section>
+
+  <section class="how" aria-labelledby="keep-h">
+    <h2 id="keep-h">What we keep</h2>
+    <ul>
+      <li>What you type in this form, so a person can read it and reply to you. Nothing else about you, and no cookies.</li>
+      <li>To slow down repeated sending, your connection's address is turned into a one-way code that cannot be turned back, and kept for a day at most. The address itself is never stored.</li>
+      <li>Your request is not shared with anyone outside M3XI and is not used for anything else.</li>
+      <li>We delete it within 12 months of our answer. To have it deleted sooner, email <a href="mailto:support@m3xi.com">support@m3xi.com</a>.</li>
+    </ul>
+    <p style="margin:10px 0 0">More in our <a href="/privacy/">privacy policy</a>.</p>
+  </section>
+</main>
+
+<footer class="site">M3XI <span class="jp">三X一</span> · <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></footer>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://cwjspmhgspiavyzrtosl.supabase.co/functions/v1/ad-request';
+  var openedAt = Date.now();
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The list of what we do not advertise: from ad-request, never copied here.
+  fetch(ENDPOINT, { method: 'GET' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var list = (d && Array.isArray(d.refused)) ? d.refused : [];
+      if (!list.length) throw new Error('empty');
+      var ul = $('refused');
+      list.forEach(function (c) {
+        if (!c || typeof c.label !== 'string') return;
+        var li = document.createElement('li');
+        li.textContent = c.label;
+        ul.appendChild(li);
+      });
+      $('refused-note').hidden = true;
+    })
+    .catch(function () {
+      $('refused-note').textContent = 'We could not load the list just now. Please reload the page, or email support@m3xi.com before you send a request.';
+    });
+
+  $('what').addEventListener('input', function () { $('count').textContent = $('what').value.length.toLocaleString(); });
+
+  function show(kind, text) { var m = $('msg'); m.className = 'msg ' + kind; m.textContent = text; m.hidden = false; }
+  function hide() { $('msg').hidden = true; }
+  var FIELDS = { org_name: 'org', contact_name: 'contact', email: 'email', website: 'website', what: 'what',
+    start_date: 'start', end_date: 'end', consent: 'consent', not_refused: 'not_refused' };
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = {
+      org_name: $('org').value.trim(),
+      contact_name: $('contact').value.trim(),
+      email: $('email').value.trim(),
+      website: $('website').value.trim(),
+      what: $('what').value.trim(),
+      start_date: $('start').value || null,
+      end_date: $('end').value || null,
+      consent: $('consent').checked,
+      not_refused: $('not_refused').checked,
+      company_url: $('company_url').value,
+      elapsed_ms: Date.now() - openedAt
+    };
+    if (body.org_name.length < 2) { $('org').focus(); return show('bad', 'Please enter your organisation’s name.'); }
+    if (body.contact_name.length < 2) { $('contact').focus(); return show('bad', 'Please enter your name.'); }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) { $('email').focus(); return show('bad', 'Please enter a work email address we can reply to.'); }
+    if (!/^https:\/\/[^\s]+\.[^\s]+$/i.test(body.website)) { $('website').focus(); return show('bad', 'Please enter your website, starting with https://'); }
+    if (body.what.length < 20) { $('what').focus(); return show('bad', 'Please tell us what you would like to advertise, in at least 20 characters.'); }
+    if (!body.not_refused) { $('not_refused').focus(); return show('bad', 'Please tick the box to say it is not on the list we do not advertise.'); }
+    if (!body.consent) { $('consent').focus(); return show('bad', 'Please tick the box to say we may keep your request and reply to you.'); }
+
+    $('send').disabled = true; $('send').textContent = 'Sending…'; hide();
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (d && d.ok) {
+          $('form').querySelectorAll('input,textarea,button').forEach(function (el) { el.disabled = true; });
+          $('send').textContent = 'Request sent';
+          show('good', 'Thank you. A person on our team will read your request and reply to ' + body.email + '. If it is not right for CallMe, we will tell you.');
+          return;
+        }
+        $('send').disabled = false; $('send').textContent = 'Send my request';
+        var id = d && d.field && FIELDS[d.field];
+        if (id && $(id)) $(id).focus();
+        show('bad', (d && d.message) || 'We could not send your request. Please try again, or email support@m3xi.com.');
+      })
+      .catch(function () {
+        $('send').disabled = false; $('send').textContent = 'Send my request';
+        show('bad', 'We could not reach our server. Check your connection and try again, or email support@m3xi.com.');
+      });
+  });
+})();
+</script>
+</body>
+</html>
