@@ -212,3 +212,43 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
     document.head.appendChild(font);
   }
 })();
+
+const panel = document.querySelector('.m3-nav');
+const toggle = document.querySelector('.mx-toggle');
+function hideNavigation() {
+  panel.classList.remove('mx-open');
+  toggle.setAttribute('aria-expanded','false');
+  panel.querySelectorAll('details').forEach(item => item.open=false);
+}
+if (panel && toggle) {
+  toggle.addEventListener('click',()=>{
+    const open=panel.classList.toggle('mx-open');
+    toggle.setAttribute('aria-expanded',String(open));
+  });
+  document.addEventListener('click',e=>{
+    if (!e.target.closest('.m3-head') || e.target.closest('a')) hideNavigation();
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && panel.classList.contains('mx-open')) { hideNavigation(); toggle.focus(); }
+  });
+  document.addEventListener('focusin',e=>{if (!e.target.closest('.m3-head')) hideNavigation()});
+  matchMedia('(max-width:850px)').addEventListener('change',hideNavigation);
+}
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const bar = document.querySelector('.mx-progress');
+function progress(){
+  const fraction = scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  if (bar) bar.style.transform = 'scaleX('+Math.min(1, Math.max(0, fraction))+')';
+}
+window.addEventListener('scroll',progress,{passive:true});
+new ResizeObserver(progress).observe(document.body);
+const clock=document.querySelector('.mx-colophon time');
+if(clock){
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
+  const tick=()=>{clock.textContent=format.format(new Date())};
+  tick();setInterval(tick,15000);
+}
+document.querySelector('.mx-top')?.addEventListener('click',()=>{
+  document.querySelector('.m3-head .m3-brand').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
+});

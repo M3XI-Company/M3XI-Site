@@ -9,9 +9,7 @@
  * editing sixteen files by hand. tools/build-team.mjs imports header() and
  * footer() for the pages it generates.
  *
- * Nav: Products (Software products: Breeze, CallMe; then CallMe's Create and
- * Events), Team, Careers, Help. The logo is the way home (the M3XI homepage). The button on the right is "Get CallMe" on
- * CallMe's pages and "Join the waitlist" (Breeze) everywhere else.
+ * Apps, Lab, Company, Support and a contextual call to action.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -21,6 +19,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // path: the page's own URL. cta: which button the header carries.
 export const PAGES = {
+  "team/index.html": {path: "/team/", section: "/team/"},
+  "michael/index.html": {path: "/michael/", section: "/team/"},
+  "team/erica/index.html": {path: "/team/erica/", section: "/team/"},
+  "team/fifi-ling/index.html": {path: "/team/fifi-ling/", section: "/team/"},
+  "team/leo-chi/index.html": {path: "/team/leo-chi/", section: "/team/"},
+  "team/noor/index.html": {path: "/team/noor/", section: "/team/"},
+  "team/oshea-oneill/index.html": {path: "/team/oshea-oneill/", section: "/team/"},
+  "michael/portfolio/index.html": {path: "/michael/portfolio/", section: "/team/"},
+  "michael/portfolio/engineering.html": {path: "/michael/portfolio/", section: "/team/"},
+  "michael/portfolio/cv.html": {path: "/michael/portfolio/", section: "/team/"},
   "index.html": { path: "/", cta: "breeze" },
   "breeze/index.html": { path: "/breeze/", cta: "breeze" },
   "callme/index.html": { path: "/callme/", cta: "callme" },
@@ -38,85 +46,52 @@ export const PAGES = {
   "jobs/index.html": { path: "/jobs/", cta: "breeze" },
 };
 
-const PRODUCTS = ["/breeze/", "/callme/", "/design/", "/events/", "/e/", "/j/"];
-const HELP = ["/questions/", "/safety/", "/contact/"];
 
 const cur = (href, path) => (href === path ? ' aria-current="page"' : "");
-
-export function header({ path, cta = "breeze", section }) {
-  // `section` lets a generated page (a team profile) light up a top-level entry
-  // that is not its own URL.
-  const here = section || path;
-  const inProducts = PRODUCTS.includes(here);
-  const inHelp = HELP.includes(here);
-  const button = cta === "callme"
-    ? '<a class="m3-get" href="https://play.google.com/store/apps/details?id=com.m3xi.callme" rel="noopener">Get CallMe</a>'
-    : '<a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>';
-  return `<header class="m3-head"><div class="m3-bar">
-  <a class="m3-brand" href="/"><img src="/M.png" alt="" width="30" height="30"> M3XI <span class="m3-jp" aria-hidden="true">三X一</span></a>
-  <nav class="m3-nav" aria-label="Main">
-    <ul class="m3-links">
-      <li class="m3-prod">
-        <details class="m3-drop${inProducts ? " m3-here" : ""}">
-          <summary>Products</summary>
-          <div class="m3-menu m3-menu--left">
-            <p class="m3-menu-h">Software products</p>
-            <ul>
-              <li><a href="/breeze/"${cur("/breeze/", path)}><b>Breeze</b><small>Your AI fitness coach. Join the waitlist</small></a></li>
-              <li><a href="/callme/"${cur("/callme/", path)}><b>CallMe</b><small>Video call new people</small></a></li>
-            </ul>
-            <p class="m3-menu-h">More from CallMe</p>
-            <ul>
-              <li><a href="/design/"${cur("/design/", path)}><b>Create</b><small>Design your own cards</small></a></li>
-              <li><a href="/events/"${cur("/events/", path)}><b>Events</b><small>What&rsquo;s on</small></a></li>
-            </ul>
-          </div>
-        </details>
-      </li>
-      <li><a href="/team/"${cur("/team/", here)}>Team</a></li>
-      <li><a href="/jobs/"${cur("/jobs/", here)}>Careers</a></li>
-      <li class="m3-help">
-        <details class="m3-drop${inHelp ? " m3-here" : ""}">
-          <summary>Help</summary>
-          <ul class="m3-menu">
-            <li><a href="/questions/"${cur("/questions/", path)}><b>Questions</b><small>The short answers about CallMe</small></a></li>
-            <li><a href="/safety/"${cur("/safety/", path)}><b>Safety</b><small>How we keep calls safe</small></a></li>
-            <li><a href="/contact/"${cur("/contact/", path)}><b>Contact</b><small>Write to a person at M3XI</small></a></li>
-          </ul>
-        </details>
-      </li>
-    </ul>
-  </nav>
-  ${button}
-</div></header>`;
+const wordmark = '<a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a>';
+export function header({path, cta, section}){
+  const link = (url, name, img) => '<a href="' + url + '"' + cur(url,section || path) + '>' + (img ? '<img src="'+img+'" alt="" width="25" height="25">' : '') + name + '</a>';
+  const menu = (name, contents) => '<details class="m3-drop"><summary>' + name + '</summary><div class="m3-menu">' + contents + '</div></details>';
+  const action = cta === "callme" ? '<a class="m3-get" data-store="auto" href="https://play.google.com/store/apps/details?id=com.m3xi.callme">Get CallMe</a>'
+    : path === "/breeze/" ? '<a class="m3-get m3-get--breeze" href="#waitlist">Join the waitlist</a>'
+    : path === "/contact/" ? '<a class="m3-get m3-get--breeze" href="/#apps">Explore apps</a>'
+    : '<a class="m3-get m3-get--breeze" href="/contact/">Get in touch</a>';
+  return `<header class="m3-head">
+  <div class="m3-bar">
+    ${wordmark}
+    <nav class="m3-nav" aria-label="Main" id="mx-nav">
+      ${menu('Apps',link('/#apps','All apps')+link('/breeze/','Breeze','/img/breeze/breeze-icon-192.png')+link('/callme/','CallMe','/callme-icon.png')+link('/design/','CallMe Create')+link('/events/','Events'))}
+      ${link('/#explore','Lab')}
+      ${menu('Company',link('/#studio','About M3XI')+link('/team/','Team')+link('/jobs/','Careers'))}
+      ${menu('Support',link('/questions/','Questions')+link('/safety/','Safety')+link('/contact/','Contact'))}
+    </nav>
+    ${action}
+    <button class="mx-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mx-nav"><i></i><i></i></button>
+  </div>
+  <span class="mx-progress" aria-hidden="true"></span>
+</header>`;
 }
 
 export function footer({ path, cta = "breeze" }) {
   const a = (href, label) => `<li><a href="${href}"${cur(href, path)}>${label}</a></li>`;
-  // CallMe's pages get the two store cards under the logo (site-chrome.js adds
-  // them); the company and Breeze pages do not.
-  const stores = cta === "callme" ? "" : ' data-stores="off"';
-  return `<footer class="m3-foot"${stores}><div class="m3-footin">
-  <div>
-    <a class="m3-brand" href="/"><img src="/M.png" alt="" width="26" height="26"> M3XI</a>
-    <p class="m3-tag">We are connected.</p>
-    <p class="m3-copy">&copy; <span id="year">2026</span> M3XI LTD &middot; London, United Kingdom</p>
-  </div>
+  return `<footer class="m3-foot" data-stores="off"><div class="m3-footin">
+  <div>${wordmark}<p class="m3-tag">We are connected.</p></div>
   <nav class="m3-footnav" aria-label="Footer">
-    <div><p class="m3-fh">Products</p><ul>
+    <div><p class="m3-fh">Apps</p><ul>
       ${a("/breeze/", "Breeze")}
       ${a("/callme/", "CallMe")}
       ${a("/design/", "CallMe Create")}
       ${a("/events/", "CallMe Events")}
     </ul></div>
-    <div><p class="m3-fh">Help</p><ul>
+    <div><p class="m3-fh">Support</p><ul>
       ${a("/questions/", "Questions")}
       ${a("/safety/", "Safety")}
       ${a("/contact/", "Contact")}
       ${a("/delete-account/", "Delete account")}
     </ul></div>
-    <div><p class="m3-fh">M3XI</p><ul>
-      ${a("/", "About M3XI")}
+    <div><p class="m3-fh">Company</p><ul>
+      ${a("/#studio", "About M3XI")}
+      ${a("/#explore","Lab")}
       ${a("/team/", "Team")}
       ${a("/jobs/", "Careers")}
     </ul></div>
@@ -126,6 +101,11 @@ export function footer({ path, cta = "breeze" }) {
       ${a("/child-safety/", "Child safety")}
     </ul></div>
   </nav>
+</div>
+<div class="mx-colophon">
+  <span>&copy; <span id="year">2026</span> M3XI LTD</span>
+  <button class="mx-top" type="button">Back to top</button>
+  <span>London, UK <time></time></span>
 </div></footer>`;
 }
 

@@ -3,206 +3,170 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>M3XI — We are connected</title>
-<meta name="description" content="M3XI is the London brand behind Breeze and CallMe. We build software and hardware products around one idea: connecting people." />
-<meta name="theme-color" content="#0B0D12" />
+<title>M3XI | Apps and human–technology interaction</title>
+<meta name="description" content="Explore Breeze and CallMe, two apps from London studio M3XI, and our work on how people interact with AI, robots, smart glasses and wearables.">
+<meta name="theme-color" content="#070809">
 <!-- Site-level verification tags: they belong to the front page. -->
 <meta name="msvalidate.01" content="194ECDA09D7B5CBE4E3E13235EFACE76" />
 <meta name="google-site-verification" content="9v3aYIwxrSEWOek880TLcnJFXPImABmA29SwVJunnz4" />
 <meta name="google-adsense-account" content="ca-pub-3432976752504337" />
 <link rel="canonical" href="https://www.m3xi.com/" />
 <link rel="icon" type="image/png" href="/M.png" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="M3XI" />
-<meta property="og:title" content="M3XI — We are connected" />
-<meta property="og:description" content="M3XI is the brand behind Breeze and CallMe. We build products that connect people." />
-<meta property="og:url" content="https://www.m3xi.com/" />
-<meta property="og:image" content="https://www.m3xi.com/M.png" />
-<meta name="twitter:card" content="summary" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/connections/inter.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/connections/instrument.woff2" crossorigin>
 <link rel="stylesheet" href="/shared/site-chrome.css">
-<link rel="stylesheet" href="/shared/company.css">
+<link rel="stylesheet" href="/src/journey.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M3XI | Apps and human–technology interaction">
+<meta property="og:site_name" content="M3XI">
+<meta property="og:url" content="https://www.m3xi.com/">
+<meta property="og:description" content="Explore Breeze and CallMe, two apps from London studio M3XI, and our work on how people interact with AI, robots, smart glasses and wearables.">
+<meta property="og:image" content="https://www.m3xi.com/connections/m3xi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M3XI. We are connected. A knot of blue metal fins.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.m3xi.com/#company","name":"M3XI","legalName":"M3XI LTD","url":"https://www.m3xi.com/","logo":"https://www.m3xi.com/M.png","description":"London studio building apps and exploring how people use AI, robots and wearable technology.","address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"sameAs":["https://www.instagram.com/m3xicorp/","https://www.tiktok.com/@m3xicorp","https://www.linkedin.com/company/111653431/"]},{"@type":"WebSite","@id":"https://www.m3xi.com/#website","name":"M3XI","url":"https://www.m3xi.com/","publisher":{"@id":"https://www.m3xi.com/#company"},"inLanguage":"en-GB"}]}</script>
 </head>
-<body class="co">
-<a class="co-skip" href="#main">Skip to the page</a>
+<body class="mx-home">
+<a href="#main" class="mx-skip">Skip to content</a>
+<header class="m3-head">
+  <div class="m3-bar">
+    <a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a>
+    <nav class="m3-nav" aria-label="Main" id="mx-nav">
+      <details class="m3-drop"><summary>Apps</summary><div class="m3-menu"><a href="/#apps">All apps</a><a href="/breeze/"><img src="/img/breeze/breeze-icon-192.png" alt="" width="25" height="25">Breeze</a><a href="/callme/"><img src="/callme-icon.png" alt="" width="25" height="25">CallMe</a><a href="/design/">CallMe Create</a><a href="/events/">Events</a></div></details>
+      <a href="/#explore">Lab</a>
+      <details class="m3-drop"><summary>Company</summary><div class="m3-menu"><a href="/#studio">About M3XI</a><a href="/team/">Team</a><a href="/jobs/">Careers</a></div></details>
+      <details class="m3-drop"><summary>Support</summary><div class="m3-menu"><a href="/questions/">Questions</a><a href="/safety/">Safety</a><a href="/contact/">Contact</a></div></details>
+    </nav>
+    <a class="m3-get m3-get--breeze" href="/contact/">Get in touch</a>
+    <button class="mx-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mx-nav"><i></i><i></i></button>
+  </div>
+  <span class="mx-progress" aria-hidden="true"></span>
+</header>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4.5 19a1.35 1.35 0 0 0 1.2 2h12.6a1.35 1.35 0 0 0 1.2-2L14 10V3M8 14.4c3-2.5 5.5 2.2 8 0"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8 6v12M16 6v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5 19 12 7 19Z"/></symbol>
+<symbol id="knot" viewBox="0 0 24 24"><path d="M7.3 8.9C8.2 5.1 10 2 12 2c3.2 0 5.2 8 5.2 13.3 0 4-1.3 5.6-3.4 5.6-3.6 0-12.5-6-12.5-9.8C1.3 8 8.5 7 12 7s10.7 1 10.7 4.1c0 3.8-8.9 9.8-12.5 9.8-2.1 0-3.4-1.6-3.4-5.6 0-2 .1-4.6.5-6.4Z"/></symbol>
+<symbol id="rings" viewBox="0 0 24 24"><g transform="rotate(-38 12 12)"><rect x="1" y="6.5" rx="5.5" width="13" height="11"/><rect x="10" y="6.5" rx="5.5" width="13" height="11"/></g></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="4.3" transform="rotate(-44 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.3" transform="rotate(44 12 12)"/></symbol>
+</defs></svg>
+<canvas id="mx-traveller" width="600" height="600" aria-hidden="true"></canvas>
+<main class="mx-journey" id="main">
+  <section class="mx-hero">
+    <div class="mx-copy">
+      <h1>We are<br><em>connected.</em></h1>
+      <p class="mx-body">M3XI is a London studio designing how people interact with technology. We build apps that connect people and explore how AI, robots and wearables fit into everyday life.</p>
+      <div class="mx-actions"><a class="mx-btn mx-primary" href="#apps"><svg><use href="#grid"/></svg>Explore apps</a><a class="mx-btn" href="#explore"><svg><use href="#lab"/></svg>Our lab</a></div>
+    </div>
+    <div class="mx-stage">
+  <div class="mx-original" role="img" tabindex="0" data-sculpt="knot" aria-label="3D sculpture. Drag or use the arrow keys to rotate. Press Home to reset."><i></i><i></i><i></i><i></i></div>
+  <div class="tools" role="group" aria-label="Sculpture controls">
+<button data-form="knot" aria-pressed="true" aria-label="Knot" title="Knot"><svg><use href="#knot"/></svg></button>
+<button data-form="link" aria-pressed="false" aria-label="Linked rings" title="Linked rings"><svg><use href="#rings"/></svg></button>
+<button data-form="orbit" aria-pressed="false" aria-label="Orbit" title="Orbit"><svg><use href="#wave"/></svg></button>
+<span></span><button id="motion" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
+</div>
 
-<header class="m3-head"><div class="m3-bar">
-  <a class="m3-brand" href="/"><img src="/M.png" alt="" width="30" height="30"> M3XI <span class="m3-jp" aria-hidden="true">三X一</span></a>
-  <nav class="m3-nav" aria-label="Main">
-    <ul class="m3-links">
-      <li class="m3-prod">
-        <details class="m3-drop">
-          <summary>Products</summary>
-          <div class="m3-menu m3-menu--left">
-            <p class="m3-menu-h">Software products</p>
-            <ul>
-              <li><a href="/breeze/"><b>Breeze</b><small>Your AI fitness coach. Join the waitlist</small></a></li>
-              <li><a href="/callme/"><b>CallMe</b><small>Video call new people</small></a></li>
-            </ul>
-            <p class="m3-menu-h">More from CallMe</p>
-            <ul>
-              <li><a href="/design/"><b>Create</b><small>Design your own cards</small></a></li>
-              <li><a href="/events/"><b>Events</b><small>What&rsquo;s on</small></a></li>
-            </ul>
-          </div>
-        </details>
-      </li>
-      <li><a href="/team/">Team</a></li>
-      <li><a href="/jobs/">Careers</a></li>
-      <li class="m3-help">
-        <details class="m3-drop">
-          <summary>Help</summary>
-          <ul class="m3-menu">
-            <li><a href="/questions/"><b>Questions</b><small>The short answers about CallMe</small></a></li>
-            <li><a href="/safety/"><b>Safety</b><small>How we keep calls safe</small></a></li>
-            <li><a href="/contact/"><b>Contact</b><small>Write to a person at M3XI</small></a></li>
-          </ul>
-        </details>
-      </li>
-    </ul>
-  </nav>
-  <a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>
-</div></header>
-
-<main id="main" tabindex="-1">
-
-<!-- ══ Hero: the network ═════════════════════════════════════════════════════
-     The slogan is drawn, not explained. /shared/network.js animates the canvas;
-     the three pictures marked data-node are fixed points in it, and the one
-     marked "hub" (the M3XI processor) is wired to the others. On load,
-     /shared/hand3d.js sends a 3D hand in from in front of the screen to press
-     "See our products" (the button inside .hm-reach); it then breaks apart. -->
-<section class="hm-hero co-dark" aria-labelledby="hero-title">
-  <canvas class="co-net" data-network="dark" aria-hidden="true"></canvas>
-  <div class="co-wrap hm-hero-grid">
-    <div class="hm-hero-copy">
-      <p class="co-eyebrow">M3XI</p>
-      <h1 id="hero-title">We are connected.</h1>
-      <div class="co-btns">
-        <span class="hm-reach">
-          <a class="co-btn co-btn--blue" data-node="port" href="#products">See our products</a>
-        </span>
-        <a class="co-btn co-btn--ghost" href="/team/">Meet the team</a>
+  </div>
+  </section>
+  <section id="apps">
+    <div class="mx-section-head" id="products"><h2>Our apps</h2><nav aria-label="Choose an app"><a href="#breeze">Breeze</a><a href="#callme">CallMe</a></nav></div>
+    <article class="mx-chapter mx-product mx-breeze" id="breeze">
+    <div class="mx-copy">
+      <h3 class="mx-app"><img src="/img/breeze/breeze-icon-192.png" alt="" width="54" height="54">Breeze</h3>
+      <p class="mx-title">A coach in <em>your corner.</em></p>
+      <p class="mx-body">Tell Breeze what you want to work on. Your AI coach puts together meals and training sessions that fit your day and helps you find a partner at your gym.</p>
+      <div class="mx-actions"><a class="mx-btn mx-primary" href="/breeze/">Explore Breeze</a><a class="mx-btn" href="/breeze/#waitlist">Join the waitlist</a></div>
+    </div>
+    <div class="mx-machine">
+      <div data-sculpt="breeze" class="mx-device">
+        <div class="mx-screen"><img src="/img/breeze/shot-move.webp" alt="Breeze training screen"  loading="lazy"><img src="/img/breeze/shot-food.webp" alt="Breeze meals screen" hidden loading="lazy"><img src="/img/breeze/shot-progress.webp" alt="Breeze progress screen" hidden loading="lazy"></div>
+      </div>
+      <div class="mx-select" role="group" aria-label="Preview Breeze screens">
+        <button aria-pressed="true">Training</button><button aria-pressed="false">Meals</button><button aria-pressed="false">Progress</button>
       </div>
     </div>
-
-    <div class="hm-web" role="group" aria-label="M3XI and the products connected through it">
-      <div class="hm-chip hm-chip--hub" style="--x:50%;--y:27%">
-        <span class="hm-ic" data-tilt="16"><span class="hm-glow"></span><span class="hm-pkg" data-mark="M3XI · U1"><span class="hm-die"><img data-node="hub" src="/M.png" width="84" height="84" alt=""></span></span></span>
-        <b>M3XI</b>
+  </article>
+    <article class="mx-chapter mx-product mx-callme" id="callme">
+    <div class="mx-copy">
+      <h3 class="mx-app"><img src="/callme-icon.png" alt="" width="54" height="54">CallMe</h3>
+      <p class="mx-title">A first <em>hello.</em></p>
+      <p class="mx-body">Meet someone new over a video call or join a table with other verified adults. If you both choose to keep in touch, you can talk again.</p>
+      <div class="mx-actions"><a class="mx-btn mx-primary" href="/callme/">Explore CallMe</a><a class="mx-btn" href="/events/">See events</a></div>
+    </div>
+    <div class="mx-machine">
+      <div data-sculpt="callme" class="mx-device">
+        <div class="mx-screen"><img src="/img/callme/app/home-720.webp" alt="CallMe inbox screen"  loading="lazy"><img src="/img/callme/app/hang-out-720.webp" alt="CallMe hang out screen" hidden loading="lazy"><img src="/img/callme/app/tables-720.webp" alt="CallMe tables screen" hidden loading="lazy"></div>
       </div>
-      <a class="hm-chip" href="/breeze/" style="--x:17%;--y:80%">
-        <span class="hm-ic" data-tilt="22"><span class="hm-pkg" data-mark="U2"><span class="hm-die"><img data-node src="/img/breeze/breeze-icon-192.png" width="52" height="52" alt=""></span></span></span>
-        <b>Breeze</b>
-      </a>
-      <a class="hm-chip" href="/callme/" style="--x:83%;--y:76%">
-        <span class="hm-ic" data-tilt="22"><span class="hm-pkg" data-mark="U3"><span class="hm-die"><img data-node src="/callme-icon.png" width="52" height="52" alt=""></span></span></span>
-        <b>CallMe</b>
-      </a>
+      <div class="mx-select" role="group" aria-label="Preview CallMe screens">
+        <button aria-pressed="true">Inbox</button><button aria-pressed="false">Hang out</button><button aria-pressed="false">Tables</button>
+      </div>
+    </div>
+  </article>
+  </section>
+  <section id="explore" class="mx-lab">
+  <div class="mx-section-head"><h2>Inside the <em>lab.</em></h2>
+    <p>What can a gesture, a glance or a vibration tell us? We’re exploring how people communicate beyond the screen.</p>
+  </div>
+  <div class="mx-lab-grid">
+    <div class="mx-lab-sticky">
+      <div class="mx-model" aria-hidden="true"><div data-sculpt="robot" data-focus="study-robot"></div><div data-sculpt="glasses" data-focus="study-glasses"></div><div data-sculpt="watch" data-focus="study-watch"></div><div data-sculpt="puppet" data-focus="study-puppet"></div></div>
+      <nav class="mx-tabs" aria-label="Lab topics"><a href="#study-robot">Robotics</a><a href="#study-glasses">Smart glasses</a><a href="#study-watch">Wearables</a><a href="#study-puppet">Puppetry</a></nav>
+    </div>
+    <div class="mx-notes">
+      <article class="mx-study" id="study-robot">
+        <div><span class="mx-label">Robotics</span><h3>Working with robots</h3><p class="mx-body">How do you know when a robot is ready to let go of a parcel? A pause, a shift in its grip or a light could tell you when to take it. We’re exploring the cues that help people and machines share a task.</p></div>
+      </article>
+      <article class="mx-study" id="study-glasses">
+        <div><span class="mx-label">Smart glasses</span><h3>A second pair of eyes</h3><p class="mx-body">Imagine a new member of staff repairing a coffee machine. A colleague could see what they see and point out the right part, leaving both hands free. What should stay in view, and what should disappear?</p></div>
+      </article>
+      <article class="mx-study" id="study-watch">
+        <div><span class="mx-label">Wearables</span><h3>A tap on the wrist</h3><p class="mx-body">You’re halfway through a workout and your training partner arrives. Could a gentle pulse let you know they’re here without asking you to pick up your phone?</p></div>
+      </article>
+      <article class="mx-study" id="study-puppet">
+        <div><span class="mx-label">Puppetry</span><h3>Movement as a language</h3><p class="mx-body">A tilt of the head can make a robot look curious. In <cite>ARGOS</cite>, our founder Michael operated a robot dog live on stage. How can a performer make an audience feel what a machine is thinking?</p><a class="mx-project" href="/michael/portfolio/engineering.html#ch-0">See Michael’s robotic puppetry <span aria-hidden="true">↗</span></a></div>
+      </article>
     </div>
   </div>
 </section>
-
-<!-- ══ Breeze demo ════════════════════════════════════════════════════════════ -->
-<section class="co-sec hm-demo" aria-labelledby="demo-title"><div class="co-wrap hm-demo-in">
-  <div class="hm-demo-copy">
-    <p class="co-eyebrow">Breeze</p>
-    <h2 id="demo-title">Say what you want to do. Breeze shows you how.</h2>
-    <p>Michael wants to train shoulders, with dumbbells, on his bench. He asks, and Breeze puts the move in front of him. Then it changes his session, swaps his dinner, shows his week and his progress, and finds him a partner at his gym.</p>
-    <div class="co-btns"><a class="co-btn co-btn--blue" href="/breeze/#waitlist">Join the waitlist</a></div>
-  </div>
-  <div class="hm-demo-phone">
-    <video src="/img/breeze/demo.mp4" poster="/img/breeze/demo-poster.jpg" width="590" height="1280" muted loop playsinline autoplay controls preload="metadata" aria-label="Breeze on a phone: Michael asks how to train shoulders with dumbbells, and Breeze shows the seated dumbbell press and the muscles it works, then changes his session to legs, swaps his dinner for spaghetti, shows his week and progress, and finds a training partner at his gym."></video>
-  </div>
-</div></section>
-
-<!-- ══ Products ══════════════════════════════════════════════════════════════ -->
-<section id="products" class="co-sec hm-band" aria-labelledby="products-title"><div class="co-wrap">
-  <div class="co-sec-head"><h2 id="products-title">Our products</h2><p>Software products</p></div>
-  <ul class="co-products" role="list">
-    <li>
-      <a class="co-product" data-tilt="4" href="/breeze/">
-        <div class="co-product-top">
-          <img src="/img/breeze/breeze-icon-192.png" width="68" height="68" alt="">
-          <div><h3>Breeze</h3><span class="co-status">Waitlist open</span></div>
-        </div>
-        <p>A fitness app with an AI coach that builds your meal plan and daily workout, tracks your progress and matches you with gym buddies nearby.</p>
-        <span class="co-more">Join the waitlist</span>
-      </a>
-    </li>
-    <li>
-      <a class="co-product" data-tilt="4" href="/callme/">
-        <div class="co-product-top">
-          <img src="/callme-icon.png" width="68" height="68" alt="">
-          <div><h3>CallMe</h3><span class="co-status">On Google Play &middot; iPhone pre-order</span></div>
-        </div>
-        <p>Video calls with ID-checked adults, one-to-one or at a table, and a way to keep in touch with the people you click with.</p>
-        <span class="co-more">See CallMe</span>
-      </a>
-    </li>
-  </ul>
-</div></section>
-
-<!-- ══ What we build ═════════════════════════════════════════════════════════ -->
-<section class="co-sec" aria-labelledby="build-title"><div class="co-wrap">
-  <div class="co-sec-head"><h2 id="build-title">We build software, hardware and teams that innovate.</h2></div>
-  <ol class="hm-three" role="list">
-    <li>
-      <h3>Software</h3>
-      <p>Apps that connect people. To a coach, a training partner, someone new.</p>
-    </li>
-    <li>
-      <h3>Hardware</h3>
-      <p>Apps today. Devices that work with them over time.</p>
-    </li>
-    <li>
-      <h3>Teams that innovate</h3>
-      <p>One brand, many products. Each with its own name, look and people behind it.</p>
-    </li>
-  </ol>
-</div></section>
-
-<!-- ══ Close ═════════════════════════════════════════════════════════════════ -->
-<section class="hm-close co-dark" aria-labelledby="close-title">
-  <canvas class="co-net" data-network="dark" aria-hidden="true"></canvas>
-  <div class="co-wrap hm-close-in">
-    <div>
-      <h2 id="close-title">Built in London, by a small team.</h2>
-      <p>Meet the people behind M3XI, see the roles we have open, or write to us.</p>
+  <section id="studio" class="mx-chapter">
+    <div class="mx-copy">
+      <span class="mx-label">About M3XI</span>
+      <h2 class="mx-title">Built together<br>in <em>London.</em></h2>
+      <p class="mx-body">We make our own apps and build websites for businesses. When a team introduces a new device or an AI tool, we start with the people using it. What would make their working day easier?</p>
+      <div class="mx-actions"><a class="mx-btn mx-primary" href="/team/">Meet the team</a><a class="mx-btn" href="/jobs/">Careers</a></div>
     </div>
-    <div class="co-btns">
-      <a class="co-btn co-btn--blue" href="/team/">The team</a>
-      <a class="co-btn co-btn--ghost" href="/jobs/">Open roles</a>
-      <a class="co-btn co-btn--ghost" href="/contact/">Contact</a>
-    </div>
-  </div>
-</section>
-
+    <div class="mx-final" data-sculpt="people"></div>
+  </section>
+  <section class="mx-close"><div><h2>Let’s <em>connect.</em></h2><div class="mx-social" aria-label="M3XI social links">
+      <a href="https://www.instagram.com/m3xicorp/" target="_blank" rel="noopener" title="Instagram" aria-label="M3XI on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm9.12 1.6a1.12 1.12 0 1 1 0 2.24 1.12 1.12 0 0 1 0-2.24ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg></a>
+      <a href="https://www.tiktok.com/@m3xicorp" target="_blank" rel="noopener" title="TikTok" aria-label="M3XI on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 3h2.2c.16 1.35.92 2.5 2.3 3.1.82.35 1.64.5 2.5.46v2.3a7.15 7.15 0 0 1-4.8-1.62v6.03a5.95 5.95 0 1 1-5.18-5.9v2.35a3.6 3.6 0 1 0 2.98 3.55V3Z"/></svg></a>
+      <a href="https://www.linkedin.com/company/111653431/" target="_blank" rel="noopener" title="LinkedIn" aria-label="M3XI on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.1 8.5v12H2.5v-12h3.6ZM4.3 2A2.3 2.3 0 1 1 4.3 6.6 2.3 2.3 0 0 1 4.3 2Zm5.1 6.5H13v1.64h.05c.5-.95 1.73-1.95 3.56-1.95 3.8 0 4.5 2.4 4.5 5.52v6.74h-3.6v-5.98c0-1.43-.03-3.27-2.1-3.27-2.1 0-2.42 1.56-2.42 3.16v6.09H9.4v-12Z"/></svg></a>
+    </div></div><a class="mx-btn mx-primary" href="/contact/">Get in touch</a></section>
 </main>
-
 <footer class="m3-foot" data-stores="off"><div class="m3-footin">
-  <div>
-    <a class="m3-brand" href="/"><img src="/M.png" alt="" width="26" height="26"> M3XI</a>
-    <p class="m3-tag">We are connected.</p>
-    <p class="m3-copy">&copy; <span id="year">2026</span> M3XI LTD &middot; London, United Kingdom</p>
-  </div>
+  <div><a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a><p class="m3-tag">We are connected.</p></div>
   <nav class="m3-footnav" aria-label="Footer">
-    <div><p class="m3-fh">Products</p><ul>
+    <div><p class="m3-fh">Apps</p><ul>
       <li><a href="/breeze/">Breeze</a></li>
       <li><a href="/callme/">CallMe</a></li>
       <li><a href="/design/">CallMe Create</a></li>
       <li><a href="/events/">CallMe Events</a></li>
     </ul></div>
-    <div><p class="m3-fh">Help</p><ul>
+    <div><p class="m3-fh">Support</p><ul>
       <li><a href="/questions/">Questions</a></li>
       <li><a href="/safety/">Safety</a></li>
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/delete-account/">Delete account</a></li>
     </ul></div>
-    <div><p class="m3-fh">M3XI</p><ul>
-      <li><a href="/" aria-current="page">About M3XI</a></li>
+    <div><p class="m3-fh">Company</p><ul>
+      <li><a href="/#studio">About M3XI</a></li>
+      <li><a href="/#explore">Lab</a></li>
       <li><a href="/team/">Team</a></li>
       <li><a href="/jobs/">Careers</a></li>
     </ul></div>
@@ -212,12 +176,13 @@
       <li><a href="/child-safety/">Child safety</a></li>
     </ul></div>
   </nav>
+</div>
+<div class="mx-colophon">
+  <span>&copy; <span id="year">2026</span> M3XI LTD</span>
+  <button class="mx-top" type="button">Back to top</button>
+  <span>London, UK <time></time></span>
 </div></footer>
-
 <script type="module" src="/src/home.js"></script>
-<script type="module" src="/shared/network.js"></script>
-<script type="module" src="/shared/hand3d.js"></script>
-<script type="module" src="/shared/brand-fx.js"></script>
+<script type="module" src="/src/journey.js"></script>
 <script type="module" src="/shared/site-chrome.js"></script>
-</body>
-</html>
+</body></html>

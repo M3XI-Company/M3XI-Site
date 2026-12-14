@@ -3,158 +3,89 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jobs — join the M3XI group</title>
-<meta name="description" content="Open roles at M3XI, the London company behind Breeze and CallMe — looking for curious builders who want to grow with us." />
+<title>Careers at M3XI | Remote volunteer roles</title>
+<meta name="description" content="Explore unpaid volunteer opportunities in app development, product design and community at M3XI, the London studio behind Breeze and CallMe.">
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F0E8D8; --paper2:#F6F0E3; --panel:#FBF6EC; --white:#fff;
-  --ink:#19150F; --ink2:#605747; --blue:#2B4257; --blue2:#3E6079;
-  --gold:#B6892F; --gold2:#CBA14A; --line:rgba(25,21,15,.14);
-  --maxw:1140px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  font-weight:400;line-height:1.62;-webkit-font-smoothing:antialiased;
-  background-color:#EFE7D6;
-  background-image:
-    linear-gradient(rgba(43,66,87,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(43,66,87,.045) 1px, transparent 1px),
-    radial-gradient(1200px 700px at 80% -8%, rgba(255,253,247,.9), transparent 60%);
-  background-size:30px 30px, 30px 30px, 100% 100%;
-}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;height:auto}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
-h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;color:var(--ink);margin:0}
-h1{font-size:clamp(38px,5.6vw,60px);line-height:1.05;font-weight:600}
-h1 em,h2 em{font-style:italic;color:var(--gold);font-weight:500}
-h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;font-weight:600}
-h3{line-height:1.22} /* card titles that wrap on phones keep their lines together */
-p{margin:0 0 16px}
-.lede{font-size:clamp(16px,2vw,19px);color:#3c382f;max-width:62ch;margin-top:clamp(14px,1.6vw,22px)}
-.jp{font-family:'Noto Serif JP',serif;color:var(--ink2)}
-.muted{color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:transform .08s, background .2s, color .2s}
-.btn-primary{background:linear-gradient(180deg,#2c2a22,#19150F);color:#F4EEDF;border-color:#0c0b08}
-.btn-primary:hover{transform:translateY(-1px)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{border-color:var(--blue)}
-.btn-gold{background:linear-gradient(180deg,#E3C271,#B6892F);color:#1c1606;border:none}
-.btn-gold:hover{transform:translateY(-1px)}
-
-/* The header and footer are shared by every page: /shared/site-chrome.css. */
-
-section{padding:56px 0;position:relative}
-.dim{display:flex;align-items:center;gap:14px;color:var(--blue);opacity:.6;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 auto;max-width:var(--maxw);padding:0 24px}
-.dim::before,.dim::after{content:"";height:1px;background:repeating-linear-gradient(90deg,var(--blue),var(--blue) 4px,transparent 4px,transparent 9px);flex:1;opacity:.5}
-/* narrow phones: a caption that wraps sits centred between short rules instead of squeezing them to nothing */
-@media(max-width:480px){.dim{justify-content:center;text-align:center}.dim::before,.dim::after{flex:0 0 18px}}
-
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-/* honesty banner */
-.honest{background:var(--white);border:1px dashed var(--gold);border-radius:18px;padding:26px 28px;margin-top:28px}
-.honest h3{font-size:20px;margin-bottom:8px}
-.honest p{color:var(--ink2);font-size:14.5px}
-.honest ul{margin:0;padding-left:20px;color:var(--ink2);font-size:14.5px}
-.honest li{margin-bottom:6px}
-
-/* role cards — job postings pinned like notices */
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-@media(max-width:860px){.roles{grid-template-columns:1fr}}
-.role{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;
-  box-shadow:0 24px 48px -40px rgba(43,66,87,.55)}
-.role .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
-.role h3{font-size:22px;margin-bottom:10px}
-.role p{color:var(--ink2);font-size:14.5px}
-.role ul{margin:0 0 16px;padding-left:20px;color:var(--ink2);font-size:14px}
-.role li{margin-bottom:5px}
-.role .apply{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.role .terms{font-size:12px;color:var(--ink2);opacity:.85}
-
-/* contact strip */
-.contact-strip{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:30px;
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.contact-strip .email{font-family:'Playfair Display',serif;font-size:24px}
-.contact-strip .email a{border-bottom:2px solid var(--gold)}
-.contact-strip p{margin:0;color:var(--ink2);font-size:14px}
-
-.m3-foot{margin-top:40px}
-</style>
 <link rel="stylesheet" href="/shared/site-chrome.css">
-<link rel="stylesheet" href="/shared/company.css">
+<link rel="stylesheet" href="/src/journey.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Careers at M3XI | Remote volunteer roles">
+<meta property="og:site_name" content="M3XI">
+<meta property="og:url" content="https://www.m3xi.com/jobs/">
+<meta property="og:description" content="Explore unpaid volunteer opportunities in app development, product design and community at M3XI, the London studio behind Breeze and CallMe.">
+<meta property="og:image" content="https://www.m3xi.com/connections/m3xi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M3XI. We are connected. A knot of blue metal fins.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.m3xi.com/jobs/">
 </head>
-<body class="m3-co">
-<header class="m3-head"><div class="m3-bar">
-  <a class="m3-brand" href="/"><img src="/M.png" alt="" width="30" height="30"> M3XI <span class="m3-jp" aria-hidden="true">三X一</span></a>
-  <nav class="m3-nav" aria-label="Main">
-    <ul class="m3-links">
-      <li class="m3-prod">
-        <details class="m3-drop">
-          <summary>Products</summary>
-          <div class="m3-menu m3-menu--left">
-            <p class="m3-menu-h">Software products</p>
-            <ul>
-              <li><a href="/breeze/"><b>Breeze</b><small>Your AI fitness coach. Join the waitlist</small></a></li>
-              <li><a href="/callme/"><b>CallMe</b><small>Video call new people</small></a></li>
-            </ul>
-            <p class="m3-menu-h">More from CallMe</p>
-            <ul>
-              <li><a href="/design/"><b>Create</b><small>Design your own cards</small></a></li>
-              <li><a href="/events/"><b>Events</b><small>What&rsquo;s on</small></a></li>
-            </ul>
-          </div>
-        </details>
-      </li>
-      <li><a href="/team/">Team</a></li>
-      <li><a href="/jobs/" aria-current="page">Careers</a></li>
-      <li class="m3-help">
-        <details class="m3-drop">
-          <summary>Help</summary>
-          <ul class="m3-menu">
-            <li><a href="/questions/"><b>Questions</b><small>The short answers about CallMe</small></a></li>
-            <li><a href="/safety/"><b>Safety</b><small>How we keep calls safe</small></a></li>
-            <li><a href="/contact/"><b>Contact</b><small>Write to a person at M3XI</small></a></li>
-          </ul>
-        </details>
-      </li>
-    </ul>
-  </nav>
-  <a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>
-</div></header>
+<body class="mx-home mx-careers">
+<header class="m3-head">
+  <div class="m3-bar">
+    <a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a>
+    <nav class="m3-nav" aria-label="Main" id="mx-nav">
+      <details class="m3-drop"><summary>Apps</summary><div class="m3-menu"><a href="/#apps">All apps</a><a href="/breeze/"><img src="/img/breeze/breeze-icon-192.png" alt="" width="25" height="25">Breeze</a><a href="/callme/"><img src="/callme-icon.png" alt="" width="25" height="25">CallMe</a><a href="/design/">CallMe Create</a><a href="/events/">Events</a></div></details>
+      <a href="/#explore">Lab</a>
+      <details class="m3-drop"><summary>Company</summary><div class="m3-menu"><a href="/#studio">About M3XI</a><a href="/team/">Team</a><a href="/jobs/" aria-current="page">Careers</a></div></details>
+      <details class="m3-drop"><summary>Support</summary><div class="m3-menu"><a href="/questions/">Questions</a><a href="/safety/">Safety</a><a href="/contact/">Contact</a></div></details>
+    </nav>
+    <a class="m3-get m3-get--breeze" href="/contact/">Get in touch</a>
+    <button class="mx-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mx-nav"><i></i><i></i></button>
+  </div>
+  <span class="mx-progress" aria-hidden="true"></span>
+</header>
 
-<section style="padding-bottom:24px;overflow:hidden"><canvas class="co-net co-net--side co-net--jobs" data-network="light" aria-hidden="true"></canvas><div class="wrap" style="position:relative;z-index:1">
-  <p class="eyebrow">Jobs at M3XI</p>
-  <h1>Help us build <em>M3XI.</em></h1>
-  <p class="lede">We&rsquo;re a small group building Breeze and CallMe: products that connect people, in software and, in time, hardware. We&rsquo;d love more curious hands. Read the honest bit first, then pick a role.</p>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+<symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4.5 19a1.35 1.35 0 0 0 1.2 2h12.6a1.35 1.35 0 0 0 1.2-2L14 10V3M8 14.4c3-2.5 5.5 2.2 8 0"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8 6v12M16 6v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5 19 12 7 19Z"/></symbol>
+<symbol id="knot" viewBox="0 0 24 24"><path d="M7.3 8.9C8.2 5.1 10 2 12 2c3.2 0 5.2 8 5.2 13.3 0 4-1.3 5.6-3.4 5.6-3.6 0-12.5-6-12.5-9.8C1.3 8 8.5 7 12 7s10.7 1 10.7 4.1c0 3.8-8.9 9.8-12.5 9.8-2.1 0-3.4-1.6-3.4-5.6 0-2 .1-4.6.5-6.4Z"/></symbol>
+<symbol id="rings" viewBox="0 0 24 24"><g transform="rotate(-38 12 12)"><rect x="1" y="6.5" rx="5.5" width="13" height="11"/><rect x="10" y="6.5" rx="5.5" width="13" height="11"/></g></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="4.3" transform="rotate(-44 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.3" transform="rotate(44 12 12)"/></symbol>
+</defs></svg>
+<canvas id="mx-traveller" width="600" height="600" aria-hidden="true"></canvas>
+ <main id="main" class="mx-journey mx-company">
+ <section class="mx-hero">
+  <div class="mx-copy">
+    <span class="mx-label">Careers at M3XI</span>
+    <h1>Build<br><em>with us.</em></h1>
+    <p class="mx-body">We’re looking for people who care about how technology feels to use. Our current opportunities are unpaid, remote volunteer roles with flexible hours.</p>
+    <div class="mx-actions"><a class="mx-btn mx-primary" href="#roles">Open roles</a><a class="mx-btn" href="/team/">Meet the team</a></div>
+  </div>
+  <div class="mx-stage">
+  <div class="mx-original" role="img" tabindex="0" data-sculpt="orbit" aria-label="3D sculpture. Drag or use the arrow keys to rotate. Press Home to reset."><i></i><i></i><i></i><i></i></div>
+  <div class="tools" role="group" aria-label="Sculpture controls">
+<button data-form="knot" aria-pressed="false" aria-label="Knot" title="Knot"><svg><use href="#knot"/></svg></button>
+<button data-form="link" aria-pressed="false" aria-label="Linked rings" title="Linked rings"><svg><use href="#rings"/></svg></button>
+<button data-form="orbit" aria-pressed="true" aria-label="Orbit" title="Orbit"><svg><use href="#wave"/></svg></button>
+<span></span><button id="motion" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
+</div>
 
-  <div class="honest reveal">
-    <h3>The honest bit — read before applying</h3>
+  </div>
+ </section>
+ <section class="mx-offer" id="roles"><div>
+ <div class="honest">
+    <h3>Before you apply</h3>
     <ul>
       <li><b>We are not funded.</b> M3XI LTD is a registered company in England (no. 17425819), but it is early and small.</li>
       <li>These are <b>unpaid, volunteer co-builder roles</b> for now — there is no salary yet. If and when revenue arrives, the people who built it with us are first in line.</li>
-      <li>What we can offer today: real shipped products for your portfolio, honest credit for everything you make, a small kind team, and a genuine say in what M3XI becomes.</li>
+      <li>You can show your work in your portfolio. We credit you for what you make and give you a say in what M3XI builds next.</li>
       <li>Everything is remote and flexible around your studies or job.</li>
     </ul>
-    <p style="margin:10px 0 0">If that excites you rather than puts you off — you&rsquo;re exactly who we&rsquo;re looking for.</p>
+
   </div>
 </div></section>
 
-<div class="dim">Open roles · apply via support@m3xi.com</div>
+<h2 class="mx-role-h">Open roles</h2>
 
 <section style="padding-top:24px"><div class="wrap">
   <div class="roles">
 
-    <article class="role reveal">
+    <article class="role">
       <p class="k">Engineering · CallMe</p>
       <h3>App Developer</h3>
       <p>Build features in Breeze and CallMe &mdash; live calls, matching, tables and the games people play mid-call.</p>
@@ -169,7 +100,7 @@ section{padding:56px 0;position:relative}
       </div>
     </article>
 
-    <article class="role reveal">
+    <article class="role">
       <p class="k">Design</p>
       <h3>Product / Brand Designer</h3>
       <p>Give Breeze and CallMe their own personality — screens, icons, store listings and the M3XI identity itself.</p>
@@ -184,14 +115,14 @@ section{padding:56px 0;position:relative}
       </div>
     </article>
 
-    <article class="role reveal">
+    <article class="role">
       <p class="k">Growth</p>
       <h3>Content &amp; Community</h3>
       <p>Tell the M3XI story — build-in-public posts, launches, and growing CallMe&rsquo;s community on Instagram and TikTok.</p>
       <ul>
         <li>Short-form video or writing that people actually enjoy</li>
         <li>Comfortable showing work-in-progress honestly</li>
-        <li>Bonus: student communities and app launch experience</li>
+        <li>Experience with student communities or app launches is a plus</li>
       </ul>
       <div class="apply">
         <a class="btn btn-gold" href="mailto:support@m3xi.com?subject=Application%3A%20Content%20%26%20Community%20at%20M3XI">Apply — Content</a>
@@ -199,7 +130,7 @@ section{padding:56px 0;position:relative}
       </div>
     </article>
 
-    <article class="role reveal" style="border-style:dashed;background:transparent">
+    <article class="role" style="border-style:dashed;background:transparent">
       <p class="k">Something else?</p>
       <h3>Surprise us</h3>
       <p>Writer, tester, translator, musician, spreadsheet wizard — if you&rsquo;re curious and kind and want to build, there&rsquo;s room. Tell us what you&rsquo;d love to do.</p>
@@ -211,7 +142,7 @@ section{padding:56px 0;position:relative}
 
   </div>
 
-  <div class="contact-strip reveal">
+  <div class="contact-strip">
     <div>
       <p class="eyebrow" style="margin-bottom:6px">How to apply</p>
       <p>Email us with the role in the subject line, a few lines about yourself, and one thing you&rsquo;ve made — a repo, a design, a video, anything real.</p>
@@ -220,27 +151,25 @@ section{padding:56px 0;position:relative}
   </div>
 </div></section>
 
+<section class="mx-chapter mx-job-close"><div class="mx-final" data-sculpt="robot"></div><div class="mx-copy"><h2>Curious about <em>the lab?</em></h2><p class="mx-body">Explore our questions about working alongside robots, designing wearables and bringing characters to life.</p><a class="mx-btn" href="/#explore">Inside our lab</a></div></section></main>
 <footer class="m3-foot" data-stores="off"><div class="m3-footin">
-  <div>
-    <a class="m3-brand" href="/"><img src="/M.png" alt="" width="26" height="26"> M3XI</a>
-    <p class="m3-tag">We are connected.</p>
-    <p class="m3-copy">&copy; <span id="year">2026</span> M3XI LTD &middot; London, United Kingdom</p>
-  </div>
+  <div><a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a><p class="m3-tag">We are connected.</p></div>
   <nav class="m3-footnav" aria-label="Footer">
-    <div><p class="m3-fh">Products</p><ul>
+    <div><p class="m3-fh">Apps</p><ul>
       <li><a href="/breeze/">Breeze</a></li>
       <li><a href="/callme/">CallMe</a></li>
       <li><a href="/design/">CallMe Create</a></li>
       <li><a href="/events/">CallMe Events</a></li>
     </ul></div>
-    <div><p class="m3-fh">Help</p><ul>
+    <div><p class="m3-fh">Support</p><ul>
       <li><a href="/questions/">Questions</a></li>
       <li><a href="/safety/">Safety</a></li>
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/delete-account/">Delete account</a></li>
     </ul></div>
-    <div><p class="m3-fh">M3XI</p><ul>
-      <li><a href="/">About M3XI</a></li>
+    <div><p class="m3-fh">Company</p><ul>
+      <li><a href="/#studio">About M3XI</a></li>
+      <li><a href="/#explore">Lab</a></li>
       <li><a href="/team/">Team</a></li>
       <li><a href="/jobs/" aria-current="page">Careers</a></li>
     </ul></div>
@@ -250,17 +179,16 @@ section{padding:56px 0;position:relative}
       <li><a href="/child-safety/">Child safety</a></li>
     </ul></div>
   </nav>
+</div>
+<div class="mx-colophon">
+  <span>&copy; <span id="year">2026</span> M3XI LTD</span>
+  <button class="mx-top" type="button">Back to top</button>
+  <span>London, UK <time></time></span>
 </div></footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
-<script type="module" src="/shared/network.js"></script>
-<script type="module" src="/shared/brand-fx.js"></script>
+
+<script type="module" src="/src/journey.js"></script>
+
 <script type="module" src="/shared/site-chrome.js"></script>
 </body>
 </html>

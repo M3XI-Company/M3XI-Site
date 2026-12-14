@@ -50,7 +50,7 @@ function page({ title, description, path, body, scripts = "" }) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#070809">
 <link rel="canonical" href="https://www.m3xi.com${path}" />
 <link rel="icon" type="image/png" href="/M.png" />
 <meta property="og:type" content="profile" />
@@ -65,8 +65,9 @@ function page({ title, description, path, body, scripts = "" }) {
 <link rel="stylesheet" href="/shared/site-chrome.css">
 <link rel="stylesheet" href="/shared/company.css">
 <link rel="stylesheet" href="/shared/book.css">
+<link rel="stylesheet" href="/shared/inside.css">
 </head>
-<body class="co">
+<body class="co mx-inner mx-book">
 <a class="co-skip" href="#main">Skip to the page</a>
 
 ${header({ path, section: "/team/", cta: "breeze" })}
@@ -82,10 +83,9 @@ ${TABS.map(([href, label]) => `    <li><a href="${href}"${href === path ? ' aria
 ${body}
 </main>
 
-${footer({ path: "/team/", cta: "breeze" })}
+${footer({ path, cta: "breeze" })}
 
-${scripts}<script type="module" src="/shared/brand-fx.js"></script>
-<script type="module" src="/shared/site-chrome.js"></script>
+${scripts}<script type="module" src="/shared/site-chrome.js"></script>
 </body>
 </html>
 `;
@@ -151,7 +151,7 @@ ${buttons.map(([href, label, kind]) => `      <a class="co-btn ${kind}" href="${
   </div>
 </div></section>`;
 
-const SCRIPTS = '<script type="module" src="/shared/book.js"></script>\n<script type="module" src="/shared/network.js"></script>\n';
+const SCRIPTS = '<script type="module" src="/shared/book.js"></script>\n';
 
 /* ══ 1. Modelling x Performance ══════════════════════════════════════════════ */
 

@@ -49,7 +49,7 @@ function page({ title, description, path, section, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#070809">
 <link rel="canonical" href="https://www.m3xi.com${path}" />
 <link rel="icon" type="image/png" href="/M.png" />
 <meta property="og:type" content="website" />
@@ -62,8 +62,9 @@ function page({ title, description, path, section, body }) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/site-chrome.css">
 <link rel="stylesheet" href="/shared/company.css">
+<link rel="stylesheet" href="/shared/inside.css">
 </head>
-<body class="co">
+<body class="co mx-inner mx-profile">
 <a class="co-skip" href="#main">Skip to the page</a>
 
 ${header({ path, section, cta: "breeze" })}
@@ -72,10 +73,8 @@ ${header({ path, section, cta: "breeze" })}
 ${body}
 </main>
 
-${footer({ path: section || path, cta: "breeze" })}
+${footer({ path, cta: "breeze" })}
 
-<script type="module" src="/shared/network.js"></script>
-<script type="module" src="/shared/brand-fx.js"></script>
 <script type="module" src="/shared/site-chrome.js"></script>
 </body>
 </html>
@@ -99,16 +98,7 @@ function card(p) {
       </li>`;
 }
 
-const directory = page({
-  title: "Team — M3XI",
-  description: "The people behind M3XI, the London brand behind Breeze and CallMe.",
-  path: "/team/",
-  body: `<section class="co-hero"><canvas class="co-net co-net--side" data-network="light" aria-hidden="true"></canvas><div class="co-wrap">
-  <p class="co-eyebrow">Our people</p>
-  <h1>The team behind M3XI.</h1>
-  <p class="co-lede">M3XI is the brand our products stem from. Breeze and CallMe both come from it, and these are the people who build and run them.</p>
-</div></section>
-${data.groups.map((g) => {
+const groups = data.groups.map((g) => {
     const members = people.filter((p) => p.group === g.id);
     return `
 <section class="co-sec" aria-labelledby="g-${g.id}"><div class="co-wrap">
@@ -117,21 +107,11 @@ ${data.groups.map((g) => {
 ${members.map(card).join("\n")}
   </ul>
 </div></section>`;
-  }).join("\n")}
-
-<section aria-labelledby="join-title"><div class="co-wrap">
-  <div class="co-band">
-    <div>
-      <h2 id="join-title">Work with us.</h2>
-      <p>We are a small team and we are growing. See the roles that are open, or write to us if you think you would fit.</p>
-    </div>
-    <div class="co-btns">
-      <a class="co-btn" href="/jobs/">See open roles</a>
-      <a class="co-btn co-btn--ghost" href="/contact/">Contact us</a>
-    </div>
-  </div>
-</div></section>`,
-});
+  }).join("\n");
+const template = readFileSync(resolve(root, "team/index.html"), "utf8");
+const region = /<!-- people:start -->[\s\S]*?<!-- people:end -->/;
+if (!region.test(template)) throw new Error("Missing people markers in team/index.html");
+const directory = template.replace(region, () => "<!-- people:start -->" + groups + "\n<!-- people:end -->");
 
 /* ── a profile ──────────────────────────────────────────────────────────── */
 

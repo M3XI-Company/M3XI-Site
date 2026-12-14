@@ -1,0 +1,18 @@
+@font-face{font-family:MX;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(instrument.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--panel:white;--ink:#17151b;--ink2:#59565c;--line:#35273926;--callme:#ac2350;--callme2:#851839;--gold:#ac2350;--blue:#313d62}
+body{background:#fcf9f9;letter-spacing:-.014em;font-family:MX,Inter,sans-serif}
+header.site,footer.site{background:#070809;color:white;border:none}
+.nav{height:76px}
+.brand,header.site .jp,footer.site .jp{color:white;font-family:MX,Inter,sans-serif}
+.brand{font-weight:650;font-size:21px;letter-spacing:-.04em}
+.brand .jp,footer.site .jp{display:none}
+.wrap{padding-block:clamp(45px,6vw,96px)}
+.eyebrow{font-size:15px;letter-spacing:-.01em;text-transform:none}
+.eyebrow:before{display:none}
+h1,h2{font-family:MX,Inter,sans-serif;letter-spacing:-.047em;font-weight:550}
+h1{font-size:clamp(43px,5vw,70px);letter-spacing:-.068em}
+h1 i,h1 em{font:italic 400 1.13em/1 Instrument,serif;letter-spacing:-.024em}
+.card{border:1px solid var(--line);box-shadow:0 12px 34px #2d0f2308}
+.lede,.how{color:#534b57}
+.btn{border-radius:40px;box-shadow:none}

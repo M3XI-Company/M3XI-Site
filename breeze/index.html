@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Breeze by M3XI — Your AI coach for meals and workouts</title>
 <meta name="description" content="Breeze is a fitness app with an AI coach that builds your meal plan and your daily workout, tracks your progress and matches you with gym buddies nearby. Join the waitlist for early access." />
-<meta name="theme-color" content="#F3F8FC" />
+<meta name="theme-color" content="#070809">
 <link rel="canonical" href="https://www.m3xi.com/breeze/" />
 <link rel="icon" type="image/png" href="/M.png" />
 <meta property="og:type" content="website" />
@@ -21,48 +21,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600&family=Caveat:wght@600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/site-chrome.css">
 <link rel="stylesheet" href="/src/breeze.css">
+<link rel="stylesheet" href="/shared/inside.css">
 </head>
-<body class="bz">
+<body class="bz mx-inner mx-breeze">
 
 <a class="bz-skip" href="#main">Skip to the page</a>
 
-<header class="m3-head"><div class="m3-bar">
-  <a class="m3-brand" href="/"><img src="/M.png" alt="" width="30" height="30"> M3XI <span class="m3-jp" aria-hidden="true">三X一</span></a>
-  <nav class="m3-nav" aria-label="Main">
-    <ul class="m3-links">
-      <li class="m3-prod">
-        <details class="m3-drop m3-here">
-          <summary>Products</summary>
-          <div class="m3-menu m3-menu--left">
-            <p class="m3-menu-h">Software products</p>
-            <ul>
-              <li><a href="/breeze/" aria-current="page"><b>Breeze</b><small>Your AI fitness coach. Join the waitlist</small></a></li>
-              <li><a href="/callme/"><b>CallMe</b><small>Video call new people</small></a></li>
-            </ul>
-            <p class="m3-menu-h">More from CallMe</p>
-            <ul>
-              <li><a href="/design/"><b>Create</b><small>Design your own cards</small></a></li>
-              <li><a href="/events/"><b>Events</b><small>What&rsquo;s on</small></a></li>
-            </ul>
-          </div>
-        </details>
-      </li>
-      <li><a href="/team/">Team</a></li>
-      <li><a href="/jobs/">Careers</a></li>
-      <li class="m3-help">
-        <details class="m3-drop">
-          <summary>Help</summary>
-          <ul class="m3-menu">
-            <li><a href="/questions/"><b>Questions</b><small>The short answers about CallMe</small></a></li>
-            <li><a href="/safety/"><b>Safety</b><small>How we keep calls safe</small></a></li>
-            <li><a href="/contact/"><b>Contact</b><small>Write to a person at M3XI</small></a></li>
-          </ul>
-        </details>
-      </li>
-    </ul>
-  </nav>
-  <a class="m3-get m3-get--breeze" href="/breeze/#waitlist">Join the waitlist</a>
-</div></header>
+<header class="m3-head">
+  <div class="m3-bar">
+    <a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a>
+    <nav class="m3-nav" aria-label="Main" id="mx-nav">
+      <details class="m3-drop"><summary>Apps</summary><div class="m3-menu"><a href="/#apps">All apps</a><a href="/breeze/" aria-current="page"><img src="/img/breeze/breeze-icon-192.png" alt="" width="25" height="25">Breeze</a><a href="/callme/"><img src="/callme-icon.png" alt="" width="25" height="25">CallMe</a><a href="/design/">CallMe Create</a><a href="/events/">Events</a></div></details>
+      <a href="/#explore">Lab</a>
+      <details class="m3-drop"><summary>Company</summary><div class="m3-menu"><a href="/#studio">About M3XI</a><a href="/team/">Team</a><a href="/jobs/">Careers</a></div></details>
+      <details class="m3-drop"><summary>Support</summary><div class="m3-menu"><a href="/questions/">Questions</a><a href="/safety/">Safety</a><a href="/contact/">Contact</a></div></details>
+    </nav>
+    <a class="m3-get m3-get--breeze" href="#waitlist">Join the waitlist</a>
+    <button class="mx-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mx-nav"><i></i><i></i></button>
+  </div>
+  <span class="mx-progress" aria-hidden="true"></span>
+</header>
 
 <main id="main" tabindex="-1">
 
@@ -76,7 +54,7 @@
       <img src="/img/breeze/breeze-icon-192.png" width="56" height="56" alt="">
       <span><b>Breeze</b><small>by M3XI</small></span>
     </p>
-    <h1 id="hero-title">Your AI coach for meals and workouts.</h1>
+    <h1 id="hero-title">Your AI coach for <em>every day.</em></h1>
     <p class="bz-lede">Tell Breeze your goal. It builds your meal plan and your workout for the day, tracks how you are doing, and helps you find people to train with.</p>
 
     <div id="waitlist" class="bz-signup">
@@ -107,7 +85,7 @@
          <img src="/img/breeze/hero-screen.png" width="1170" height="2532" alt="…">
          or a muted, looping <video> of the same shape. -->
     <div class="bz-phone bz-phone--hero">
-      <video src="/img/breeze/demo.mp4" poster="/img/breeze/demo-poster.jpg" muted loop playsinline autoplay controls preload="metadata" aria-label="Breeze on a phone: Michael asks how to train shoulders with dumbbells, and Breeze shows the seated dumbbell press and the muscles it works, then changes his session to legs, swaps his dinner for spaghetti, shows his week and progress, and finds a training partner at his gym."></video>
+      <video src="/img/breeze/demo.mp4" poster="/img/breeze/demo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Breeze on a phone: Michael asks how to train shoulders with dumbbells, and Breeze shows the seated dumbbell press and the muscles it works, then changes his session to legs, swaps his dinner for spaghetti, shows his week and progress, and finds a training partner at his gym."></video>
     </div>
     <p class="bz-note" aria-hidden="true">opening soon</p>
   </div>
@@ -229,26 +207,23 @@
 </main>
 
 <footer class="m3-foot" data-stores="off"><div class="m3-footin">
-  <div>
-    <a class="m3-brand" href="/"><img src="/M.png" alt="" width="26" height="26"> M3XI</a>
-    <p class="m3-tag">We are connected.</p>
-    <p class="m3-copy">&copy; <span id="year">2026</span> M3XI LTD &middot; London, United Kingdom</p>
-  </div>
+  <div><a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a><p class="m3-tag">We are connected.</p></div>
   <nav class="m3-footnav" aria-label="Footer">
-    <div><p class="m3-fh">Products</p><ul>
+    <div><p class="m3-fh">Apps</p><ul>
       <li><a href="/breeze/" aria-current="page">Breeze</a></li>
       <li><a href="/callme/">CallMe</a></li>
       <li><a href="/design/">CallMe Create</a></li>
       <li><a href="/events/">CallMe Events</a></li>
     </ul></div>
-    <div><p class="m3-fh">Help</p><ul>
+    <div><p class="m3-fh">Support</p><ul>
       <li><a href="/questions/">Questions</a></li>
       <li><a href="/safety/">Safety</a></li>
       <li><a href="/contact/">Contact</a></li>
       <li><a href="/delete-account/">Delete account</a></li>
     </ul></div>
-    <div><p class="m3-fh">M3XI</p><ul>
-      <li><a href="/">About M3XI</a></li>
+    <div><p class="m3-fh">Company</p><ul>
+      <li><a href="/#studio">About M3XI</a></li>
+      <li><a href="/#explore">Lab</a></li>
       <li><a href="/team/">Team</a></li>
       <li><a href="/jobs/">Careers</a></li>
     </ul></div>
@@ -258,6 +233,11 @@
       <li><a href="/child-safety/">Child safety</a></li>
     </ul></div>
   </nav>
+</div>
+<div class="mx-colophon">
+  <span>&copy; <span id="year">2026</span> M3XI LTD</span>
+  <button class="mx-top" type="button">Back to top</button>
+  <span>London, UK <time></time></span>
 </div></footer>
 
 <script type="module" src="/src/breeze.js"></script>
