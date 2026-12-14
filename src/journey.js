@@ -90,6 +90,7 @@ const clamp = (t) => Math.min(1, Math.max(0, t));
 const smooth = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 const mix = (a, b, t) => (1 - t) * a + t * b;
 const company = !!document.querySelector('.mx-company');
+const product = document.querySelector('.bs-feature .mx-device');
 function init() {
   const renderer = new WebGLRenderer({
     canvas,
@@ -177,7 +178,9 @@ function init() {
     }
     if (a === b) f = 0;
     const lab = slots[i].hasAttribute('data-focus') && slots[i + 1]?.hasAttribute('data-focus');
-    const blend = playing ? smooth((f - (lab ? 0.2 : 0.14)) / (lab ? 0.6 : 0.72)) : Number(f > 0.5);
+    // Let a product settle before the visitor starts using the screen controls.
+    const dwell = product ? 0.28 : lab ? 0.2 : 0.14;
+    const blend = playing ? smooth((f - dwell) / (1 - 2 * dwell)) : Number(f > 0.5);
     const current = blend < 0.5 ? i : Math.min(i + 1, poses.length - 1);
     const selected = slots[current].dataset.focus;
     document.querySelectorAll('.mx-study').forEach((section) => {
@@ -235,6 +238,7 @@ function init() {
   const rig = character && characterRig(shape('puppet'));
   moods?.addEventListener('click', update);
   gestures?.addEventListener('click', update);
+  product?.addEventListener('productchange', update);
   function draw(now) {
     frame = 0;
     if (document.hidden || canvas.hidden) return;

@@ -2,8 +2,10 @@
  * m3xi.com/contact/ — the form opens the visitor's own email app with the
  * message filled in. Nothing is sent to a server from this page.
  */
-// Match only the three public study links. Never put arbitrary URL text into the form.
+// Only recognised topics can preselect an enquiry type.
 const topics = new Map([
+  ['services', 'Website / Software project'],
+  ['research', 'Research collaboration'],
   ['control', 'Glasses / Robot control'],
   ['coaching', 'Glasses / Coaching'],
   ['mobility', 'Glasses / Mobility'],

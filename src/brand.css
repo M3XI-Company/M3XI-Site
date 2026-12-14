@@ -1,0 +1,234 @@
+/* Public company pages. The product sites keep their own typography and colours. */
+.mx-brand {
+  --bs-space: clamp(68px, 7.5vw, 128px);
+  --bs-title: clamp(3.75rem, 6.3vw, 7rem);
+}
+.mx-brand .mx-journey .mx-hero {
+  position: relative;
+  grid-template-columns: 51% 49%;
+  min-height: clamp(550px, calc(85svh - var(--mx-bar)), 960px);
+  padding: clamp(50px, 5vw, 85px) 0;
+}
+.mx-brand .mx-hero h1 {
+  font: 540 clamp(3.6rem, 7.85vw, 8.2rem)/.98 var(--mx-font);
+  letter-spacing: -.082em;
+  text-wrap: initial;
+}
+.mx-brand .mx-hero h1 span {
+  color: #9ab6ff;
+  background: linear-gradient(112deg, #c6d8ff 2%, #90afff 43%, #5e85ff 90%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: .06em;
+}
+.mx-services .mx-hero h1, .mx-about .mx-hero h1 { font-size: min(7.1vw, 7.5rem) }
+.mx-corporate .mx-hero h1 { font-size: min(8.65vw, 9rem) }
+.mx-corporate .mx-hero .mx-primary { margin-top: clamp(33px, 3.45vw, 60px) }
+.mx-brand .mx-hero .mx-copy { padding: 0 }
+.mx-brand .mx-journey .mx-body {
+  font-size: clamp(1.03rem, 1.38vw, 1.4rem);
+  color: #bcc2d0;
+  line-height: 1.57;
+  letter-spacing: -.019em;
+  max-width: 25em;
+  margin: clamp(22px, 2.1vw, 36px) 0 clamp(28px, 2.5vw, 42px);
+}
+.mx-brand .mx-hero .mx-body { max-width: min(25em, 93%) }
+.mx-brand .mx-label {
+  font-size: clamp(.97rem, 1.12vw, 1.2rem);
+  letter-spacing: -.016em;
+  margin-bottom: clamp(16px, 1.7vw, 27px);
+}
+.mx-brand .mx-journey .mx-primary {
+  background: #4168f7;
+  background-image: linear-gradient(149deg,#6285ff,#3558dd);
+  box-shadow: inset 0 1px 1px #ffffff55,0 6px 26px -13px #3f6aff88;
+  font-weight: 520;
+  gap: 18px;
+}
+.mx-brand .mx-btn svg, .bs-more svg { transition: transform .25s }
+.mx-brand .mx-btn:hover svg, .bs-more a:hover svg { transform: translateX(4px) }
+.mx-brand .mx-btn[href^="#"]:hover svg { transform: translateY(3px) }
+.mx-brand .mx-stage { margin: 0 -6% 0 0; position: relative }
+.mx-brand .mx-original { aspect-ratio: 1.13 }
+.mx-brand .mx-original:before, .bs-glasses:before {
+  content: "";
+  position: absolute;
+  inset: -14% -4%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #2149c74a, #0d225229 66%, transparent 100%);
+  mask-image: none;
+}
+.mx-brand .mx-stage .tools {
+  margin: 0;
+  position: absolute;
+  bottom: -35px;
+  right: 5.5%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  gap: 0;
+}
+.mx-brand .mx-journey .tools button {
+  width: 42px;
+  height: 42px;
+  color: #9ca6be;
+}
+.mx-brand .tools span { margin: 0 8px }
+.mx-brand .mx-journey .tools button[aria-pressed=true] {
+  background: #15203a;
+  color: #afc7ff;
+  box-shadow: none;
+}
+.mx-brand .mx-journey .tools button:hover { color: white }
+.mx-brand .mx-journey #motion { border: 1px solid #ffffff25; width: 38px; height: 38px }
+.mx-brand .mx-journey .mx-actions { gap: 16px 27px }
+.bs-link { font-weight: 500; padding: 6px 0; border-bottom: 1px solid #ffffff55 }
+.bs-link:hover { color: #b8ccff; border-color: currentColor }
+.mx-brand .mx-journey :is(.bs-products,.bs-split,.bs-research) {
+  position: relative;
+  border-top: 1px solid var(--mx-line);
+}
+.mx-brand .mx-journey .bs-products {
+  padding: clamp(36px, 3.6vw, 64px) 0 clamp(70px, 6vw, 99px);
+}
+.bs-anchor { position: absolute; top: 0; left: 0 }
+.bs-head, .bs-switch, .bs-switch a, .bs-more a {
+  display: flex;
+  align-items: center;
+}
+.bs-head {
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  gap: 12px;
+}
+.mx-brand .mx-journey .bs-head h2 { font-size: clamp(1.95rem, 3.3vw, 3.75rem) }
+.bs-switch { gap: clamp(24px, 3.4vw, 55px) }
+.bs-switch a {
+  gap: 12px;
+  padding: 11px 0 14px;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  letter-spacing: -.034em;
+  font-weight: 510;
+  color: #a4adbf;
+  border-bottom: 2px solid transparent;
+}
+.bs-switch img { width: 1.7em; height: auto; border-radius: 24% }
+.bs-switch a[aria-selected=true] { color: white; border-color: #b4c9ff }
+.bs-switch a:hover { color: white }
+.bs-feature, .mx-brand .mx-journey .bs-research, .mx-brand .mx-journey .bs-split {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8%;
+  align-items: center;
+}
+.bs-feature {
+  padding-top: clamp(8px, 1.5vw, 30px);
+  border: none;
+}
+.bs-feature .mx-machine { grid-column: 1; grid-row: 1 }
+.bs-feature .mx-device { width: min(100%, 64svh, 625px); min-width: 68% }
+.bs-feature .mx-device:before {
+  background: radial-gradient(closest-side, #165cb73b, transparent);
+}
+.mx-brand .mx-journey .bs-screens {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%,-10%);
+  margin: 0;
+  width: max-content;
+}
+.bs-detail h3, .mx-brand .mx-journey .bs-research h2 {
+  font: 530 var(--bs-title)/1.02 var(--mx-font);
+  letter-spacing: -.074em;
+  margin: 0 0 0 -.05em;
+}
+.bs-feature.mx-callme .mx-label { color: #ffa6c0 }
+.bs-feature.mx-breeze .mx-label, .bs-research .mx-label { color: #91dafa }
+.mx-brand .mx-journey .bs-research { padding: clamp(38px, 4.5vw, 74px) 0 }
+.bs-glasses { width: 100%; aspect-ratio: 1.16; position: relative }
+.bs-glasses:before { filter: hue-rotate(-32deg) }
+.mx-brand .mx-journey .bs-split { align-items: start; padding-block: var(--bs-space); z-index: 2 }
+.bs-more { display: grid }
+.bs-more a {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--mx-line);
+  padding: 20px 0;
+  font-size: clamp(1.25rem, 1.7vw, 2rem);
+  font-weight: 460;
+  letter-spacing: -.045em;
+}
+.bs-more a:first-child { padding-top: 6px }
+.bs-more a svg { width: 24px; height: 24px; color: #97a2b7 }
+.bs-more a:hover, .bs-more a:hover svg { color: #a9c5ff }
+.mx-brand .mx-journey .bs-about { padding-block: clamp(48px, 5vw, 88px) }
+.bs-items .gx-link { margin-top: 14px }
+.mx-brand .mx-journey .bs-founder { align-items: center }
+.bs-founder img {
+  width: min(100%, 355px);
+  height: auto;
+  border-radius: 18px;
+  display: block;
+}
+@media (min-width: 761px) {
+  .bs-split #approach { position: sticky; top: calc(var(--mx-bar) + 54px) }
+}
+.bs-products:not(:has([role="tablist"])) .bs-screens { display: none }
+.bs-items h3 { font-size: clamp(1.45rem,2.1vw,2.35rem); line-height: 1.16; font-weight: 510; letter-spacing: -.045em }
+.bs-items p { font-size: clamp(1rem,1.27vw,1.33rem); margin-top: 17px; color: #b8becc }
+.bs-items div + div { border-top: 1px solid var(--mx-line); padding-top: 34px; margin-top: 34px }
+.mx-brand .mx-section-head { background: #070809 }
+.mx-brand .mx-journey .mx-study p { margin: 18px 0 0 }
+.mx-brand .mx-journey .mx-close { gap: 30px }
+.mx-brand .mx-journey .mx-close h2 { max-width: 12em }
+.mx-brand .mx-journey .mx-study .mx-label { margin-bottom: 14px }
+@media (max-width: 1020px) {
+  .mx-brand .mx-journey .mx-hero { min-height: 490px }
+  .mx-brand .mx-stage { margin-right: -3% }
+  .mx-brand .mx-journey .mx-primary { font-size: .94rem; min-height: 48px; padding-inline: 20px; gap: 12px }
+  .mx-brand .mx-journey .mx-actions { gap: 16px 18px }
+  .bs-link { font-size: .94rem }
+  .mx-brand .mx-journey .bs-research { padding: 64px 0 }
+}
+@media (max-width: 760px) {
+  .mx-brand { --bs-title: clamp(2.8rem, 13vw, 4.5rem); --bs-space: 54px }
+  .mx-brand .mx-journey .mx-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding: clamp(43px, 6svh, 70px) 0 35px;
+    gap: 20px;
+  }
+  .mx-brand .mx-hero h1 { font-size: min(17.5vw, 6.9rem) }
+  .mx-services .mx-hero h1, .mx-about .mx-hero h1 { font-size: min(15.6vw, 5.95rem) }
+  .mx-corporate .mx-hero .mx-primary { margin-top: 28px }
+  .mx-brand .mx-journey .mx-body { max-width: 30em; font-size: 1.035rem; line-height: 1.5; margin: 18px 0 24px }
+  .mx-brand .mx-stage { margin: auto; width: min(100%, 410px) }
+  .mx-brand .mx-original { aspect-ratio: 1.12 }
+  .mx-brand .mx-stage .tools { position: relative; right: auto; bottom: auto; margin-top: 8px }
+  .mx-brand .mx-journey .bs-products { padding-top: 36px; padding-bottom: 83px }
+  .bs-head { align-items: start; flex-direction: column; gap: 20px }
+  .bs-switch { gap: 30px; width: 100%; border-bottom: 1px solid var(--mx-line) }
+  .bs-switch a { padding: 8px 0 12px; gap: 9px; font-size: 1rem }
+  .bs-feature, .mx-brand .mx-journey .bs-research, .mx-brand .mx-journey .bs-split {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+  .bs-feature { padding-top: 32px }
+  .bs-feature .mx-machine { grid-row: auto }
+  .bs-feature .mx-device { width: min(100%, 380px); min-width: 0 }
+  .mx-brand .mx-label { margin-bottom: 12px; font-size: .92rem }
+  .mx-brand .mx-journey .mx-study p { margin: 14px 0 0 }
+  .mx-brand .mx-journey .bs-research { padding: 51px 0 38px; gap: 10px }
+  .bs-glasses { max-width: 440px; margin: auto }
+  .bs-more a { padding-block: 17px }
+  .mx-brand .mx-journey .bs-split { gap: 32px }
+  .mx-brand .mx-journey .bs-research h2 { font-size: clamp(2.7rem,11.9vw,4.4rem) }
+  .mx-brand .mx-journey .mx-close { align-items: start }
+}
+@media (max-width: 375px) {
+  .mx-brand .mx-journey .mx-primary { font-size: .865rem; gap: 10px; padding-inline: 15px }
+  .bs-link { font-size: .87rem }
+  .bs-feature .mx-select button { padding-inline: 10px }
+}

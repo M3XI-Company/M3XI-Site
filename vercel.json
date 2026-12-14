@@ -142,26 +142,6 @@
       "permanent": false
     },
     {
-      "source": "/about",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/about/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/services",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/services/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/projects",
       "destination": "/",
       "permanent": true

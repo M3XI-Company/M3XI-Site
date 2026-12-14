@@ -116,6 +116,7 @@ export default defineConfig({
         // waitlist page moved to _on_hold/ on 13 Sep 2026; vercel.json
         // redirects their old URLs.
         index: resolve(__dirname, "index.html"),
+        about: resolve(__dirname, "about/index.html"),
         glasses: resolve(__dirname, "glasses/index.html"),
         breeze: resolve(__dirname, "breeze/index.html"),
         callme: resolve(__dirname, "callme/index.html"),
@@ -132,9 +133,8 @@ export default defineConfig({
         // a published CSAE standards page; the Play declaration links here.
         childSafety: resolve(__dirname, "child-safety/index.html"),
         contact: resolve(__dirname, "contact/index.html"),
-        // /services/ is gone (client services and M3XI Spatial are no longer
-        // offered): the old page is _on_hold/services.html, and vercel.json
-        // sends its URLs to the front page.
+        research: resolve(__dirname, "research/index.html"),
+        services: resolve(__dirname, "services/index.html"),
         jobs: resolve(__dirname, "jobs/index.html"),
         michael: resolve(__dirname, "michael/index.html"),
         // Michael's booklets and CV: written by tools/build-portfolio.mjs. Their
