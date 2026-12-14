@@ -8,24 +8,32 @@ import {
   Quaternion,
 } from 'three';
 import { count, form } from './forms';
+import { gripperRig } from './hand';
 import { characterRig } from './character';
 import { fin, metal } from './metal';
 
+const cache = new Map();
 const slots = [...document.querySelectorAll('[data-sculpt]')];
 const canvas = document.getElementById('mx-traveller');
 const motion = document.querySelector('#motion');
 const choices = [...document.querySelectorAll('[data-form]')];
 const character = document.querySelector('[data-sculpt="puppet"]');
 const moods = document.querySelector('.mx-moods');
-if (character && moods) {
-  moods.hidden = false;
-  const options = [...moods.querySelectorAll('button')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const media = matchMedia('(max-width:760px)');
+const gripper = document.querySelector('[data-sculpt="gripper"]');
+const gestures = document.querySelector('.gx-grip');
+const status = document.querySelector('.gx-status');
+function setupControl(slot, group, change) {
+  if (!slot || !group) return;
+  group.hidden = false;
+  const options = [...group.querySelectorAll('button')];
   options.forEach((option) =>
     option.addEventListener('click', () => {
-      character.dataset.mood = option.dataset.expression;
+      change(option);
       // A button near a section boundary may still be visible after the next
       // sculpture has started to appear. Bring its own subject back into view.
-      const panel = document.getElementById(character.dataset.focus).getBoundingClientRect();
+      const panel = document.getElementById(slot.dataset.focus).getBoundingClientRect();
       const delta = panel.top + panel.height / 2 - innerHeight * (media.matches ? 0.754 : 0.53);
       if (Math.abs(delta) > panel.height * 0.17) {
         const instant = reduce.matches || document.body.classList.contains('mx-still');
@@ -35,9 +43,35 @@ if (character && moods) {
     }),
   );
 }
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const media = matchMedia('(max-width:760px)');
-const cache = new Map();
+setupControl(character, moods, (option) => {
+  character.dataset.mood = option.dataset.expression;
+});
+setupControl(gripper, gestures, (option) => {
+  gripper.dataset.grip = option.dataset.hand;
+  status.textContent = {
+    open: 'The gripper reaches forward.',
+    turn: 'The gripper turns with the wrist.',
+    pinch: 'The gripper closes with your hand.',
+  }[gripper.dataset.grip];
+  if (canvas.hidden) handPose(gripper.dataset.grip);
+});
+let handPose;
+if (gripper) {
+  document.querySelector('.gx-demo').hidden = false;
+  handPose = gripperRig(shape('gripper'), shape('pinch'), document.querySelector('.gx-joints'));
+  handPose('open');
+  choices.forEach((button) =>
+    button.addEventListener('click', () => {
+      const frame = button.dataset.form === 'glasses' ? 'robot control' : 'sensing';
+      slots[0].setAttribute(
+        'aria-label',
+        '3D model of the ' +
+          frame +
+          ' glasses. Drag or use the arrow keys to rotate. Press Home to reset.',
+      );
+    }),
+  );
+}
 function shape(name) {
   if (!cache.has(name)) cache.set(name, form(name));
   return cache.get(name);
@@ -48,6 +82,9 @@ const looks = {
   puppet: [1, 0.53, 0.19],
   breeze: [0.1, 0.78, 1],
   glasses: [0.08, 0.86, 1],
+  gripper: [0.08, 0.72, 1],
+  sensing: [1, 0.36, 0.115],
+  depth: [0.13, 0.94, 0.67],
 };
 const clamp = (t) => Math.min(1, Math.max(0, t));
 const smooth = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
@@ -197,6 +234,7 @@ function init() {
   }
   const rig = character && characterRig(shape('puppet'));
   moods?.addEventListener('click', update);
+  gestures?.addEventListener('click', update);
   function draw(now) {
     frame = 0;
     if (document.hidden || canvas.hidden) return;
@@ -222,10 +260,14 @@ function init() {
       selection = null;
       const key = a + ':' + b + ':' + blend;
       const acting = (a === 'puppet' && blend < 1) || (b === 'puppet' && blend > 0);
-      if (acting || key !== lastPair) {
+      const moving = (a === 'gripper' && blend < 1) || (b === 'gripper' && blend > 0);
+      if (moving || acting || key !== lastPair) {
         const pose = acting && rig(character.dataset.mood, t, playing ? dt : 0);
-        const base = a === 'puppet' && acting ? pose : shape(a);
-        transform(base, blend === 0 ? base : b === 'puppet' && acting ? pose : shape(b), blend);
+        const arm = moving && handPose(gripper.dataset.grip, playing ? dt : 0);
+        const currentShape = (name) =>
+          (name === 'puppet' && pose) || (name === 'gripper' && arm) || shape(name);
+        const base = currentShape(a);
+        transform(base, blend === 0 ? base : currentShape(b), blend);
         lastPair = key;
       }
     }
@@ -324,9 +366,23 @@ function init() {
 function fallback() {
   document.body.classList.remove('mx-running');
   canvas.hidden = true;
-  motion.parentElement.hidden = true;
+  if (gripper) {
+    motion.hidden = true;
+    motion.previousElementSibling.hidden = true;
+    choices.forEach(
+      (button) =>
+        (button.onclick = () => {
+          slots[0].dataset.sculpt = button.dataset.form;
+          choices.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          slots[0].setAttribute('aria-label', button.textContent + ' glasses concept');
+        }),
+    );
+  } else motion.parentElement.hidden = true;
   slots[0].removeAttribute('tabindex');
-  slots[0].setAttribute('aria-label', 'Sculpture of linked metal fins');
+  slots[0].setAttribute(
+    'aria-label',
+    gripper ? 'Smart glasses concept' : 'Sculpture of linked metal fins',
+  );
   const studies = slots.filter((slot) => slot.dataset.focus);
   if (!studies.length) return;
   const notes = document.querySelector('.mx-notes');

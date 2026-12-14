@@ -2,6 +2,15 @@
  * m3xi.com/contact/ — the form opens the visitor's own email app with the
  * message filled in. Nothing is sent to a server from this page.
  */
+// Match only the three public study links. Never put arbitrary URL text into the form.
+const topics = new Map([
+  ['control', 'Glasses / Robot control'],
+  ['coaching', 'Glasses / Coaching'],
+  ['mobility', 'Glasses / Mobility'],
+]);
+const topic = topics.get(new URLSearchParams(location.search).get('topic'));
+if (topic) document.getElementById('cf-type').value = topic;
+
 document.getElementById('cf').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = (id) => document.getElementById(id).value;

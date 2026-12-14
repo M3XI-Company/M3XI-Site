@@ -211,3 +211,6 @@ body:not(.mx-running) [data-sculpt]{background:var(--still) center /contain no-r
   .mx-model{width:min(32svh,86%)}
   .mx-study{scroll-margin-top:calc(32svh + 60px)}
 }
+
+.mx-journey .gx-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#afcaff;font-weight:520;border-bottom:1px solid #afcaff66;padding-block:7px}
+.mx-journey .gx-link:is(:hover,:focus-visible){border-color:white;color:white}

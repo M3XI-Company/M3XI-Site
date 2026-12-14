@@ -30,6 +30,7 @@ export const PAGES = {
   "michael/portfolio/engineering.html": {path: "/michael/portfolio/", section: "/team/"},
   "michael/portfolio/cv.html": {path: "/michael/portfolio/", section: "/team/"},
   "index.html": { path: "/", cta: "breeze" },
+  "glasses/index.html": { path: "/glasses/" },
   "breeze/index.html": { path: "/breeze/", cta: "breeze" },
   "callme/index.html": { path: "/callme/", cta: "callme" },
   "design/index.html": { path: "/design/", cta: "callme" },
@@ -93,6 +94,7 @@ export function footer({ path, cta = "breeze" }) {
       ${a("/#studio", "About M3XI")}
       ${a("/#websites", "Client websites")}
       ${a("/#explore","Lab")}
+      ${a("/glasses/", "Smart glasses")}
       ${a("/team/", "Team")}
       ${a("/jobs/", "Careers")}
     </ul></div>

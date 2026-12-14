@@ -116,6 +116,7 @@ export default defineConfig({
         // waitlist page moved to _on_hold/ on 13 Sep 2026; vercel.json
         // redirects their old URLs.
         index: resolve(__dirname, "index.html"),
+        glasses: resolve(__dirname, "glasses/index.html"),
         breeze: resolve(__dirname, "breeze/index.html"),
         callme: resolve(__dirname, "callme/index.html"),
         // CallMe questions and safety have their own pages; the front page

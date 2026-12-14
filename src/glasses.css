@@ -1,0 +1,245 @@
+/* Glasses studies */
+.mx-optics .mx-journey .tools [data-form] {
+  width: auto;
+  padding: 0 16px;
+  font-size: 0.95rem;
+}
+.mx-optics .mx-journey .tools [data-form='glasses'][aria-pressed='true'] {
+  color: #b0f4ff;
+  background: #123349;
+}
+.mx-optics .mx-journey .tools [data-form='sensing'][aria-pressed='true'] {
+  color: #ffe2cd;
+  background: #512619;
+}
+.mx-optics .mx-hero .mx-label {
+  margin-bottom: 26px;
+}
+.mx-optics .mx-hero h1 em {
+  background-image: linear-gradient(115deg, #acf2ff, #6a96ff);
+}
+.mx-optics .mx-lab-grid {
+  padding-top: 18px;
+}
+.mx-optics .mx-lab .mx-section-head {
+  background: #070809;
+  box-shadow: 0 6px 16px 4px #070809;
+}
+.mx-optics .mx-notes {
+  padding-block: 6vh;
+}
+.mx-optics .mx-study {
+  min-height: 66svh;
+  scroll-margin-top: max(0px, calc(15svh - var(--mx-bar)));
+}
+.mx-optics .mx-journey .mx-study p.mx-body {
+  font-size: clamp(1.02rem, 1.28vw, 1.32rem);
+  max-width: 31em;
+}
+.mx-optics .mx-study .mx-label {
+  color: #84dfff;
+}
+.mx-optics #breeze .mx-label {
+  color: #ffb080;
+}
+.mx-optics #access .mx-label {
+  color: #83ecc2;
+}
+.mx-optics .gx-grip {
+  margin-top: 23px;
+  width: max-content;
+}
+.mx-optics .gx-grip button {
+  min-height: 40px;
+}
+.mx-optics .gx-status {
+  font-size: 0.91rem;
+  color: #a5b3c9;
+  margin-top: 11px;
+}
+.mx-optics .gx-invite {
+  position: relative;
+  z-index: 2;
+}
+.gx-list {
+  margin: 48px 0 clamp(56px, 7vw, 110px);
+  border-bottom: 1px solid var(--mx-line);
+}
+.gx-list a {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 0.73fr;
+  align-items: center;
+  border-top: 1px solid var(--mx-line);
+  gap: 4%;
+  padding: 34px 0;
+}
+.gx-list h3 {
+  font: 515 clamp(1.6rem, 2.5vw, 2.8rem) / 1.15 var(--mx-font);
+  letter-spacing: -0.05em;
+}
+.gx-list p {
+  color: #c3c8d4;
+  font-size: clamp(1rem, 1.14vw, 1.18rem);
+  line-height: 1.6;
+}
+.gx-list span {
+  justify-self: end;
+  color: #a9c1ff;
+}
+.gx-list b {
+  font-weight: 400;
+  display: inline-block;
+  margin-left: 5px;
+  transition: transform 0.24s;
+}
+.gx-list a:is(:hover, :focus-visible) span {
+  color: white;
+}
+.gx-list a:is(:hover, :focus-visible) b {
+  transform: translate(3px, -3px);
+}
+.mx-optics [data-sculpt='sensing'],
+.mx-optics [data-sculpt='depth'] {
+  --still: url(/connections/sensing.webp);
+}
+.mx-optics [data-sculpt='depth'] {
+  --still: url(/connections/depth.webp);
+}
+.mx-optics [data-sculpt='gripper'] {
+  --still: url(/connections/gripper.webp);
+}
+.mx-optics [data-grip='pinch'] {
+  --still: url(/connections/pinch.webp);
+}
+@media (max-width: 960px) {
+  .gx-list a {
+    grid-template-columns: 1fr 1.28fr auto;
+    gap: 20px;
+  }
+  .mx-optics .mx-lab-grid {
+    gap: 4%;
+  }
+}
+@media (max-width: 760px) {
+  .mx-optics .mx-journey .tools [data-form] {
+    padding: 0 10px;
+    font-size: 0.86rem;
+  }
+  .mx-optics .mx-study {
+    padding: 30px 0;
+    min-height: 51svh;
+    scroll-margin-top: calc(30svh + 56px);
+  }
+  .mx-optics .mx-model {
+    width: min(30svh, 82%);
+  }
+  .mx-optics .mx-study h3 {
+    font-size: clamp(1.8rem, 7.5vw, 2.3rem);
+  }
+  .mx-optics .mx-study .mx-label {
+    margin-bottom: 14px;
+  }
+  .mx-optics .mx-journey .mx-study p.mx-body {
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.43;
+  }
+  .mx-optics .mx-notes {
+    padding-block: 0 8vh;
+  }
+  .mx-optics .gx-grip {
+    margin-top: 16px;
+  }
+  .gx-list {
+    margin-top: 34px;
+  }
+  .gx-list a {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px 0;
+  }
+  .gx-list span {
+    justify-self: start;
+  }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  .mx-optics .mx-model {
+    width: min(24svh, 72%);
+  }
+  .mx-optics .mx-study {
+    scroll-margin-top: calc(24svh + 56px);
+    padding: 22px 0;
+  }
+}
+
+.gx-demo:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 24px;
+}
+.mx-journey .gx-hand {
+  width: clamp(85px, 9vw, 144px);
+  height: auto;
+  flex: none;
+  stroke: none;
+  overflow: visible;
+  background: radial-gradient(closest-side, #16425977, transparent);
+}
+.mx-optics .gx-demo .gx-grip {
+  margin: 0;
+}
+.mx-optics .gx-demo .gx-status {
+  max-width: 17em;
+  font-size: 0.9rem;
+  color: #c9def2;
+  line-height: 1.4;
+}
+.mx-optics .gx-sim {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 13px;
+  color: #a0aabf;
+}
+.mx-optics [data-grip='turn'] {
+  --still: url(/connections/turn.webp);
+}
+@media (max-width: 1130px) {
+  .mx-optics .gx-demo {
+    gap: 11px;
+  }
+  .mx-optics .gx-grip button {
+    padding-inline: 10px;
+  }
+  .mx-journey .gx-hand {
+    width: 80px;
+  }
+}
+@media (max-width: 880px) {
+  .mx-optics .gx-grip button {
+    font-size: 0.86rem;
+    padding-inline: 9px;
+  }
+  .mx-optics .gx-demo {
+    margin-top: 16px;
+  }
+  .mx-optics .mx-tabs {
+    gap: 12px;
+  }
+}
+@media (max-width: 375px) {
+  .mx-optics .gx-grip button {
+    font-size: 0.81rem;
+    padding-inline: 7px;
+  }
+  .mx-optics .mx-tabs {
+    gap: 9px;
+    font-size: 0.78rem;
+  }
+  .mx-journey .gx-hand {
+    width: 64px;
+  }
+  .mx-optics .gx-demo .gx-status {
+    font-size: 0.8rem;
+  }
+}

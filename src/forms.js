@@ -103,6 +103,8 @@ export function form(name) {
       );
       break;
     }
+    case 'gripper':
+    case 'pinch':
     case 'robot':
       orientation = [0.24, -0.29, -0.045];
       rod(8, [0.96, -2.35, 0], [0.96, -1.93, 0], 1.29, 1.24);
@@ -114,8 +116,25 @@ export function form(name) {
       joint(-0.66, 2.14, 0, 0.45);
       rod(15, [-0.66, 2.14, 0], [-1.97, 1.06, 0], 0.23, 0.29);
       joint(-1.97, 1.06, 0, 0.32);
+      if (name !== 'robot') jointName = 'wrist';
       rod(5, [-1.97, 1.06, 0], [-1.97, 0.51, 0], 0.22, 0.34);
       rod(11, [-2.5, 0.51, 0], [-1.44, 0.51, 0], 0.12);
+      if (name !== 'robot') {
+        // Both illustrated grips have identical fin counts and wrist positions.
+        const closed = name === 'pinch';
+        for (const side of [-1, 1]) {
+          bent(
+            17,
+            [
+              [-1.97 + 0.51 * side, 0.51, 0],
+              [-1.97 + (closed ? 0.46 : 0.87) * side, -0.11, 0],
+              [-1.97 + (closed ? 0.13 : 0.83) * side, -0.77, 0],
+            ],
+            0.122,
+          );
+        }
+        break;
+      }
       for (const s of [-1, 1])
         bent(
           11,
@@ -153,6 +172,44 @@ export function form(name) {
         ],
         0.125,
       );
+      break;
+    case 'sensing':
+    case 'depth':
+      // Same wraparound frame viewed from the opposite side for the mobility study.
+      orientation = name === 'sensing' ? [0.31, 0.4, 0.11] : [0.19, -0.48, -0.14];
+      bent(
+        84,
+        [
+          [-2.86, 0.56, 0.52],
+          [-2.44, 0.93, 1.02],
+          [0, 1.05, 1.59],
+          [2.44, 0.93, 1.02],
+          [2.86, 0.56, 0.52],
+          [2.58, -0.91, 0.82],
+          [1.32, -1.07, 1.37],
+          [0.65, -0.85, 1.52],
+          [0, -0.14, 1.57],
+          [-0.65, -0.85, 1.52],
+          [-1.32, -1.07, 1.37],
+          [-2.58, -0.91, 0.82],
+        ],
+        0.172,
+        true,
+      );
+      for (const s of [-1, 1]) {
+        bent(
+          21,
+          [
+            [s * 2.82, 0.53, 0.58],
+            [s * 2.82, 0.54, -0.5],
+            [s * 2.62, 0.51, -1.87],
+            [s * 2.47, -0.11, -2.56],
+          ],
+          (t) => 0.23 - 0.125 * t,
+        );
+        joint(s * 2.36, 0.85, 1.2, 0.29);
+      }
+      rod(12, [-0.58, 1.04, 1.66], [0.58, 1.04, 1.66], 0.245);
       break;
     case 'watch':
       orientation = [0.32, -0.62, -0.25];
