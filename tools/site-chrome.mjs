@@ -62,7 +62,7 @@ export function header({path, cta, section}){
     <nav class="m3-nav" aria-label="Main" id="mx-nav">
       ${menu('Apps',link('/#apps','All apps')+link('/breeze/','Breeze','/img/breeze/breeze-icon-192.png')+link('/callme/','CallMe','/callme-icon.png')+link('/design/','CallMe Create')+link('/events/','Events'))}
       ${link('/#explore','Lab')}
-      ${menu('Company',link('/#studio','About M3XI')+link('/team/','Team')+link('/jobs/','Careers'))}
+      ${menu('Company',link('/#studio','About M3XI')+link('/#websites','Client websites')+link('/team/','Team')+link('/jobs/','Careers'))}
       ${menu('Support',link('/questions/','Questions')+link('/safety/','Safety')+link('/contact/','Contact'))}
     </nav>
     ${action}
@@ -91,6 +91,7 @@ export function footer({ path, cta = "breeze" }) {
     </ul></div>
     <div><p class="m3-fh">Company</p><ul>
       ${a("/#studio", "About M3XI")}
+      ${a("/#websites", "Client websites")}
       ${a("/#explore","Lab")}
       ${a("/team/", "Team")}
       ${a("/jobs/", "Careers")}

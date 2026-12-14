@@ -8,12 +8,33 @@ import {
   Quaternion,
 } from 'three';
 import { count, form } from './forms';
+import { characterRig } from './character';
 import { fin, metal } from './metal';
 
 const slots = [...document.querySelectorAll('[data-sculpt]')];
 const canvas = document.getElementById('mx-traveller');
 const motion = document.querySelector('#motion');
 const choices = [...document.querySelectorAll('[data-form]')];
+const character = document.querySelector('[data-sculpt="puppet"]');
+const moods = document.querySelector('.mx-moods');
+if (character && moods) {
+  moods.hidden = false;
+  const options = [...moods.querySelectorAll('button')];
+  options.forEach((option) =>
+    option.addEventListener('click', () => {
+      character.dataset.mood = option.dataset.expression;
+      // A button near a section boundary may still be visible after the next
+      // sculpture has started to appear. Bring its own subject back into view.
+      const panel = document.getElementById(character.dataset.focus).getBoundingClientRect();
+      const delta = panel.top + panel.height / 2 - innerHeight * (media.matches ? 0.754 : 0.53);
+      if (Math.abs(delta) > panel.height * 0.17) {
+        const instant = reduce.matches || document.body.classList.contains('mx-still');
+        window.scrollBy({ top: delta, behavior: instant ? 'instant' : 'smooth' });
+      }
+      options.forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
+    }),
+  );
+}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const media = matchMedia('(max-width:760px)');
 const cache = new Map();
@@ -174,6 +195,8 @@ function init() {
     dirty = true;
     request();
   }
+  const rig = character && characterRig(shape('puppet'));
+  moods?.addEventListener('click', update);
   function draw(now) {
     frame = 0;
     if (document.hidden || canvas.hidden) return;
@@ -198,9 +221,11 @@ function init() {
     } else {
       selection = null;
       const key = a + ':' + b + ':' + blend;
-      if (key !== lastPair) {
-        const base = shape(a);
-        transform(base, blend === 0 ? base : shape(b), blend);
+      const acting = (a === 'puppet' && blend < 1) || (b === 'puppet' && blend > 0);
+      if (acting || key !== lastPair) {
+        const pose = acting && rig(character.dataset.mood, t, playing ? dt : 0);
+        const base = a === 'puppet' && acting ? pose : shape(a);
+        transform(base, blend === 0 ? base : b === 'puppet' && acting ? pose : shape(b), blend);
         lastPair = key;
       }
     }
@@ -211,7 +236,8 @@ function init() {
     x += (tx - x) * 0.19;
     y += (ty - y) * 0.19;
     const amp = (name) =>
-      ({ breeze: 0.08, callme: 0.08, knot: 1, orbit: 1, link: 1, people: 0.43 })[name] ?? 0.46;
+      ({ breeze: 0.08, callme: 0.08, knot: 1, orbit: 1, link: 1, people: 0.43, puppet: 0.12 })[name] ??
+      0.46;
     const k = mix(amp(a), amp(b), blend);
     const grip = first ? 1 - blend : 0;
     mesh.rotation.set(

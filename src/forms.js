@@ -10,9 +10,10 @@ const point = (a) => new V(...a);
 
 export function form(name) {
   const parts = [];
+  let jointName;
   let orientation = [0, 0, 0];
   function curve(weight, path, radius, round = true, cap = false) {
-    parts.push({ weight, path, radius, round, cap });
+    parts.push({ weight, path, radius, round, cap, jointName });
   }
   function rod(weight, a, b, r, rEnd = r) {
     const v = point(a),
@@ -178,22 +179,27 @@ export function form(name) {
       ball(6, 0, 0, 2, 0.14);
       break;
     case 'puppet':
-      orientation = [0.08, 0.35, 0.06];
-      rod(16, [-2.1, 2.88, 0], [2.1, 2.43, 0], 0.122);
-      rod(8, [0, 2.64, -0.85], [0, 2.64, 0.85], 0.1);
-      rod(6, [0, 2.68, 0], [0, 1.49, 0], 0.035);
-      ball(13, 0, 1.1, 0, 0.54);
-      rod(13, [0, -0.69, 0], [0, 0.56, 0], 0.35, 0.54);
-      for (const s of [-1, 1]) {
-        const wrist = s === 1 ? 0.94 : -0.16;
-        rod(10, [s * 1.72, 2.66 - s * 0.19, 0], [s * 1.72, wrist, 0], 0.034);
-        rod(8, [0.29 * s, 0.32, 0], [s * 1.12, 0.08, 0.1], 0.15);
-        rod(9, [s * 1.12, 0.08, 0.1], [s * 1.72, wrist, 0], 0.135);
-        ball(5, s * 1.72, wrist, 0, 0.19);
-        rod(10, [s * 0.19, -0.57, 0], [s * 0.6, -1.48, s * 0.43], 0.204);
-        rod(10, [s * 0.6, -1.48, s * 0.43], [s * 0.84, -2.54, -0.34], 0.17);
-        rod(5, [s * 0.84, -2.58, -0.5], [s * 0.84, -2.58, 0.12], 0.19);
+      // A desk robot. The neck stays attached while the face turns around it.
+      jointName = 'head';
+      frame(66, 0, 0.96, 0, 1.73, 1.12, 0.76, 0.247);
+      for (const sign of [-1, 1]) {
+        rod(5, [sign * 1.84, 0.94, -0.045], [sign * 2.18, 0.94, -0.045], 0.44, 0.33);
       }
+      rod(6, [0, 2.15, 0], [0, 2.66, 0], 0.073);
+      ball(5, 0, 2.78, 0, 0.195);
+      for (const sign of [-1, 1]) {
+        jointName = 'eye';
+        rod(10, [0.74 * sign, 0.83, 0.1], [0.74 * sign, 1.52, 0.1], 0.152);
+      }
+      jointName = 'mouth';
+      rod(10, [-0.34, 0.52, 0.09], [0.34, 0.52, 0.09], 0.072);
+      jointName = 'base';
+      rod(5, [0, -0.76, 0], [0, -0.17, 0], 0.38);
+      rod(18, [0, -2.37, 0], [0, -0.68, 0], 0.81, 1.04);
+      for (const sign of [-1, 1]) {
+        rod(7, [1.24 * sign, -1.98, 0], [1.21 * sign, -0.87, 0], 0.22, 0.34);
+      }
+      rod(4, [0, -2.65, 0], [0, -2.39, 0], 0.78, 0.81);
       break;
     case 'people':
       orientation = [0.11, -0.31, 0];
@@ -223,7 +229,7 @@ export function form(name) {
     rotation = new Quaternion().setFromEuler(new Euler(...orientation, 'ZXY'));
   const total = parts.reduce((sum, p) => sum + p.weight, 0);
   let offset = 0;
-  for (const { weight, path, radius, round, cap } of parts) {
+  for (const { weight, path, radius, round, cap, jointName } of parts) {
     offset += weight;
     const n = Math.round((count * offset) / total) - ribs.length;
     const length = [0],
@@ -243,7 +249,7 @@ export function form(name) {
       const r =
         (typeof radius === 'function' ? radius(t) : radius) *
         (cap && (j === 0 || j === n - 1) ? 0.92 : 1);
-      ribs.push({ position, q, scale: new V(r, length[N] / n, r) });
+      ribs.push({ position, q, scale: new V(r, length[N] / n, r), jointName });
     }
   }
   return ribs;
