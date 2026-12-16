@@ -38,7 +38,7 @@
  * here (see the end of this file): a missing -720.webp falls back to the PNG,
  * and a missing PNG shows "Screenshot on its way" instead of a broken image.
  */
-window.M3XI_APPSTORE = { live: false, preorderUrl: '', url: 'https://apps.apple.com/app/id6811338775' };
+window.M3XI_APPSTORE = { live: false, preorderUrl: 'https://apps.apple.com/app/id6811338775', url: 'https://apps.apple.com/app/id6811338775' };
 
 var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
 
