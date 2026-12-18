@@ -28,7 +28,7 @@
       "focus": ["Company and product direction", "Software engineering", "Robotics and AI", "Creative direction"],
       "work": [
         { "icon": "/img/breeze/breeze-icon-192.png", "kind": "Product · Waitlist open", "title": "Breeze", "text": "A fitness app with an AI coach that builds meal plans and daily workouts.", "href": "/breeze/" },
-        { "icon": "/callme-icon.png", "kind": "Product · On Google Play · iPhone pre-order", "title": "CallMe", "text": "Video calls with ID-checked adults, and a way to keep in touch with the people you click with.", "href": "/callme/" },
+        { "icon": "/callme-icon.png", "kind": "Product · On Google Play · iPhone pre-order", "title": "CallMe", "text": "Video calls with age-checked adults, and a way to keep in touch with the people you click with.", "href": "/callme/" },
         { "kind": "Portfolio", "title": "Model book", "text": "Modelling and performance: tailoring, digitals, London, and ARGOS on stage.", "href": "/michael/portfolio/", "image": "/michael/portfolio/assets/suit_profile.jpg" },
         { "kind": "CV", "title": "Work CV and Performance CV", "text": "Both CVs, as a page and as PDFs.", "href": "/michael/portfolio/cv.html" },
         { "kind": "Portfolio", "title": "Engineering", "text": "Robotic puppetry, M3XI products and robotics work, as a booklet.", "href": "/michael/portfolio/engineering.html" }
