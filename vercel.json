@@ -27,6 +27,16 @@
       "permanent": false
     },
     {
+      "source": "/discord",
+      "destination": "https://discord.gg/4U8y8KVrfQ",
+      "permanent": false
+    },
+    {
+      "source": "/discord/",
+      "destination": "https://discord.gg/4U8y8KVrfQ",
+      "permanent": false
+    },
+    {
       "source": "/cornelia.html",
       "destination": "/",
       "permanent": false
