@@ -65,11 +65,8 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .intro{padding:46px 0 10px}
 .intro h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;font-weight:600}
 .lede{color:var(--ink2);font-size:clamp(16px,1.6vw,19px);max-width:620px;margin:18px 0 0}
-/* The front page's heading, with the dog beside it (landing.ts). */
-.introgrid{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px 48px;align-items:center}
+/* The front page's heading (landing.ts). */
 .introgrid .cm-heading{margin-bottom:0}
-.intro-dog.cm-polaroid{--cm-polaroid-w:190px;--cm-tilt:3deg}
-@media (max-width:760px){.introgrid{grid-template-columns:1fr}.intro-dog.cm-polaroid{--cm-polaroid-w:150px;order:-1}}
 /* A sheet of paper: cream stock, an ink edge. */
 .band-sheet{position:relative;background:var(--white);border:1.5px solid var(--edge);border-radius:12px;padding:26px 24px;margin:34px 0;
   box-shadow:0 5px 14px rgba(35,28,24,.09)}
@@ -276,10 +273,8 @@ input[disabled],select[disabled],textarea[disabled]{opacity:.55;cursor:default}
 .design .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .counts{color:var(--ink2);margin:8px 0 0;font-size:14.5px}
 /* Get the app, under the front page and the poster page (main.ts shows it). */
-.getapp{display:grid;grid-template-columns:180px minmax(0,1fr);gap:26px 40px;align-items:center;max-width:820px;margin:26px 0 64px}
-.getapp .cm-polaroid{--cm-polaroid-w:180px;--cm-tilt:-3deg}
+.getapp{max-width:820px;margin:26px 0 64px}
 .getapp .cm-heading{margin-bottom:22px}
-@media (max-width:560px){.getapp{grid-template-columns:1fr}.getapp .cm-polaroid{--cm-polaroid-w:150px}}
 @media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:active{transform:none}}
 .m3-foot{margin-top:24px}
 </style>
@@ -321,11 +316,6 @@ input[disabled],select[disabled],textarea[disabled]{opacity:.55;cursor:default}
        page rather than built by the studio's script so that site-chrome.js
        draws the store cards and follows the App Store flag. -->
   <section class="getapp" id="getapp" aria-labelledby="getapp-h" hidden>
-    <figure class="cm-polaroid cm-polaroid--dog">
-      <span class="cm-tape cm-tape--sage" aria-hidden="true"></span>
-      <div class="cm-polaroid-photo"><img src="/img/callme/dog/phone.webp" alt="The CallMe dog holding a phone to its ear" width="317" height="360" loading="lazy"></div>
-      <figcaption>It&rsquo;s for you!</figcaption>
-    </figure>
     <div>
       <header class="cm-heading">
         <p class="cm-kicker">Not got the app yet?</p>

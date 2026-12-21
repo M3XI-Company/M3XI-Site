@@ -1,8 +1,8 @@
 """
 The CallMe app screenshots on m3xi.com: check the set, and make the small copies.
 
-The site shows eight 1080x2400 PNG screenshots in phone frames no wider than
-about 260px (index.html's hero and gallery, and safety/index.html's hero). Each
+The site shows four 1080x2400 PNG screenshots in phone frames no wider than
+about 260px (callme/index.html's hero and gallery, and safety/index.html's hero). Each
 <img> offers a 720px-wide WebP copy through srcset, so a phone does not pull a
 full PNG for every frame; /shared/site-chrome.js falls back to the PNG if a
 copy is missing. Run this after dropping new PNGs into public/img/callme/app/:
@@ -11,7 +11,7 @@ copy is missing. Run this after dropping new PNGs into public/img/callme/app/:
     python tools/callme-shots.py --check    check only, write nothing
 
 A copy is rewritten whenever its PNG is newer, so a replaced screenshot never
-hides behind an old WebP. Exits 1 if any of the eight PNGs is missing or is not
+hides behind an old WebP. Exits 1 if any of the four PNGs is missing or is not
 1080x2400, and lists any other file in the folder, since everything in public/
 ships with the site. Needs Pillow.
 """
@@ -22,7 +22,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, "..", "public", "img", "callme", "app")
-NAMES = ["lobby-dog", "call", "walk", "map", "snapshot", "poster", "events", "cards"]
+NAMES = ["home", "hang-out", "tables", "poster"]
 SIZE = (1080, 2400)
 SMALL_W = 720
 
@@ -60,7 +60,7 @@ def main() -> int:
                   f" from {os.path.getsize(png) // 1024} KB)")
     for extra in sorted(set(os.listdir(APP)) - wanted):
         print(f"UNUSED    {extra} is referenced nowhere but would still deploy from public/")
-    print("All eight screenshots are in place." if ok else "Not ready to push: fix the lines above.")
+    print("All four screenshots are in place." if ok else "Not ready to push: fix the lines above.")
     return 0 if ok else 1
 
 

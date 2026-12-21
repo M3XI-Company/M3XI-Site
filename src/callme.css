@@ -44,8 +44,7 @@ a { color: inherit; }
 
 /* Links inside running text: rose ink, always underlined. */
 .cm-lede a,
-.faq a,
-.dog-foot a {
+.faq a {
   color: var(--cm-rose-ink); text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
@@ -72,20 +71,6 @@ a { color: inherit; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
 }
 
-/* "New: meet the dog" — a small paper card, pressed with a rubber stamp. */
-.hero-new {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 44px;
-  margin: 0 0 26px; padding: 6px 14px 6px 12px;
-  background: var(--cm-stock); color: var(--cm-ink);
-  border: 1.5px solid var(--cm-stroke); border-radius: 9px; box-shadow: var(--cm-shadow);
-  font: 500 15px/1.35 var(--cm-sans); text-decoration: none;
-  transform: rotate(-1deg); transition: transform .12s ease, box-shadow .12s ease;
-}
-.hero-new:hover { transform: rotate(-1deg) translateY(-1px); box-shadow: var(--cm-shadow), 0 3px 0 rgba(42, 35, 32, .25); }
-.hero-new:focus-visible { outline-offset: 4px; border-radius: 9px; }
-.hero-new .cm-rubber { --cm-tilt: -6deg; flex: none; }
-.hero-new .cm-ico { width: 18px; height: 18px; color: var(--cm-rose-deep); }
-
 .hero .cm-title--display { margin-top: 2px; }
 .hero-lede { max-width: 34em; }
 .hero-stores { margin-top: 32px; }
@@ -94,14 +79,12 @@ a { color: inherit; }
 .hero-tags .cm-tag:nth-child(odd) { --cm-tilt: -.8deg; }
 .hero-tags .cm-tag:nth-child(even) { --cm-tilt: .6deg; }
 
-/* The picture: the Lobby in a phone, the dog in a polaroid, a stamp behind. */
+/* The picture: the home screen in a phone, a stamp behind. */
 .scene {
   position: relative; justify-self: center;
   width: 100%; max-width: 470px; aspect-ratio: 470 / 600;
 }
-.scene-phone { position: absolute; top: 0; right: 3%; z-index: 1; width: 55%; --cm-tilt: 3deg; }
-.scene-polaroid { position: absolute; left: 0; bottom: 3%; z-index: 2; width: 43%; --cm-tilt: -6deg; }
-.scene-polaroid > figcaption { font-size: clamp(22px, 2.3vw, 28px); }
+.scene-phone { position: absolute; top: 0; left: 22%; z-index: 1; width: 55%; --cm-tilt: 3deg; }
 .scene-stamp { position: absolute; left: 7%; top: 5%; z-index: 0; --cm-stamp-w: 24%; --cm-tilt: -9deg; }
 @media (max-width: 900px) { .scene { max-width: 420px; } }
 
@@ -125,9 +108,6 @@ a { color: inherit; }
 .cm-letter .how-sign { font-size: 27px; color: var(--cm-rose-ink); }
 
 .how-side { display: grid; gap: 16px; align-content: start; }
-.how-dog { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.how-dog .cm-dog { --cm-dog-w: 132px; flex: none; }
-.how-dog .cm-bubble { transform: rotate(1.5deg); }
 .how-side-title { margin: 0; font: 600 21px/1.25 var(--cm-serif); color: var(--cm-ink); }
 .how-tags .cm-tag { align-items: flex-start; }
 .how-tags .cm-tag .cm-ico { margin-top: 1px; }
@@ -137,58 +117,6 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .how-letter { padding: 50px 20px 24px; }
   .how-letter .cm-steps > li { padding-left: 42px; }
-  .how-dog .cm-dog { --cm-dog-w: 104px; }
-}
-
-/* ── The dog ─────────────────────────────────────────────────────────────── */
-
-/* The stamp floats, so the heading's words run beside it on a phone too. */
-.dog-head::after { content: ''; display: table; clear: both; }
-.dog-head .cm-heading { margin-bottom: 38px; }
-.dog-stamp { float: right; margin: 0 8px 16px 28px; --cm-stamp-w: 150px; --cm-tilt: 5deg; }
-.dog-stamp .cm-stamp-art { box-sizing: border-box; padding: 5% 6% 0; object-fit: contain; object-position: 50% 100%; }
-@media (max-width: 720px) { .dog-stamp { margin: 0 2px 10px 14px; --cm-stamp-w: 92px; } }
-
-/* A kraft board, the four moves pinned to it: a polaroid and a note each. */
-.dog-board {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 26px;
-  list-style: none; margin: 0; padding: 46px 30px 36px;
-  /* One stretched sheet, not tiles: the kraft scan is darker at the top
-     than the bottom, so tiling it draws a seam across the board. */
-  background: var(--cm-kraft) url("/img/callme/paper/kraft.jpg") center / cover no-repeat;
-  border: 1.5px solid rgba(42, 35, 32, .55); border-radius: 12px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), var(--cm-shadow), var(--cm-shadow-lift);
-}
-.dog-move { display: grid; align-content: start; min-width: 0; margin: 0; padding: 0; }
-.dog-move .cm-polaroid { justify-self: center; width: 92%; --cm-tilt: -2.4deg; }
-.dog-move:nth-child(even) .cm-polaroid { --cm-tilt: 2.2deg; }
-.dog-move .cm-polaroid > figcaption { min-height: 0; padding: 8px 4px 12px; font-size: clamp(20px, 2vw, 25px); }
-.dog-note { position: relative; z-index: 1; margin-top: -8px; padding: 16px 16px 16px; --cm-tilt: .8deg; }
-.dog-move:nth-child(even) .dog-note { --cm-tilt: -.7deg; }
-.dog-note .dog-how {
-  display: flex; align-items: center; gap: 7px; margin: 0 0 6px;
-  font: 700 12px/1.3 var(--cm-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--cm-rose-ink);
-}
-.dog-note .dog-how .cm-ico { width: 18px; height: 18px; }
-.dog-note h3 { margin-bottom: 6px; font-size: 19px; }
-.dog-note p { font-size: 15px; line-height: 1.55; }
-.dog-foot { margin: 24px 0 0; font-size: 15px; color: var(--cm-ink-muted); }
-
-@media (max-width: 959px) {
-  .dog-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; }
-  .dog-move .cm-polaroid { width: 80%; }
-}
-/* Phones: one move per row, the polaroid beside its note. */
-@media (max-width: 559px) {
-  .dog-board { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 32px 14px 26px; }
-  .dog-move { grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); align-items: center; gap: 0 12px; }
-  .dog-move .cm-polaroid { width: 100%; padding: 8px 8px 0; }
-  .dog-move .cm-polaroid > figcaption { padding: 6px 2px 9px; font-size: 18px; }
-  .dog-move .cm-pin { width: 24px; height: 24px; margin-left: -12px; top: -10px; }
-  .dog-note { margin-top: 0; padding: 12px 13px; }
-  .dog-note .dog-how { font-size: 11px; letter-spacing: .1em; }
-  .dog-note h3 { font-size: 17px; }
-  .dog-note p { font-size: 14.5px; }
 }
 
 /* ── New in CallMe ───────────────────────────────────────────────────────── */
@@ -222,11 +150,6 @@ a { color: inherit; }
 }
 .new-link:hover { color: var(--cm-ink); }
 .new-small .new-link .cm-ico { margin-top: 0; color: currentColor; }
-/* The running dog, dashing off the top corner of the walks card. */
-.new-dog {
-  position: absolute; top: -46px; right: -8px; width: 116px; height: auto;
-  filter: drop-shadow(0 6px 8px rgba(35, 28, 24, .16)); pointer-events: none;
-}
 
 /* ── Screenshots ─────────────────────────────────────────────────────────── */
 
@@ -257,10 +180,9 @@ a { color: inherit; }
 .get { padding: 8px 0 80px; }
 .get .cm-tear { margin: 0 0 34px; }
 .get-card {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   gap: 26px 36px; align-items: center; padding: 34px 36px; --cm-tilt: -.4deg;
 }
-.get-dog { --cm-dog-w: 132px; align-self: end; margin-bottom: -14px; }
 .get-copy h2 { margin-bottom: 10px; }
 .get-copy p { max-width: 36em; }
 .get-copy .cm-stores { margin-top: 22px; }
@@ -269,13 +191,11 @@ a { color: inherit; }
 .get-card .get-scan p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--cm-ink-muted); }
 @media (max-width: 1000px) {
   .get-card { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
-  .get-dog { position: absolute; top: -104px; right: 20px; --cm-dog-w: 104px; margin: 0; }
 }
 @media (max-width: 760px) {
   .get { padding-bottom: 64px; }
-  .get .cm-tear { margin-bottom: 70px; }
+  .get .cm-tear { margin-bottom: 34px; }
   .get-card { grid-template-columns: minmax(0, 1fr); padding: 30px 20px 26px; }
-  .get-dog { top: -94px; right: 14px; --cm-dog-w: 92px; }
 }
 /* A code to scan is no use on the phone you would scan it with. */
 @media (hover: none) and (pointer: coarse) { .get-scan { display: none; } }
@@ -386,8 +306,6 @@ a { color: inherit; }
 .postcard-msg h2 { margin-bottom: 12px; }
 .postcard .postcard-msg p { font-size: 16px; color: var(--cm-ink-muted); }
 .postcard .postcard-msg .postcard-sign { margin: 18px 0 0; font-size: 27px; color: var(--cm-rose-ink); }
-/* The dog lies by the letterbox, waiting for yours. */
-.postcard-dog { --cm-dog-w: 136px; margin: 22px 0 0; }
 .postcard-addr { position: relative; padding: 38px 38px 34px; }
 .postcard-stamp { position: absolute; top: 22px; right: 26px; --cm-stamp-w: 88px; --cm-tilt: 6deg; }
 .postcard dl { display: grid; gap: 22px; margin: 96px 0 0; }
@@ -405,7 +323,6 @@ a { color: inherit; }
   .postcard { grid-template-columns: minmax(0, 1fr); }
   .postcard-msg { padding: 30px 22px 24px; border-right: 0; border-bottom: 1.5px dashed rgba(42, 35, 32, .35); }
   .postcard-addr { padding: 26px 22px 24px; }
-  .postcard-dog { --cm-dog-w: 104px; margin-top: 14px; }
   .postcard-stamp { top: 18px; right: 18px; --cm-stamp-w: 72px; }
   .postcard dl { margin-top: 78px; }
 }
@@ -413,6 +330,5 @@ a { color: inherit; }
 /* ── Motion is decoration here, never meaning ────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-new, .people .person { transition: none; }
-  .hero-new:hover { transform: rotate(-1deg); }
+  .people .person { transition: none; }
 }

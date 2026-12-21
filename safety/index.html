@@ -99,13 +99,9 @@ section{padding:72px 0;scroll-margin-top:66px}
 .actions span{color:var(--ink2);max-width:66ch}
 .after{margin-top:40px}
 
-/* friends, snapshots and walks: the dog beside the cards */
-.near{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:36px;align-items:start}
-@media (max-width:900px){.near{grid-template-columns:1fr}}
+/* crews and friends: two cards side by side */
 .near .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:620px){.near .cards{grid-template-columns:1fr}}
-.near .cm-polaroid{--cm-polaroid-w:210px;--cm-tilt:3deg;margin-top:10px}
-@media (max-width:900px){.near .cm-polaroid{--cm-polaroid-w:180px;order:-1}}
 
 /* rules: a ruled letter, a small rose tulip on each line */
 .rulesletter.cm-letter{max-width:900px;--cm-tilt:.3deg}
@@ -184,7 +180,7 @@ section{padding:72px 0;scroll-margin-top:66px}
       <li><a href="#keep"><i class="cm-ico cm-ico--friend" aria-hidden="true"></i>Keeping in touch</a></li>
       <li><a href="#reporting"><i class="cm-ico cm-ico--flag" aria-hidden="true"></i>Reporting and blocking</a></li>
       <li><a href="#reports"><i class="cm-ico cm-ico--letter" aria-hidden="true"></i>After a report</a></li>
-      <li><a href="#friends"><i class="cm-ico cm-ico--map" aria-hidden="true"></i>Crews, the map and walks</a></li>
+      <li><a href="#friends"><i class="cm-ico cm-ico--users" aria-hidden="true"></i>Crews and friends</a></li>
       <li><a href="#rules"><i class="cm-ico cm-ico--block" aria-hidden="true"></i>The rules</a></li>
       <li><a href="#data"><i class="cm-ico cm-ico--lock" aria-hidden="true"></i>Data, children, deleting</a></li>
       <li><a href="#help"><i class="cm-ico cm-ico--chat" aria-hidden="true"></i>Getting help</a></li>
@@ -192,8 +188,8 @@ section{padding:72px 0;scroll-margin-top:66px}
   </div>
   <figure class="cm-shot">
     <span class="cm-tape cm-tape--masking" aria-hidden="true"></span>
-    <div class="cm-phone"><img src="/img/callme/app/walk-consent.png" srcset="/img/callme/app/walk-consent-720.webp 720w, /img/callme/app/walk-consent.png 721w" sizes="(max-width: 900px) 220px, 250px" width="720" height="1600" alt="CallMe asking before it uses location for a walk, with a choice of steps and time only" decoding="async"></div>
-    <figcaption class="cm-shot-caption">CallMe asks before it uses your location, as it does when a walk starts.</figcaption>
+    <div class="cm-phone"><img src="/img/callme/app/hang-out.png" srcset="/img/callme/app/hang-out-720.webp 720w, /img/callme/app/hang-out.png 721w" sizes="(max-width: 900px) 220px, 250px" width="720" height="1600" alt="Call options for meeting someone new, joining a table or calling your crew" decoding="async"></div>
+    <figcaption class="cm-shot-caption">You choose who to talk to: someone new, a table or your crew.</figcaption>
   </figure>
 </div></section>
 
@@ -358,13 +354,13 @@ section{padding:72px 0;scroll-margin-top:66px}
     </li>
     <li class="cm-card">
       <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--friend"></i></span>
-      <h3>Posters, snapshots and profiles</h3>
-      <p>Every poster, snapshot, card design and profile can be reported from where you see it, and you can block the person behind it from the same place.</p>
+      <h3>Posters and profiles</h3>
+      <p>Every poster, card design and profile can be reported from where you see it, and you can block the person behind it from the same place.</p>
     </li>
     <li class="cm-card">
       <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--image"></i></span>
       <h3>Hide it</h3>
-      <p>Hide a poster, snapshot, table or message and it disappears for you straight away. You do not have to report it first, and you can still report it if it breaks the rules.</p>
+      <p>Hide a poster, table or message and it disappears for you straight away. You do not have to report it first, and you can still report it if it breaks the rules.</p>
     </li>
     <li class="cm-card">
       <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--check"></i></span>
@@ -416,20 +412,17 @@ section{padding:72px 0;scroll-margin-top:66px}
   </ul>
 </div></section>
 
-<!-- Checked against the app: LocationSharePrompt.tsx and
-     LocationSettingsScreen.tsx (friends only, town first, foreground only),
-     InstanceReport.tsx (snapshots can be reported), and migration 0106 (a walk
-     keeps district names, no coordinates). 30 Sep 2026 (phase 14): sharing is
-     off by default and switches itself off 24 hours after it is turned on.
-     18 Oct 2026 (0.13): crews (0143: friends only, invites ask, each person's
-     own Ready, links for the host's friends only) and who's around with the
-     door sign (0144, 0148: friends who see your activity only, 12 hours;
-     components/tables/houseWords.ts). -->
+<!-- Checked against the app: 18 Oct 2026 (0.13): crews (0143: friends only,
+     invites ask, each person's own Ready, links for the host's friends only)
+     and who's around with the door sign (0144, 0148: friends who see your
+     activity only, 12 hours; components/tables/houseWords.ts). Pieces removed
+     from the app by the people-first plan (23 Oct 2026) are not described
+     here. -->
 <section id="friends"><div class="wrap">
   <header class="cm-heading">
-    <p class="cm-kicker">Crews, friends and walks</p>
+    <p class="cm-kicker">Crews and friends</p>
     <h2 class="cm-title">Only friends, <em>only if you say so.</em></h2>
-    <p class="cm-lede">Your crew is for friends only. The friends map, snapshots and dog walks each start off, or private to you, until you choose otherwise.</p>
+    <p class="cm-lede">Your crew is for friends only, and your door sign is shown only to friends, and only if you turn it on.</p>
   </header>
   <div class="near">
     <ul class="cards">
@@ -443,32 +436,7 @@ section{padding:72px 0;scroll-margin-top:66px}
         <h3>Who's around, and your door sign</h3>
         <p>Home shows roughly how many people are around, but not who they are. Only your friends can see you there by name, and only if you have turned on <b>Show friends what I’m up to</b>. Only they see your door sign: Up for a chat, Just listening or Not now. It comes down by itself after 12 hours.</p>
       </li>
-      <li class="cm-card">
-        <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--map"></i></span>
-        <h3>The map is off until you choose</h3>
-        <p>Location sharing starts off. Once you turn it on, nobody you haven't added as a friend can see where you are, and with Choose friends, only the ones you tick. It starts at your town, never your door, and you can switch to precise in <b>Settings</b>, under <b>Location</b>.</p>
-      </li>
-      <li class="cm-card">
-        <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--clock"></i></span>
-        <h3>Only while CallMe is open, for a day</h3>
-        <p>Your phone sends your place only while the app is open, never in the background. Sharing switches itself off 24 hours after you turn it on, so it is only ever on because you turned it on in the last 24 hours. You can turn it off sooner in <b>Settings</b>, under <b>Location</b>.</p>
-      </li>
-      <li class="cm-card">
-        <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--camera"></i></span>
-        <h3>Snapshots are checked first</h3>
-        <p>A snapshot is a photo for your friends that lasts 24 hours. Every one is checked before your friends see it, you can delete yours at any time, and any snapshot can be reported.</p>
-      </li>
-      <li class="cm-card">
-        <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--paw"></i></span>
-        <h3>Your walks are yours</h3>
-        <p>A walk measures distance and pace while CallMe is open, and keeps only the name of the district it started and ended in, never a street. Your walks and bests are private, and each one can be deleted. While a walk is running, and only if you have turned on Show friends what I’m up to, your friends can see that you are out walking.</p>
-      </li>
     </ul>
-    <figure class="cm-polaroid cm-polaroid--dog">
-      <span class="cm-tape cm-tape--gingham" aria-hidden="true"></span>
-      <div class="cm-polaroid-photo"><img src="/img/callme/dog/sniff.webp" alt="The CallMe dog, nose to the ground, sniffing" width="328" height="360" loading="lazy"></div>
-      <figcaption>Only friends can see where you are.</figcaption>
-    </figure>
   </div>
 </div></section>
 

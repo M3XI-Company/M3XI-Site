@@ -181,7 +181,7 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
   // offers a 720px-wide WebP copy (tools/callme-shots.py makes them) so a phone
   // does not pull the full PNG. If the WebP is missing, dropping the srcset
   // sends the browser back to the PNG; if the PNG is missing too, the frame is
-  // marked is-empty and site-chrome.css draws paper and the dog in it.
+  // marked is-empty and site-chrome.css draws paper in it.
   function shotBroken(img) {
     if (img.hasAttribute('srcset')) {
       img.addEventListener('error', function () { shotBroken(img); }, { once: true });

@@ -91,7 +91,7 @@ body.mx-call,body.mx-support{
 .mx-inner .cm-store--soon{padding-right:26px}
 .mx-inner .cm-store :is(small,b){font-family:var(--mx-font)}
 .mx-inner .cm-store:hover,.mx-inner .cm-btn:hover{transform:translateY(-2px);box-shadow:none}
-.mx-inner .cm-tag,.mx-inner .cm-card,.mx-inner .cm-letter,.mx-inner .cm-polaroid,.mx-inner .faq-nav a,.mx-inner .plans,.mx-inner .cm-bubble{border:1px solid var(--cm-line);border-radius:19px;box-shadow:0 9px 30px #37152809;transform:none}
+.mx-inner .cm-tag,.mx-inner .cm-card,.mx-inner .cm-letter,.mx-inner .cm-polaroid,.mx-inner .faq-nav a,.mx-inner .plans{border:1px solid var(--cm-line);border-radius:19px;box-shadow:0 9px 30px #37152809;transform:none}
 .mx-inner .cm-tag,.mx-inner .faq-nav a{border-radius:28px;box-shadow:none;font-family:var(--mx-font);font-weight:500}
 .mx-inner .cm-tear,.mx-inner .cm-letter:before,.mx-inner .cm-letter:after,.mx-inner .cm-tape{display:none}
 .mx-inner .cm-polaroid-photo{border:0;border-radius:12px}

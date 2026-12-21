@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Questions about CallMe — M3XI</title>
-<meta name="description" content="CallMe questions answered: the basics, video calls, keeping in touch, tables and crews, the dog, walks and snapshots, posters and cards, safety and privacy, and what it costs." />
+<meta name="description" content="CallMe questions answered: the basics, video calls, keeping in touch, tables and crews, posters and cards, safety and privacy, and what it costs." />
 <link rel="canonical" href="https://www.m3xi.com/questions/" />
 <link rel="icon" type="image/png" href="/M.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="M3XI" />
 <meta property="og:title" content="Questions about CallMe" />
-<meta property="og:description" content="CallMe questions answered: the basics, calls, tables and crews, the dog, walks and snapshots, posters and cards, safety and privacy, and what it costs." />
+<meta property="og:description" content="CallMe questions answered: the basics, calls, tables and crews, posters and cards, safety and privacy, and what it costs." />
 <meta property="og:url" content="https://www.m3xi.com/questions/" />
 <meta property="og:image" content="https://www.m3xi.com/img/callme/screen-04.webp" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -51,10 +51,6 @@
     {"@type":"Question","name":"How do group chats from a table work?","acceptedAnswer":{"@type":"Answer","text":"When you leave a table, you can start a group chat with everyone you sat with, for 48 hours afterwards. People you keep in touch with are added straight away. Everyone else gets an invite in their Inbox, showing who is already in it, with Join or Not now, and Not now keeps invites from that person quiet for a while."}},
     {"@type":"Question","name":"Can I call the people I keep in touch with?","acceptedAnswer":{"@type":"Answer","text":"Yes, for free. Every chat with someone you keep in touch with, and every group chat, has a Call button. It opens a call just for that chat, with your mic on."}},
     {"@type":"Question","name":"How do I stop keeping in touch?","acceptedAnswer":{"@type":"Answer","text":"Open their page, then Stop keeping in touch. You both stop seeing each other's socials at once, and your messages with them close. They aren't told. Blocking someone does the same, both ways."}},
-    {"@type":"Question","name":"What is the dog?","acceptedAnswer":{"@type":"Answer","text":"A small cartoon dog who lives in CallMe and shows new members round, with a short guided tour of video calling, keeping in touch and the people you talked to, then, if you like, the map and walks. Tap the dog to hear what your friends are up to. Tap it twice to open the friends map. Press and hold it until it starts to run, then let go, to start a walk, or keep a finger on it and give your phone a quick shake. You can hide the dog in Settings, under Your dog."}},
-    {"@type":"Question","name":"How do walks work?","acceptedAnswer":{"@type":"Answer","text":"Press and hold the dog, then let go, or choose Walk the dog in Settings, under Your dog. CallMe measures the distance, your pace, the time and about how many calories, and keeps your personal bests for you to beat. It uses your location only while CallMe is open, and counts your steps too if you say yes. Every walk can be deleted from Your walks."}},
-    {"@type":"Question","name":"What are snapshots?","acceptedAnswer":{"@type":"Answer","text":"Photos you share with your friends for 24 hours. Take one or choose one from your phone. Every snapshot is checked before your friends see it, and you can delete yours at any time."}},
-    {"@type":"Question","name":"Who can see me on the friends map?","acceptedAnswer":{"@type":"Answer","text":"Only friends, and only once you turn it on: location sharing is off until you choose. Share with all your friends or just the ones you pick, and show your town or your precise spot. Sharing switches itself off 24 hours after you turn it on, and you can turn it off sooner in Settings, under Location. Your phone sends your place only while CallMe is open, never in the background."}},
     {"@type":"Question","name":"How do I make a poster?","acceptedAnswer":{"@type":"Answer","text":"Your poster is what friends see when they open you, and people you've met too if you let them. Make it in the app: go to Settings, then My poster. Pick a paper, then pinch and twist to place your photos, words, stickers and modules, and pin them up. Take a photo or choose one, and the cropper fits it to its frame."}},
     {"@type":"Question","name":"How do I make a card?","acceptedAnswer":{"@type":"Answer","text":"In the app, go to Settings, then My poster, then Edit my cards. Pick a paper, add stickers and your words, and the card is yours. CallMe Premium members can also design card art of their own on a computer, at m3xi.com/design: bring a picture you made yourself, or build one from the papers and stickers. Every design is read by a person before anyone can be given one. Then it lands in your collection in the app, and you can give copies to people you have met on a call."}},
     {"@type":"Question","name":"Who can use the creator studio?","acceptedAnswer":{"@type":"Answer","text":"It comes with CallMe Premium, in the app. You also need to have passed the age check and agreed to the creator terms, which are in the app under Settings, then Creator terms. After that, open m3xi.com/design on a computer and scan the code on the screen with your phone. There is no password."}},
@@ -99,14 +95,9 @@ section{padding:64px 0}
 .band{background:rgba(255,254,250,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cm-lede a{color:var(--rose-deep);text-underline-offset:3px}
 
-/* Page head: the heading, and the dog wondering beside it. */
+/* Page head: the heading. */
 .page-head{padding-top:52px;padding-bottom:28px}
-.head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
 .head-grid .cm-heading{margin-bottom:0}
-.head-dog{display:grid;justify-items:center;gap:10px;padding-right:12px}
-.head-dog .cm-bubble{transform:rotate(-2deg)}
-.head-dog .cm-dog{--cm-dog-w:140px}
-@media (max-width:760px){.head-grid{grid-template-columns:1fr}.head-dog{justify-items:start;grid-template-columns:auto minmax(0,1fr);align-items:center;padding:0}.head-dog .cm-dog{--cm-dog-w:96px;order:-1}.head-dog .cm-bubble--right::after{left:-8.5px;right:auto;bottom:auto;top:50%;margin-top:-7px;transform:rotate(135deg)}}
 
 /* FAQ: topic tabs down the side, each group a paper card. */
 .faq{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:24px}
@@ -161,11 +152,8 @@ summary:hover{color:var(--rose-deep)}
 .stuck .cm-letter .mail{display:inline-block;margin:4px 0 16px;font:600 22px 'Playfair Display',serif;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--rose)}
 .stuck .cm-letter .mail:hover{color:var(--rose-deep)}
 
-/* Get the app: the dog on the phone, and both stores. */
-.getapp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:26px 32px;align-items:center}
-.getapp .cm-polaroid{--cm-polaroid-w:170px;--cm-tilt:3deg}
+/* Get the app: the heading and both stores. */
 .getapp .cm-heading{margin-bottom:22px}
-@media (max-width:560px){.getapp{grid-template-columns:1fr}.getapp .cm-polaroid{--cm-polaroid-w:170px}}
 
 /* Side-margin ads (Google AdSense), switched on and off in /shared/site-ads.js
    and OFF until Google approves the site. Both rails are `hidden` in the markup
@@ -259,10 +247,6 @@ summary:hover{color:var(--rose-deep)}
       <h1 class="cm-title cm-title--display">Questions about <em>CallMe.</em></h1>
       <p class="cm-lede">Everything people ask us. If yours is not here, email <a href="mailto:support@m3xi.com">support@m3xi.com</a> and a person will answer.</p>
     </header>
-    <div class="head-dog" aria-hidden="true">
-      <p class="cm-bubble cm-bubble--right">Can&rsquo;t see yours? Ask us.</p>
-      <img class="cm-dog" src="/img/callme/dog/think.webp" alt="" width="302" height="360">
-    </div>
   </div>
 </div></section>
 
@@ -272,7 +256,6 @@ summary:hover{color:var(--rose-deep)}
       <a href="#q-basics"><i class="cm-ico cm-ico--tulip" aria-hidden="true"></i>The basics</a>
       <a href="#q-calls"><i class="cm-ico cm-ico--phone" aria-hidden="true"></i>Calls, tables and events</a>
       <a href="#q-keep"><i class="cm-ico cm-ico--friend" aria-hidden="true"></i>Keeping in touch</a>
-      <a href="#q-dog"><i class="cm-ico cm-ico--paw" aria-hidden="true"></i>The dog and friends</a>
       <a href="#q-create"><i class="cm-ico cm-ico--card" aria-hidden="true"></i>Posters and cards</a>
       <a href="#q-safety"><i class="cm-ico cm-ico--shield" aria-hidden="true"></i>Safety and privacy</a>
       <a href="#q-cost"><i class="cm-ico cm-ico--handset" aria-hidden="true"></i>Cost and devices</a>
@@ -371,26 +354,6 @@ summary:hover{color:var(--rose-deep)}
         </details>
       </div>
 
-      <div class="qgroup cm-card" id="q-dog">
-        <h2 class="cm-kicker">The dog, walks and friends</h2>
-        <details open>
-          <summary>What is the dog?</summary>
-          <div class="answer"><p>A small cartoon dog who lives in CallMe and shows new members round, with a short guided tour of video calling, keeping in touch and the people you talked to, then, if you like, the map and walks.</p><p><b>Tap</b> the dog to hear what your friends are up to. <b>Tap it twice</b> to open the friends map. <b>Press and hold</b> it until it starts to run, then let go, to start a walk, or keep a finger on it and give your phone a quick shake. You can hide the dog in <b>Settings</b>, under <b>Your dog</b>.</p></div>
-        </details>
-        <details>
-          <summary>How do walks work?</summary>
-          <div class="answer"><p>Press and hold the dog, then let go, or choose <b>Walk the dog</b> in <b>Settings</b>, under <b>Your dog</b>. CallMe measures the distance, your pace, the time and about how many calories, and keeps your personal bests for you to beat.</p><p>It uses your location only while CallMe is open, and counts your steps too if you say yes. Every walk can be deleted from <b>Your walks</b>.</p></div>
-        </details>
-        <details>
-          <summary>What are snapshots?</summary>
-          <div class="answer"><p>Photos you share with your friends for 24 hours. Take one or choose one from your phone. Every snapshot is checked before your friends see it, and you can delete yours at any time.</p></div>
-        </details>
-        <details>
-          <summary>Who can see me on the friends map?</summary>
-          <div class="answer"><p>Only friends, and only once you turn it on: location sharing is off until you choose. Share with all your friends or just the ones you pick, and show your town or your precise spot.</p><p>Sharing switches itself off 24 hours after you turn it on, and you can turn it off sooner in <b>Settings</b>, under <b>Location</b>. Your phone sends your place only while CallMe is open, never in the background.</p></div>
-        </details>
-      </div>
-
       <!-- Posters and cards. No prices, balances or buy links: "It comes with
            CallMe Premium, in the app" is the whole of what this site says about
            cost here (the studio's own rule, design/src/landing.ts). -->
@@ -485,11 +448,6 @@ summary:hover{color:var(--rose-deep)}
   </article>
 
   <div class="getapp">
-    <figure class="cm-polaroid cm-polaroid--dog">
-      <span class="cm-tape cm-tape--sage" aria-hidden="true"></span>
-      <div class="cm-polaroid-photo"><img src="/img/callme/dog/phone.webp" alt="The CallMe dog holding a phone to its ear" width="317" height="360" loading="lazy"></div>
-      <figcaption>It&rsquo;s for you!</figcaption>
-    </figure>
     <div>
       <header class="cm-heading">
         <p class="cm-kicker">Get CallMe</p>

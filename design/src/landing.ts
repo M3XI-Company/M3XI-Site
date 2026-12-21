@@ -17,7 +17,7 @@
  *
  * The look is the site's paper kit (cm- classes, /shared/site-chrome.css):
  * the heading pattern, a letter with numbered steps, paper tags instead of
- * bullets, and the dog in a polaroid. The store cards under this page live in
+ * bullets. The store cards under this page live in
  * design/index.html (#getapp), so /shared/site-chrome.js draws them and they
  * follow the one App Store flag; main.ts shows them on this route.
  */
@@ -138,13 +138,6 @@ export function landing(host: HTMLElement): () => void {
         el('p', { class: 'cm-kicker', text: 'CallMe creator studio' }),
         el('h1', { class: 'cm-title' }, [document.createTextNode('Design it here, '), el('em', { text: 'wear it on your card.' })]),
         el('p', { class: 'cm-lede', text: 'Premium members design card art on a computer. Your phone signs this page in, with no password, and a finished design lands in your CallMe collection, ready to wear on your card or to give.' }),
-      ]),
-      el('figure', { class: 'cm-polaroid cm-polaroid--dog intro-dog' }, [
-        el('span', { class: 'cm-tape cm-tape--gingham', 'aria-hidden': 'true' }),
-        el('div', { class: 'cm-polaroid-photo' }, [
-          el('img', { src: '/img/callme/dog/tulip.webp', alt: 'The CallMe dog holding a tulip', width: 298, height: 360, loading: 'lazy', decoding: 'async' }),
-        ]),
-        el('figcaption', { text: 'Made by you.' }),
       ]),
     ]),
   ]));

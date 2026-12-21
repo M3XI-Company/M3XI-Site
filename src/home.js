@@ -13,7 +13,7 @@ function forward() {
   else if (h === '#faq') location.replace('/questions/');
   else if (/^#q-(basics|calls|safety|cost)$/.test(h)) location.replace('/questions/' + h);
   else if (h === '#safety') location.replace('/safety/');
-  else if (/^#(how|dog|new|screens|get|create|questions|team|contact)$/.test(h))
+  else if (/^#(how|new|screens|get|create|questions|team|contact)$/.test(h))
     location.replace('/callme/' + h);
   else if (/^#(waitlist|how-it-works|preview|join)$/.test(h))
     location.replace('/breeze/' + location.search + h);

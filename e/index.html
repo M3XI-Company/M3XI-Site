@@ -98,10 +98,8 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
 .missing h1{font:600 clamp(28px,4vw,38px)/1.15 'Playfair Display',Georgia,serif;margin:0 0 10px}
 
 /* Get the app, under the event: hidden while the check-in letter shows its own. */
-.getapp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px 30px;align-items:center;margin:56px 0 0}
-.getapp .cm-polaroid{--cm-polaroid-w:150px;--cm-tilt:-3deg}
+.getapp{margin:56px 0 0}
 .getapp .cm-heading{margin-bottom:18px}
-@media (max-width:520px){.getapp{grid-template-columns:1fr}.getapp .cm-polaroid{--cm-polaroid-w:140px}}
 </style>
 <link rel="stylesheet" href="/shared/site-chrome.css">
 <link rel="stylesheet" href="/shared/inside.css">
@@ -170,11 +168,6 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
     </section>
 
     <section class="getapp" id="getapp" aria-labelledby="getapp-h">
-      <figure class="cm-polaroid cm-polaroid--dog">
-        <span class="cm-tape cm-tape--sage" aria-hidden="true"></span>
-        <div class="cm-polaroid-photo"><img src="/img/callme/dog/wave.webp" alt="The CallMe dog waving" width="351" height="360" loading="lazy"></div>
-        <figcaption>See you there!</figcaption>
-      </figure>
       <div>
         <header class="cm-heading">
           <p class="cm-kicker">Get CallMe</p>

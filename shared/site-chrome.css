@@ -46,8 +46,8 @@
  *
  * Headings      .cm-heading (+ --center) > .cm-kicker + .cm-title + .cm-lede
  *               .cm-title--display (hero), .cm-title--sm. <em> = rose italic.
- *   <header class="cm-heading"><p class="cm-kicker">New in 0.10</p>
- *     <h2 class="cm-title">Meet the <em>dog.</em></h2><p class="cm-lede">…</p></header>
+ *   <header class="cm-heading"><p class="cm-kicker">How it works</p>
+ *     <h2 class="cm-title">Your first <em>call.</em></h2><p class="cm-lede">…</p></header>
  *
  * Tags          .cm-tags (stacked) | .cm-tags--row (wrapping) > li.cm-tag
  *               .cm-tag--sm, .cm-tag--kraft, .cm-tag--rose. The replacement
@@ -57,16 +57,15 @@
  * Rubber stamp  .cm-rubber — an inked "New" / "Soon" mark, tilted.
  *
  * Icons         .cm-ico + .cm-ico--{phone mic video skip users friend chat
- *               letter shield flag block lock check globe home pin map paw
- *               shake clock star flame camera image card sticker calendar qr
+ *               letter shield flag block lock check globe home pin map
+ *               clock star flame camera image card sticker calendar qr
  *               scissors tulip play handset arrow}. Ink line icons drawn in
  *               currentColor, 1.25em square; always aria-hidden.
  *
  * Paper         .cm-card (+ --kraft, --lift), .cm-letter (ruled lines, washi
  *               tape and a wax seal come with it; --no-seal, --no-tape;
  *               .cm-letter-title), .cm-steps (numbered rows for a letter),
- *               .cm-seal (a wax seal on its own), .cm-bubble (+ --left,
- *               --right: a note with a tail, for the dog to say things),
+ *               .cm-seal (a wax seal on its own),
  *               .cm-scan + .cm-scan-code (QR card; the code hides on phones),
  *               .cm-ground (+ --kraft: textured paper for a section or body),
  *               .cm-tear (a dashed tear-off rule with scissors, on an <hr>).
@@ -82,18 +81,16 @@
  *               (four kraft photo corners round whatever it wraps).
  *
  * Pictures      .cm-polaroid (figure) > .cm-polaroid-photo > img, and a
- *               <figcaption> in handwriting; .cm-polaroid--dog for the
- *               transparent dog poses in /img/callme/dog/.
- *               .cm-dog (a loose dog pose, --cm-dog-w; --flip).
+ *               <figcaption> in handwriting.
  *               .cm-stamp (+ --tulip) > .cm-stamp-art? + .cm-stamp-label: a
  *               perforated postage stamp, --cm-stamp-w.
  *               .cm-shots (grid) > figure.cm-shot > .cm-phone > img, then
  *               figcaption.cm-shot-caption: an app screenshot in an ink phone.
- *   <figure class="cm-polaroid cm-polaroid--dog" style="--cm-tilt:3deg">
+ *   <figure class="cm-polaroid" style="--cm-tilt:3deg">
  *     <span class="cm-tape" aria-hidden="true"></span>
- *     <div class="cm-polaroid-photo"><img src="/img/callme/dog/phone.webp"
- *       alt="…" width="317" height="360" loading="lazy"></div>
- *     <figcaption>It's for you!</figcaption></figure>
+ *     <div class="cm-polaroid-photo"><img src="/img/callme/paper/cream.jpg"
+ *       alt="…" width="…" height="…" loading="lazy"></div>
+ *     <figcaption>A caption</figcaption></figure>
  *
  * Store badges  .cm-stores > .cm-store[data-store="play" | "appstore"]
  *               (+ --primary, --sm). site-chrome.js fills them in, and turns
@@ -187,8 +184,6 @@
 .cm-ico--home { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.2L12 4.5l8 6.7M6.2 9.6v10h11.6v-10'/%3E%3Cpath d='M10 19.6v-5h4v5'/%3E%3C/svg%3E"); }
 .cm-ico--pin { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.8s-6.4-5.5-6.4-10.9a6.4 6.4 0 0 1 12.8 0c0 5.4-6.4 10.9-6.4 10.9z'/%3E%3Ccircle cx='12' cy='9.9' r='2.3'/%3E%3C/svg%3E"); }
 .cm-ico--map { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 6.4l5.1-2 6.2 2 5.1-2v13.2l-5.1 2-6.2-2-5.1 2z'/%3E%3Cpath d='M8.9 4.4v13.2M15.1 6.4v13.2'/%3E%3C/svg%3E"); }
-.cm-ico--paw { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 13.2c-2.8 0-5 2.3-5 4.4 0 1.5 1.1 2.2 2.5 2.2 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.4 0 2.5-.7 2.5-2.2 0-2.1-2.2-4.4-5-4.4z'/%3E%3Cellipse cx='6.3' cy='10.4' rx='1.6' ry='2'/%3E%3Cellipse cx='9.6' cy='6.6' rx='1.6' ry='2.1'/%3E%3Cellipse cx='14.4' cy='6.6' rx='1.6' ry='2.1'/%3E%3Cellipse cx='17.7' cy='10.4' rx='1.6' ry='2'/%3E%3C/svg%3E"); }
-.cm-ico--shake { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='3.8' width='8' height='16.4' rx='1.8'/%3E%3Cpath d='M11 17.2h2M4.6 8.6c-1 2.2-1 4.6 0 6.8M19.4 8.6c1 2.2 1 4.6 0 6.8'/%3E%3C/svg%3E"); }
 .cm-ico--clock { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.4V12l3.1 2'/%3E%3C/svg%3E"); }
 .cm-ico--star { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z'/%3E%3C/svg%3E"); }
 .cm-ico--flame { --cm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.6c3.5 0 6-2.4 6-5.8 0-3.9-3.2-5.6-3.9-9.6-2.2 1.3-3.3 3.3-3.4 5.4-.8-.6-1.3-1.5-1.5-2.7C7.4 9.6 6 11.9 6 14.8c0 3.4 2.5 5.8 6 5.8z'/%3E%3C/svg%3E"); }
@@ -377,20 +372,6 @@
   filter: drop-shadow(0 2px 2px rgba(35, 28, 24, .3));
 }
 
-/* A note with a tail: what the dog says. */
-.cm-bubble {
-  position: relative; display: inline-block; box-sizing: border-box; max-width: 32ch; margin: 0; padding: 12px 16px;
-  background: var(--cm-stock); color: var(--cm-ink);
-  border: 1.5px solid var(--cm-stroke); border-radius: 12px; box-shadow: var(--cm-shadow);
-  font: 500 15px/1.45 var(--cm-sans);
-}
-.cm-bubble::after {
-  content: ''; position: absolute; bottom: -8.5px; left: 30px; width: 14px; height: 14px;
-  background: var(--cm-stock); border-right: 1.5px solid var(--cm-stroke); border-bottom: 1.5px solid var(--cm-stroke);
-  transform: rotate(45deg);
-}
-.cm-bubble--right::after { left: auto; right: 30px; }
-.cm-bubble--left::after { bottom: auto; top: 50%; left: -8.5px; margin-top: -7px; transform: rotate(135deg); }
 
 /* A scan card: QR on the left, words on the right. Use with .cm-card. A code
    to scan is no use on the phone you would scan it with, so it hides there. */
@@ -468,7 +449,7 @@
     url("/img/callme/paper/corner-4.webp") right bottom / 30px 30px no-repeat;
 }
 
-/* ── Pictures: polaroid, the dog, a postage stamp, a phone ───────────────── */
+/* ── Pictures: polaroid, a postage stamp, a phone ────────────────────────── */
 
 .cm-polaroid {
   position: relative; box-sizing: border-box; display: block; margin: 0;
@@ -483,18 +464,11 @@
 }
 .cm-polaroid-photo::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(35, 28, 24, .08), inset 0 2px 6px rgba(35, 28, 24, .08); pointer-events: none; }
 .cm-polaroid-photo > img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.cm-polaroid--dog .cm-polaroid-photo > img { box-sizing: border-box; padding: 9% 8% 2%; object-fit: contain; object-position: 50% 100%; }
 .cm-polaroid > figcaption,
 .cm-polaroid-caption {
   display: block; margin: 0; padding: 10px 6px 14px; min-height: 58px; box-sizing: border-box; text-align: center;
   font: 600 clamp(22px, 2.4vw, 29px)/1.15 var(--cm-hand); color: var(--cm-ink);
 }
-
-.cm-dog {
-  display: block; width: var(--cm-dog-w, 180px); max-width: 100%; height: auto;
-  filter: drop-shadow(0 8px 10px rgba(35, 28, 24, .16));
-}
-.cm-dog--flip { transform: scaleX(-1); }
 
 /* A perforated postage stamp: the cut-out stamp paper, then either the
    engraved tulip (--tulip) or any picture in .cm-stamp-art, and a label. */
@@ -537,14 +511,14 @@
   border-radius: 23px; background: var(--cm-paper);
 }
 /* A screenshot that is not there yet (site-chrome.js marks the frame) shows
-   paper and the dog in its phone rather than the browser's broken-image icon.
+   paper in its phone rather than the browser's broken-image icon.
    The image stays in place, transparent, so its alt text still reaches screen
    readers. Every page gets this, not just the front page. */
 .cm-phone.is-empty img { opacity: 0; }
 .cm-phone.is-empty::after {
   content: 'Screenshot on its way'; position: absolute; inset: 7px; border-radius: 23px;
   display: flex; align-items: flex-end; justify-content: center; padding: 0 12px 22%;
-  background: url("/img/callme/dog/sniff.webp") 50% 40% / 58% auto no-repeat, var(--cm-paper);
+  background: var(--cm-paper);
   font: 600 clamp(17px, 1.8vw, 21px)/1.2 var(--cm-hand); color: var(--cm-ink-muted); text-align: center;
 }
 .cm-shot-caption { max-width: 28ch; margin: 0; text-align: center; font: 400 14.5px/1.45 var(--cm-sans); color: var(--cm-ink-muted); }
