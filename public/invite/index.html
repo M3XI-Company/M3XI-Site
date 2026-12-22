@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>You're invited to CallMe — M3XI</title>
-<meta name="description" content="A friend invited you to CallMe: real voice calls with new people, no swiping. Join with their invite." />
+<meta name="description" content="A friend invited you to CallMe. Video calls with new people, and a way to keep in touch with the ones you click with. Join with their invite." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="M3XI" />
 <meta property="og:title" content="You're invited to CallMe" />
-<meta property="og:description" content="Real voice calls with new people. No swiping, no endless chat — just a conversation. Join with a friend's invite." />
+<meta property="og:description" content="Video calls with new people, and a way to keep in touch with the ones you click with. Join with a friend's invite." />
 <meta property="og:image" content="https://www.m3xi.com/callme-icon.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="robots" content="noindex" />
@@ -101,7 +101,7 @@ footer.site a{margin:0 8px}
     <p class="eyebrow">CallMe · by M3XI</p>
     <h1 id="title"><span id="who">You're invited</span> <i>to CallMe.</i></h1>
     <div class="rules" aria-hidden="true"><span></span><span></span></div>
-    <p class="lede" id="lede">Real voice calls with new people. No swiping, no endless chat — just a conversation, with someone who's actually there.</p>
+    <p class="lede" id="lede">Video calls with new people, and a way to keep in touch with the ones you click with.</p>
 
     <div class="code" id="codeBox" hidden>
       <small>Your one-time invite code</small>
@@ -113,15 +113,15 @@ footer.site a{margin:0 8px}
 
     <div class="actions">
       <a class="btn primary" id="play" href="https://play.google.com/store/apps/details?id=com.m3xi.callme" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4zm10.5 8.1 2.6-2.6L6.4 1.9c-.4-.2-.8-.3-1.1-.2l9.4 9zm0 2.6-9.4 9c.3.1.7 0 1.1-.2l10.9-6.2-2.6-2.6zm5.5-2.9-2.2-1.3-2.9 2.9 2.9 2.9 2.2-1.3c.9-.5.9-2.7 0-3.2z"/></svg>
-        Get CallMe on Google Play
+        <svg id="playIco" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4-9.2-9.4zm10.5 8.1 2.6-2.6L6.4 1.9c-.4-.2-.8-.3-1.1-.2l9.4 9zm0 2.6-9.4 9c.3.1.7 0 1.1-.2l10.9-6.2-2.6-2.6zm5.5-2.9-2.2-1.3-2.9 2.9 2.9 2.9 2.2-1.3c.9-.5.9-2.7 0-3.2z"/></svg>
+        <svg id="iosIco" viewBox="0 0 24 24" aria-hidden="true" hidden><path fill="#fff" d="M8 1.5h8A2.5 2.5 0 0 1 18.5 4v16a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 20V4A2.5 2.5 0 0 1 8 1.5zM7.5 5v13h9V5z"/></svg>
+        <span id="storeName">Get CallMe on Google Play</span>
       </a>
       <a class="btn" id="open" href="callme://" hidden>I already have CallMe — open it</a>
     </div>
-    <p class="hint" id="iosHint" hidden>On iPhone? <a href="https://apps.apple.com/app/id6811338775" rel="noopener">Pre-order CallMe on the App Store</a>. Keep your code — you'll be able to enter it when you sign up.</p>
 
     <ol class="steps">
-      <li><span><b>Install CallMe</b> from Google Play using the button above, so your invite comes with you.</span></li>
+      <li><span id="step1"><b>Install CallMe</b> from Google Play using the button above, so your invite comes with you.</span></li>
       <li><span><b>Create your account</b> and pass the quick 18+ check. If the app asks, tap “Got an invite code?” and enter the code.</span></li>
       <li><span><b>You're connected.</b> <span id="rewardWho">Your friend</span> gets three days of Premium, and you'll find each other in Friends.</span></li>
     </ol>
@@ -137,6 +137,7 @@ footer.site a{margin:0 8px}
 (function () {
   var LOOKUP = 'https://cwjspmhgspiavyzrtosl.supabase.co/functions/v1/referral-lookup';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
+  var APPSTORE = 'https://apps.apple.com/app/id6811338775';
 
   // The code comes in the path (/invite/ABCD2345) or as ?c= — whichever the link used.
   var fromPath = (location.pathname.match(/\/invite\/([A-Za-z0-9]{6,16})\/?$/) || [])[1];
@@ -147,14 +148,28 @@ footer.site a{margin:0 8px}
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   var $ = function (id) { return document.getElementById(id); };
 
+  // An iPhone or iPad gets the App Store. A code cannot travel through it, so
+  // there the person keeps the code and types it in after installing.
+  function iosStep(keepCode) {
+    $('step1').innerHTML = '<b>Install CallMe</b> from the App Store using the button above' +
+      (keepCode ? ', and keep your code for the next step.' : '.');
+  }
+  if (isIOS) {
+    $('play').href = APPSTORE;
+    $('playIco').setAttribute('hidden', '');
+    $('iosIco').removeAttribute('hidden');
+    $('storeName').textContent = 'Get CallMe on the App Store';
+    iosStep(false);
+  }
+
   function showCode(c) {
     $('code').textContent = c;
     $('codeBox').hidden = false;
     // Google Play hands this string to the app on first launch (install referrer).
-    $('play').href = PLAY + '&referrer=' + encodeURIComponent('invite=' + c);
+    if (isIOS) iosStep(true);
+    else $('play').href = PLAY + '&referrer=' + encodeURIComponent('invite=' + c);
     $('open').href = 'callme://invite/' + c;
-    $('open').hidden = isIOS;
-    if (isIOS) $('iosHint').hidden = false;
+    $('open').hidden = false;
   }
 
   $('copy').addEventListener('click', function () {
@@ -167,7 +182,6 @@ footer.site a{margin:0 8px}
     }
   });
 
-  if (isIOS) $('iosHint').hidden = false;
   if (code.length < 6 || code.length > 16) { if (code) $('invalid').hidden = false; return; }
 
   // Show the code straight away; the lookup only adds a name, or says it is no good.
@@ -195,7 +209,8 @@ footer.site a{margin:0 8px}
           ? 'This invite has expired. Ask your friend to send you a new one, or join CallMe anyway.'
           : 'This invite isn’t valid any more — but you can still join CallMe.';
       $('invalid').hidden = false;
-      $('play').href = PLAY;
+      if (isIOS) iosStep(false);
+      else $('play').href = PLAY;
     })
     .catch(function () { /* offline or blocked: the code is still shown and still works */ });
 })();

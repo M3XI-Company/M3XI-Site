@@ -7,39 +7,21 @@
  * the footer's year. Bundled by Vite from every root page (no inline script),
  * so it runs under `script-src 'self'`.
  *
- * STORE BADGES. CallMe is on Google Play; on the App Store it is a PRE-ORDER.
- * Every App Store badge on the site follows the ONE object below:
+ * STORE BADGES. CallMe is on Google Play and on the App Store. Each page's
+ * HTML has the two badges as real links, so they work with no script; this
+ * draws them as the paper store cards (and adds a small pair to the footer
+ * of a page that has none of its own). "Get CallMe" (.m3-get except
+ * Breeze's, and data-store="auto") opens the App Store on an iPhone or iPad
+ * and Google Play everywhere else.
  *
- *   live: false  every [data-store="appstore"] says "Pre-order on the App
- *                Store". With preorderUrl empty it is a plain card (a <span>,
- *                not a link) stamped "Soon"; paste the App Store pre-order
- *                address into preorderUrl and every one becomes a real link,
- *                and "Get CallMe" opens it on an iPhone or iPad.
- *   live: true   every one becomes a real link to `url`, the header's
- *                "Get CallMe" opens the App Store on an iPhone or iPad, and
- *                copy marked data-appstore="soon" hides while copy marked
- *                data-appstore="live" shows.
- *
- * Flip it on release day and every page that loads this script follows. Three
- * places cannot follow a flag, so change them by hand in the same push:
- *
- *   questions/index.html      the JSON-LD answer to "Is CallMe on iPhone?"
- *                             (search engines read it without running script;
- *                             the visible answer below it already switches).
- *   public/invite/index.html  the #iosHint sentence, and the line that hides
- *                             "Open CallMe" on an iPhone. Served as-is from
- *                             public/, so it never loads this file.
- *   public/p/p.js             hides "Get CallMe" on an iPhone because there
- *                             was no App Store listing; point it there instead.
- *
- * `grep -rn -i "app store" --include=*.html --include=*.js .` finds any more.
+ * Two pages are served as they are from public/ and never load this file, so
+ * they pick the store themselves: public/invite/index.html and public/p/p.js.
  *
  * SCREENSHOTS. Every .cm-phone picture on every page also gets its fallback
  * here (see the end of this file): a missing -720.webp falls back to the PNG,
  * and a missing PNG shows "Screenshot on its way" instead of a broken image.
  */
-window.M3XI_APPSTORE = { live: false, preorderUrl: 'https://apps.apple.com/app/id6811338775', url: 'https://apps.apple.com/app/id6811338775' };
-
+var APPSTORE_URL = 'https://apps.apple.com/app/id6811338775';
 var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
 
 (function () {
@@ -81,15 +63,8 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
 
   /* ── Store badges ──────────────────────────────────────────────────────── */
 
-  var app = window.M3XI_APPSTORE || {};
-  var appLive = !!(app.live && typeof app.url === 'string' && /^https:\/\/apps\.apple\.com\//.test(app.url));
-  var appStoreRe = /^https:\/\/apps\.apple\.com\//;
-  // The pre-order listing, once there is a public address for it.
-  var preUrl = !appLive && typeof app.preorderUrl === 'string' && appStoreRe.test(app.preorderUrl) ? app.preorderUrl : '';
   var isApple = /iPhone|iPad|iPod/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  document.documentElement.setAttribute('data-appstore-state', appLive ? 'live' : 'soon');
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -98,28 +73,10 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
     return n;
   }
 
-  // Swap an element for one with a different tag, keeping its classes, data-
-  // and aria- attributes, id and style (but not href, rel or target).
-  function retag(node, tag) {
-    if (node.tagName.toLowerCase() === tag) return node;
-    var fresh = document.createElement(tag);
-    Array.prototype.forEach.call(node.attributes, function (a) {
-      if (!/^(href|rel|target|role|tabindex|aria-disabled|download|ping|referrerpolicy|type)$/i.test(a.name)) {
-        fresh.setAttribute(a.name, a.value);
-      }
-    });
-    node.parentNode.replaceChild(fresh, node);
-    return fresh;
-  }
-
   function renderStore(node, o) {
-    node = retag(node, o.href ? 'a' : 'span');
-    if (o.href) {
-      node.setAttribute('href', o.href);
-      node.setAttribute('rel', 'noopener');
-    }
+    node.setAttribute('href', o.href);
+    node.setAttribute('rel', 'noopener');
     node.classList.add('cm-store');
-    node.classList.toggle('cm-store--soon', !o.href);
     while (node.firstChild) node.removeChild(node.firstChild);
 
     var ico = el('span', 'cm-store-ico');
@@ -131,15 +88,10 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
     txt.appendChild(el('b', '', o.name));
     node.appendChild(ico);
     node.appendChild(txt);
-    if (!o.href) {
-      var stamp = el('span', 'cm-rubber', 'Soon');
-      stamp.setAttribute('aria-hidden', 'true');
-      node.appendChild(stamp);
-    }
   }
 
-  // Every page gets the two cards under the footer's logo, so "coming soon to
-  // the App Store" reads the same everywhere, unless the page has its own.
+  // Every page gets the two cards under the footer's logo, unless the page has
+  // its own.
   var footBrand = document.querySelector('.m3-foot .m3-footin > div:first-child');
   // A footer marked data-stores="off" (Breeze's page and the company pages) gets none.
   var footOff = document.querySelector('.m3-foot[data-stores="off"]');
@@ -147,7 +99,7 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
     var row = el('div', 'cm-stores');
     var play = el('a', 'cm-store cm-store--sm');
     play.setAttribute('data-store', 'play');
-    var ios = el('span', 'cm-store cm-store--sm');
+    var ios = el('a', 'cm-store cm-store--sm');
     ios.setAttribute('data-store', 'appstore');
     row.appendChild(play);
     row.appendChild(ios);
@@ -159,21 +111,16 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
   });
 
   all('[data-store="appstore"]').forEach(function (n) {
-    renderStore(n, appLive
-      ? { href: app.url, icon: 'handset', small: 'Download on the', name: 'App Store' }
-      : { href: preUrl, icon: 'handset', small: 'Pre-order on the', name: 'App Store' });
+    renderStore(n, { href: APPSTORE_URL, icon: 'handset', small: 'Download on the', name: 'App Store' });
   });
 
   // "Get CallMe" links (the header's, and any marked data-store="auto") go to
-  // Google Play, and to the App Store on Apple devices once it is live.
-  if ((appLive || preUrl) && isApple) {
+  // the App Store on Apple devices and to Google Play everywhere else.
+  if (isApple) {
     all('.m3-get:not(.m3-get--breeze), [data-store="auto"]').forEach(function (a) {
-      if (a.tagName.toLowerCase() === 'a') a.setAttribute('href', appLive ? app.url : preUrl);
+      if (a.tagName.toLowerCase() === 'a') a.setAttribute('href', APPSTORE_URL);
     });
   }
-
-  all('[data-appstore="soon"]').forEach(function (n) { n.hidden = appLive; });
-  all('[data-appstore="live"]').forEach(function (n) { n.hidden = !appLive; });
 
   /* ── Screenshots ───────────────────────────────────────────────────────── */
 

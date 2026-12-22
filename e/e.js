@@ -298,11 +298,8 @@ function showCheckin(e, addr) {
   open.hidden = true;
   help.hidden = true;
   stores.hidden = false;
-  // The store cards are drawn by /shared/site-chrome.js, and the App Store one
-  // is a real link only once window.M3XI_APPSTORE is live. An iPhone is never
+  // The store cards are drawn by /shared/site-chrome.js. An iPhone is never
   // sent to Google Play, and an Android phone is not shown the App Store.
-  const appLive = document.documentElement.getAttribute('data-appstore-state') === 'live';
-  $('store-ios').hidden = !(isIOS && !appLive);
   $('store-play').style.display = isIOS ? 'none' : '';
   $('store-apple').style.display = isAndroid ? 'none' : '';
 
