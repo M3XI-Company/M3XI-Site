@@ -93,16 +93,12 @@
  *     <figcaption>A caption</figcaption></figure>
  *
  * Store badges  .cm-stores > .cm-store[data-store="play" | "appstore"]
- *               (+ --primary, --sm). site-chrome.js fills them in, and turns
- *               the App Store one into a real link only while
- *               window.M3XI_APPSTORE.live is true; until then it is a
- *               non-link card marked "Coming soon". Write the coming-soon
- *               markup so a page reads right before the script runs:
+ *               (+ --primary, --sm). site-chrome.js draws them as store cards.
+ *               Write them as real links so a page works before (and without)
+ *               the script:
  *   <div class="cm-stores">
  *     <a class="cm-store" data-store="play" href="https://play.google.com/store/apps/details?id=com.m3xi.callme">Get it on Google Play</a>
- *     <span class="cm-store cm-store--soon" data-store="appstore">Coming soon to the App Store</span></div>
- *               Copy that says "iPhone on the way": data-appstore="soon" (hidden
- *               once live); its twin data-appstore="live" (hidden until then).
+ *     <a class="cm-store" data-store="appstore" href="https://apps.apple.com/app/id6811338775">Download on the App Store</a></div>
  *
  * Tilt          .cm-tilt-l, .cm-tilt-r, .cm-tilt-0. Screen-reader text: .cm-sr.
  *
@@ -557,18 +553,11 @@ a.cm-store--primary:hover { background: #BC4058; color: #fff; }
 .cm-store--primary .cm-store-ico { background: rgba(255, 255, 255, .18); color: #fff; }
 .cm-store--primary .cm-store-txt small,
 .cm-store--primary .cm-store-txt b { color: #fff; }
-/* Not out yet: a dashed edge, no lift, the words say so and a rubber stamp
-   says it again. It is a <span>, never a link, until the flag goes live. */
-.cm-store--soon { border-style: dashed; background: rgba(255, 253, 248, .72); box-shadow: none; cursor: default; padding-right: 30px; }
-.cm-store--soon .cm-store-ico { background: rgba(35, 28, 24, .06); color: var(--cm-ink-muted); }
-.cm-store--soon .cm-rubber { position: absolute; top: -17px; right: -10px; background: var(--cm-stock); --cm-tilt: 6deg; }
 .cm-store--sm { min-height: 50px; min-width: 0; gap: 10px; padding: 6px 14px 6px 9px; }
 .cm-store--sm .cm-store-ico { width: 30px; height: 30px; border-radius: 8px; }
 .cm-store--sm .cm-store-ico .cm-ico { width: 19px; height: 19px; }
 .cm-store--sm .cm-store-txt small { font-size: 11px; }
 .cm-store--sm .cm-store-txt b { font-size: 17px; }
-.cm-store--sm.cm-store--soon { padding-right: 24px; }
-.cm-store--sm .cm-rubber { top: -15px; right: -8px; font-size: 10px; padding: 3px 7px 2px; }
 
 /* Motion is decoration here, never meaning. */
 @media (prefers-reduced-motion: reduce) {

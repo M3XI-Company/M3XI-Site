@@ -88,7 +88,6 @@ body.mx-call,body.mx-support{
 .mx-call .scene .scene-phone{right:10%;transform:rotate(6deg)}
 .mx-inner .cm-store,.mx-inner .cm-btn{border-radius:32px;font-family:var(--mx-font);box-shadow:none;transition:transform .25s;border-width:1px}
 .mx-inner .cm-store{padding:12px 20px}
-.mx-inner .cm-store--soon{padding-right:26px}
 .mx-inner .cm-store :is(small,b){font-family:var(--mx-font)}
 .mx-inner .cm-store:hover,.mx-inner .cm-btn:hover{transform:translateY(-2px);box-shadow:none}
 .mx-inner .cm-tag,.mx-inner .cm-card,.mx-inner .cm-letter,.mx-inner .cm-polaroid,.mx-inner .faq-nav a,.mx-inner .plans{border:1px solid var(--cm-line);border-radius:19px;box-shadow:0 9px 30px #37152809;transform:none}
@@ -131,7 +130,6 @@ body.mx-call,body.mx-support{
   .mx-inner .bk-nav{padding-block:14px}
   .mx-profile .co-side .co-photo{margin:auto;max-width:220px}
   .mx-inner .cm-store{padding:10px 16px}
-  .mx-inner .cm-store--soon{padding-right:22px}
   .mx-support .cm-title{overflow-wrap:break-word}
 }
 @media(prefers-reduced-motion:reduce){.mx-inner *{transition:none!important}}

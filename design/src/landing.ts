@@ -18,8 +18,8 @@
  * The look is the site's paper kit (cm- classes, /shared/site-chrome.css):
  * the heading pattern, a letter with numbered steps, paper tags instead of
  * bullets. The store cards under this page live in
- * design/index.html (#getapp), so /shared/site-chrome.js draws them and they
- * follow the one App Store flag; main.ts shows them on this route.
+ * design/index.html (#getapp), so /shared/site-chrome.js draws them; main.ts
+ * shows them on this route.
  */
 
 import { el, svg } from './dom';
@@ -27,16 +27,13 @@ import { mountSignIn, onChange } from './pair';
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
 
-/**
- * Where "Get CallMe" goes: Google Play, or the App Store on an iPhone or iPad
- * once window.M3XI_APPSTORE (set by /shared/site-chrome.js) is live.
- */
+const APPSTORE_URL = 'https://apps.apple.com/app/id6811338775';
+
+/** Where "Get CallMe" goes: the App Store on an iPhone or iPad, else Google Play. */
 export function getCallMeHref(): string {
-  const app = (window as unknown as { M3XI_APPSTORE?: { live?: boolean; url?: string } }).M3XI_APPSTORE;
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const live = !!(app && app.live && typeof app.url === 'string' && /^https:\/\/apps\.apple\.com\//.test(app.url));
-  return live && apple ? (app as { url: string }).url : PLAY_URL;
+  return apple ? APPSTORE_URL : PLAY_URL;
 }
 
 export function openAppRow(deepLink: string, label: string): HTMLElement {

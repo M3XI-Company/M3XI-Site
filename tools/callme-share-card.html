@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<title>CallMe share picture (source)</title>
+<!--
+  The source of public/img/callme/share-card.jpg, the picture a chat app shows
+  under a link to a CallMe page. Not a page of the site.
+
+  To redraw it: open this file in a browser at a 1200x630 window and save a
+  screenshot as a JPEG over public/img/callme/share-card.jpg, for example
+    chrome --headless --screenshot=card.png --window-size=1200,630 --hide-scrollbars tools/callme-share-card.html
+  and convert card.png to JPEG (under 300 KB).
+
+  Everything sits inside the middle 630px, because some apps crop the picture
+  to a square.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@500;600&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: #FAF6EF url(../public/img/callme/paper/cream.jpg) repeat; color: #231C18; }
+
+  .card {
+    position: absolute; left: 270px; top: 46px; width: 660px; height: 538px; box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #FFFDF8; border: 3px solid #2A2320; border-radius: 22px;
+    box-shadow: 0 5px 0 #2A2320, 0 30px 50px -24px rgba(35, 28, 24, .45);
+    text-align: center;
+  }
+  .icon {
+    width: 156px; height: 156px; margin-bottom: 6px; box-sizing: border-box;
+    border: 3px solid #2A2320; border-radius: 36px; background: #fff;
+    box-shadow: 0 4px 0 #2A2320;
+  }
+  h1 { margin: 6px 0 4px; font: 800 116px/1.1 'Playfair Display', Georgia, serif; letter-spacing: -.01em; }
+  p { margin: 0; font: 600 38px/1.36 'Inter', system-ui, sans-serif; }
+  p.second { margin-top: 10px; font-weight: 500; color: #A63A50; }
+
+  /* Washi tape, as on the site's cards. */
+  .tape {
+    position: absolute; width: 230px; height: 56px; opacity: .92;
+    background: url(../public/img/callme/paper/washi-tulip.jpg) center / 256px;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 16%, calc(100% - 6px) 33%, 100% 50%, calc(100% - 6px) 67%, 100% 84%, calc(100% - 6px) 100%, 6px 100%, 0 84%, 6px 67%, 0 50%, 6px 33%, 0 16%);
+  }
+  .tape--left { left: 172px; top: 56px; transform: rotate(-32deg); }
+  .tape--right { right: 172px; bottom: 50px; transform: rotate(-32deg); background-image: url(../public/img/callme/paper/washi-sage.jpg); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="icon" src="../public/callme-icon.png" alt="">
+    <h1>CallMe</h1>
+    <p>Video calls with new people.</p>
+    <p class="second">Keep in touch with the<br>ones you click with.</p>
+  </div>
+  <span class="tape tape--left"></span>
+  <span class="tape tape--right"></span>
+</body>
+</html>

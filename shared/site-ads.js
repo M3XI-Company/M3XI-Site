@@ -27,8 +27,8 @@
  * under `script-src 'self'`. It adds the Google script with createElement,
  * which a nonce-based 'strict-dynamic' policy trusts by itself.
  *
- * The switch is a window property, the way site-chrome.js keeps
- * M3XI_APPSTORE, and not a plain constant on purpose: Rollup can prove a
+ * The switch is a window property and not a plain constant on purpose:
+ * Rollup can prove a
  * constant `enabled: false` makes everything below dead code and deletes the
  * whole file from the build, so the live page would carry no trace of the
  * wiring until the day it is switched on. Kept like this, the loader ships

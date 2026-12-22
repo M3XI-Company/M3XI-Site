@@ -208,13 +208,12 @@ main{padding:34px 0 48px}
         <header class="cm-heading">
           <p class="cm-kicker">Don&rsquo;t have CallMe yet?</p>
           <h2 class="cm-title cm-title--sm" id="getapp-h">Get CallMe, then tap the link <em>again.</em></h2>
-          <p class="cm-lede">Sign up and pass the quick age check (CallMe is for adults only), and your friend&rsquo;s link opens their crew. <span data-appstore="soon">Free on Android now, and ready to pre-order on iPhone.</span><span data-appstore="live" hidden>Free on Android and iPhone.</span></p>
+          <p class="cm-lede">Sign up and pass the quick age check (CallMe is for adults only), and your friend&rsquo;s link opens their crew. Free on Android and iPhone.</p>
         </header>
         <div class="cm-stores">
           <a class="cm-store cm-store--primary" id="store-play" data-store="play" href="https://play.google.com/store/apps/details?id=com.m3xi.callme" rel="noopener">Get it on Google Play</a>
-          <span class="cm-store cm-store--soon" id="store-apple" data-store="appstore">Pre-order on the App Store</span>
+          <a class="cm-store" id="store-apple" data-store="appstore" href="https://apps.apple.com/app/id6811338775" rel="noopener">Download on the App Store</a>
         </div>
-        <p class="small" id="store-ios" hidden>CallMe for iPhone isn&rsquo;t out yet, but you can pre-order it now on the App Store.</p>
         <p class="small">Already have CallMe? Update it to the newest version first: older versions don&rsquo;t know crew links.</p>
       </div>
     </section>
@@ -328,14 +327,12 @@ if (!code) {
 
 /* One store per phone in this page's own cards: an iPhone is not shown Google
    Play, and an Android phone is not shown the App Store. A computer sees both.
-   (The shared header's "Get CallMe" follows site-chrome.js: Google Play until
-   the App Store is live.) */
-const appLive = document.documentElement.getAttribute('data-appstore-state') === 'live';
+   (The shared header's "Get CallMe" follows site-chrome.js: the App Store on
+   an iPhone or iPad, Google Play elsewhere.) */
 const play = $('store-play');
 const apple = $('store-apple');
 if (play) play.style.display = isIOS ? 'none' : '';
 if (apple) apple.style.display = isAndroid ? 'none' : '';
-$('store-ios').hidden = !(isIOS && !appLive);
 </script>
 </body>
 </html>
