@@ -51,7 +51,7 @@
 .mx-brand .mx-btn[href^="#"]:hover svg { transform: translateY(3px) }
 .mx-brand .mx-stage { margin: 0 -6% 0 0; position: relative }
 .mx-brand .mx-original { aspect-ratio: 1.13 }
-.mx-brand .mx-original:before, .bs-glasses:before {
+.mx-brand .mx-original:before {
   content: "";
   position: absolute;
   inset: -14% -4%;
@@ -85,7 +85,7 @@
 .mx-brand .mx-journey .mx-actions { gap: 16px 27px }
 .bs-link { font-weight: 500; padding: 6px 0; border-bottom: 1px solid #ffffff55 }
 .bs-link:hover { color: #b8ccff; border-color: currentColor }
-.mx-brand .mx-journey :is(.bs-products,.bs-split,.bs-research) {
+.mx-brand .mx-journey :is(.bs-products,.bs-split) {
   position: relative;
   border-top: 1px solid var(--mx-line);
 }
@@ -93,7 +93,7 @@
   padding: clamp(36px, 3.6vw, 64px) 0 clamp(70px, 6vw, 99px);
 }
 .bs-anchor { position: absolute; top: 0; left: 0 }
-.bs-head, .bs-switch, .bs-switch a, .bs-more a {
+.bs-head, .bs-more a {
   display: flex;
   align-items: center;
 }
@@ -104,20 +104,7 @@
   gap: 12px;
 }
 .mx-brand .mx-journey .bs-head h2 { font-size: clamp(1.95rem, 3.3vw, 3.75rem) }
-.bs-switch { gap: clamp(24px, 3.4vw, 55px) }
-.bs-switch a {
-  gap: 12px;
-  padding: 11px 0 14px;
-  font-size: clamp(1rem, 1.25vw, 1.25rem);
-  letter-spacing: -.034em;
-  font-weight: 510;
-  color: #a4adbf;
-  border-bottom: 2px solid transparent;
-}
-.bs-switch img { width: 1.7em; height: auto; border-radius: 24% }
-.bs-switch a[aria-selected=true] { color: white; border-color: #b4c9ff }
-.bs-switch a:hover { color: white }
-.bs-feature, .mx-brand .mx-journey .bs-research, .mx-brand .mx-journey .bs-split {
+.bs-feature, .mx-brand .mx-journey .bs-split {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 8%;
@@ -140,16 +127,12 @@
   margin: 0;
   width: max-content;
 }
-.bs-detail h3, .mx-brand .mx-journey .bs-research h2 {
+.bs-detail h3 {
   font: 530 var(--bs-title)/1.02 var(--mx-font);
   letter-spacing: -.074em;
   margin: 0 0 0 -.05em;
 }
 .bs-feature.mx-callme .mx-label { color: #ffa6c0 }
-.bs-feature.mx-breeze .mx-label, .bs-research .mx-label { color: #91dafa }
-.mx-brand .mx-journey .bs-research { padding: clamp(38px, 4.5vw, 74px) 0 }
-.bs-glasses { width: 100%; aspect-ratio: 1.16; position: relative }
-.bs-glasses:before { filter: hue-rotate(-32deg) }
 .mx-brand .mx-journey .bs-split { align-items: start; padding-block: var(--bs-space); z-index: 2 }
 .bs-more { display: grid }
 .bs-more a {
@@ -190,7 +173,6 @@
   .mx-brand .mx-journey .mx-primary { font-size: .94rem; min-height: 48px; padding-inline: 20px; gap: 12px }
   .mx-brand .mx-journey .mx-actions { gap: 16px 18px }
   .bs-link { font-size: .94rem }
-  .mx-brand .mx-journey .bs-research { padding: 64px 0 }
 }
 @media (max-width: 760px) {
   .mx-brand { --bs-title: clamp(2.8rem, 13vw, 4.5rem); --bs-space: 54px }
@@ -209,9 +191,7 @@
   .mx-brand .mx-stage .tools { position: relative; right: auto; bottom: auto; margin-top: 8px }
   .mx-brand .mx-journey .bs-products { padding-top: 36px; padding-bottom: 83px }
   .bs-head { align-items: start; flex-direction: column; gap: 20px }
-  .bs-switch { gap: 30px; width: 100%; border-bottom: 1px solid var(--mx-line) }
-  .bs-switch a { padding: 8px 0 12px; gap: 9px; font-size: 1rem }
-  .bs-feature, .mx-brand .mx-journey .bs-research, .mx-brand .mx-journey .bs-split {
+  .bs-feature, .mx-brand .mx-journey .bs-split {
     grid-template-columns: minmax(0,1fr);
     gap: 24px;
   }
@@ -220,11 +200,8 @@
   .bs-feature .mx-device { width: min(100%, 380px); min-width: 0 }
   .mx-brand .mx-label { margin-bottom: 12px; font-size: .92rem }
   .mx-brand .mx-journey .mx-study p { margin: 14px 0 0 }
-  .mx-brand .mx-journey .bs-research { padding: 51px 0 38px; gap: 10px }
-  .bs-glasses { max-width: 440px; margin: auto }
   .bs-more a { padding-block: 17px }
   .mx-brand .mx-journey .bs-split { gap: 32px }
-  .mx-brand .mx-journey .bs-research h2 { font-size: clamp(2.7rem,11.9vw,4.4rem) }
   .mx-brand .mx-journey .mx-close { align-items: start }
 }
 @media (max-width: 375px) {

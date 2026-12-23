@@ -35,19 +35,36 @@ plans came off it. Their old URLs go to the front page.
 | `glasses/index.html` | `/glasses/` | A concept for smart glasses, not a product. |
 | `research/index.html` | `/research/` | Mostly concepts and plans. |
 
-Their styles, scripts and pictures (`src/breeze.*`, `src/glasses.*`,
-`public/img/breeze/`) are where they were, so a page works again once it is
-back at its old path and in `vite.config.js`. Take its redirects out of
-`vercel.json` too. The front page used to forward `/#waitlist` and `/#study-…`
-to these pages; bring that back only after the redirects are gone, or the two
-go round in a circle.
+Their styles, scripts and pictures moved here too, the same day, because
+anything in `public/` can still be opened by its address:
+
+| File here | Goes back to |
+|---|---|
+| `breeze/breeze.css`, `breeze/breeze.js` | `src/` |
+| `breeze/img/` | `public/img/breeze/` |
+| `glasses/glasses.css` | `src/` |
+| `glasses/connections/` | `public/connections/` |
+| `waitlist.js` | `public/` (the old Cornelia, AutoUV, CallMe waitlist and UGC pages load it) |
+| `network.js` | `shared/` (the drifting-points drawing; no page was loading it) |
+| `autouv/AutoUV.exe`, `AutoUV-portable.zip`, `AutoUV-Linux-x86_64.tar.gz` | `public/autouv/` |
+
+To bring a page back, move it and its files to their old paths, add it to
+`vite.config.js` and take its redirects out of `vercel.json`. The Breeze dark
+theme (`.mx-breeze` rules) was taken out of `shared/inside.css`, `src/brand.css`
+and `src/journey.css`; it is in the git history. The front page used to forward
+`/#waitlist` and `/#study-…` to these pages; bring that back only after the
+redirects are gone, or the two go round in a circle.
+
+The old `callme-waitlist-page.html` showed screenshots from `public/callme/`.
+Those were deleted on 23 December 2026, not moved: they show an app that looks
+different today. Use new ones if that page ever comes back.
 
 ## Still deliberately live
 
-- `public/autouv/version.json` and the installers beside it. Copies of AutoUV
-  that are already installed check that file for updates; removing it would make
-  them error. `public/autouv/index.html` was replaced with a short notice that
-  AutoUV is paused and no longer offers the trial.
+- `public/autouv/version.json`. Copies of AutoUV that are already installed
+  check that file for updates; removing it would make them error. It points at
+  `public/autouv/index.html`, a short notice that AutoUV is paused. The
+  installers are no longer served (see above).
 - The backend actions for image, video and UGC in `m3ix-generate` are still
   deployed. Nothing on the site calls them any more, and with no render box
   connected they refuse without charging.

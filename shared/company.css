@@ -79,18 +79,10 @@
 .co-more { font-size: 14.5px; font-weight: 600; color: var(--co-accent); }
 .co-more::after { content: ' \2192'; }
 
-/* ══ The network ═════════════════════════════════════════════════════════════
-   /shared/network.js draws it. The canvas sits behind its section's content. */
+/* ══ Page heading ════════════════════════════════════════════════════════════ */
 
-.co-net { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-/* On a white page: a quiet patch of it at the right of a page's heading. */
-.co-net--side {
-  left: auto; width: min(62%, 660px); max-height: 380px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%);
-}
 .co-hero { position: relative; overflow: hidden; }
 .co-hero > .co-wrap { position: relative; z-index: 1; }
-@media (max-width: 700px) { .co-net--side { width: 100%; opacity: .6; } }
 
 /* A black section: white type, the blue button, a white-edged ghost button. */
 .co-dark { position: relative; overflow: hidden; background: var(--co-ink); color: #fff; }

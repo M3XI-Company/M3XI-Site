@@ -102,12 +102,18 @@
 .co a.bk-type { color: #fff; }
 .bk-type canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .bk-type strong { position: relative; display: block; font: 800 clamp(26px, 3.6vw, 44px)/.95 var(--co-sans); letter-spacing: -.04em; text-transform: uppercase; }
+/* A narrow plate: the longest word ("Videographer") has to fit, or the plate cuts it off. */
+.bk-plate.s2 .bk-type strong { font-size: clamp(20px, 2.5vw, 34px); }
+@media (max-width: 759px) {
+  .bk-plate.s2 .bk-type { padding: 14px; }
+  .bk-plate.s2 .bk-type strong { font-size: clamp(13px, 4.4vw, 32px); }
+}
 .bk-type em { position: relative; display: block; margin-top: 10px; font: 500 11px/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #9DB8FF; }
 .bk-type--sky { background: #5BB3EA; }
 .bk-type--paper { background: #FAF6EF; color: #231C18; }
 .co a.bk-type--paper { color: #231C18; }
 .bk-type--paper em { color: #A63A50; }
-.bk-type .bk-logo { position: absolute; top: 22px; left: 22px; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
+.bk-type .bk-logo { position: absolute; top: 44px; left: 22px; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
 .bk-type .bk-screen { position: absolute; right: -6%; top: 8%; width: 52%; height: auto; border-radius: 14px; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .6); transform: rotate(6deg); }
 
 /* ── the last page ── */
@@ -115,7 +121,8 @@
 .co .bk-end h2 { color: #fff; font-size: clamp(26px, 4vw, 40px); text-transform: uppercase; letter-spacing: -.03em; }
 .bk-end p { margin-top: 10px; font: 500 13px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .04em; color: #B6BECC; }
 .bk-end a.bk-mail { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 760px) { .bk-end { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 40px; } }
+@media (min-width: 760px) { .bk-end { padding: 40px; } }
+@media (min-width: 960px) { .bk-end { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } } /* narrower, the three buttons would push the words together */
 
 /* ── the large view ── */
 .bk-lb { width: min(96vw, 1100px); max-height: 94vh; padding: 0; border: 0; border-radius: 4px; background: var(--co-ink); color: #fff; overflow: hidden; }

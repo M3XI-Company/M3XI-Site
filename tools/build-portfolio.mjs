@@ -106,8 +106,7 @@ function plate(p) {
     inner = `<button type="button" class="bk-shot bk-video" data-yt="${p.yt}" data-start="${p.start || 0}" aria-label="Play: ${esc(p.title)}"><img src="${A}${p.img}" alt="${esc(p.alt)}" loading="lazy" decoding="async"><span class="bk-play">Play film</span></button>`;
   } else if (p.type) {
     const tagName = p.href ? "a" : "div";
-    const extra = p.kind === "network" ? '<canvas data-network="dark" aria-hidden="true"></canvas>'
-      : p.kind === "magnet" ? '<canvas data-magnet aria-label="Particles drawn towards a moving magnet"></canvas>'
+    const extra = p.kind === "magnet" ? '<canvas data-magnet aria-label="Particles drawn towards a moving magnet"></canvas>'
       : (p.logo ? `<img class="bk-logo" src="${p.logo}" alt="" loading="lazy" decoding="async">` : "") + (p.screen ? `<img class="bk-screen" src="${p.screen}" alt="" loading="lazy" decoding="async">` : "");
     inner = `<${tagName} class="bk-shot bk-type${p.tone ? " bk-type--" + p.tone : ""}"${p.href ? ` href="${p.href}"` : ' tabindex="0"'}>${extra}<strong>${esc(p.type)}</strong><em>${esc(p.label)}</em></${tagName}>`;
   } else {
@@ -127,7 +126,6 @@ ${c.plates.map(plate).join("\n")}
 
 function cover({ kicker, lines, issue, img, alt, mark }) {
   return `<section class="bk-cover co-dark" aria-labelledby="cover-title">
-  <canvas class="co-net" data-network="dark" aria-hidden="true"></canvas>
   <div class="co-wrap bk-cover-in">
     <div>
       <p class="bk-kicker">${esc(kicker)}</p>
@@ -204,7 +202,7 @@ const engineering = [
     { img: "ig_icsr.jpg", span: 2, ratio: "fill", title: "Senate House", text: "Backstage at the closing performance, 3 July 2026.", alt: "Michael crouched beside a blue stage light at Senate House" },
   ] },
   { title: "Products", note: "M3XI · founded and built end to end", plates: [
-    { type: "M3XI", label: "Founder · We are connected", kind: "network", href: "/", span: 3, title: "M3XI", text: "The brand the products stem from. I founded it and build its products end to end." },
+    { type: "M3XI", label: "Founder · We are connected", href: "/", span: 3, title: "M3XI", text: "The brand the products stem from. I founded it and build its products end to end." },
     { type: "CallMe", label: "Video calls · On Google Play", tone: "paper", logo: "/callme-icon.png", screen: "/img/callme/app/home-720.webp", href: "/callme/", span: 3, title: "CallMe", text: "Video calls with age-checked adults, and a way to keep in touch with the people you click with. Shipped to Google Play." },
   ] },
   { title: "Robotics and motion", note: "UAL Creative Robotics · ongoing", plates: [
