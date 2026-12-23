@@ -615,8 +615,9 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (cx.from_list) out.push('Reported from the Tables list: the reporter never sat at it.');
       if (cx.table_gone) out.push('The table has since been deleted. This is what was kept when it was reported.');
     } else if (r.source === 'chat' && cx.table) {   // 0249: a message at a table
+      var others = (cx.people || []).filter(function (p) { return p.id !== cx.host_id && p.id !== r.reported_id; });
       out.push('At the table “' + (cx.topic || 'untitled') + '”, hosted by ' + (cx.host_name || 'someone') + '.'
-        + (cx.people && cx.people.length ? ' Also there: ' + names(cx.people) + '.' : ''));
+        + (others.length ? ' Also there: ' + names(others) + '.' : ''));
       if (cx.message_gone) out.push('The message has since been deleted; the words above are the copy taken when it was reported.');
     } else if (r.source === 'chat') {
       out.push('In a ' + (cx.thread_kind === 'dm' ? 'direct chat' : 'group chat') + (cx.thread_title ? ' “' + cx.thread_title + '”' : '') + '.'
@@ -641,20 +642,23 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     return out;
   }
   /* 0249: the messages around a reported table message, the reported one marked in its place.
-     Members' words and names: text only. */
+     Members' words and names: text only. One line each, the sender in bold, and line breaks in
+     the words become spaces: nobody can write a message that looks like somebody else's. */
   function tableTalk(r, cx) {
     var box = el('div');
     if (cx.nearby_cleared) {
       box.appendChild(el('div', { class: 'muted', text: 'The messages around it were cleared 183 days after the decision.' }));
       return box;
     }
+    var one = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
     var line = function (m, flagged) {
-      return el('div', { class: 'quote' + (flagged ? ' flagged' : ''), text: (m.name || '(no name)') + ' · ' + when(m.at) + '\n' + m.words });
+      var at = m.at ? new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      return el('div', { class: flagged ? 'quote flagged' : 'ctxline' }, [el('b', { text: at + ' ' + (one(m.name) || '(no name)') }), ' ' + one(m.words)]);
     };
-    box.appendChild(el('div', { class: 'muted', text: 'The table around it (at most 10 before and 5 after):' }));
-    (cx.before || []).forEach(function (m) { box.appendChild(line(m)); });
-    box.appendChild(line({ name: r.reported_name, at: cx.message_at, words: r.excerpt || '' }, true));
-    (cx.after || []).forEach(function (m) { box.appendChild(line(m)); });
+    box.appendChild(el('div', { class: 'muted', text: 'The talk around it, at most 10 messages before and 5 after:' }));
+    box.appendChild(el('div', { class: 'quote' }, (cx.before || []).map(function (m) { return line(m); })
+      .concat([line({ name: r.reported_name, at: cx.message_at, words: r.excerpt }, true)])
+      .concat((cx.after || []).map(function (m) { return line(m); }))));
     return box;
   }
   /* One line per door: what to look for, and where to act. */
