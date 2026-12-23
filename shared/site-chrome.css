@@ -3,8 +3,8 @@
  * m3xi.com — the header and footer every public page shares, and the CallMe
  * paper kit every CallMe page builds with.
  *
- * One nav for the whole site: Products (Software products: Breeze at /breeze/, CallMe
- * at /callme/, then CallMe's Create and Events), Team, Careers and Help
+ * One nav for the whole site: Products (CallMe at /callme/, then its Create
+ * and Events), Services, Company (About, Team, Careers) and Support
  * (Questions, Safety, Contact). The markup is stamped into every page by
  * tools/site-chrome.mjs. Every root page links this file and the
  * matching script (site-chrome.js); Vite bundles both, so they ship under

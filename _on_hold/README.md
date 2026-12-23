@@ -24,6 +24,24 @@ move it to its old path and add it to `vite.config.js` again.
 | `public-studio/free.html` | `/studio/free.html` | Free in-browser generation removed. |
 | `public-studio/ugc.html` | `/studio/ugc.html` | UGC studio removed. |
 
+## Taken off on 23 December 2026
+
+The company site says only what M3XI does today, so unreleased products and
+plans came off it. Their old URLs go to the front page.
+
+| File here | Was served at | Why it is here |
+|---|---|---|
+| `breeze/index.html` | `/breeze/` | Breeze is unreleased; the page was a waitlist. Its Supabase project is paused, so the form could not save anyone. The addresses already on the list are still in that project. |
+| `glasses/index.html` | `/glasses/` | A concept for smart glasses, not a product. |
+| `research/index.html` | `/research/` | Mostly concepts and plans. |
+
+Their styles, scripts and pictures (`src/breeze.*`, `src/glasses.*`,
+`public/img/breeze/`) are where they were, so a page works again once it is
+back at its old path and in `vite.config.js`. Take its redirects out of
+`vercel.json` too. The front page used to forward `/#waitlist` and `/#study-…`
+to these pages; bring that back only after the redirects are gone, or the two
+go round in a circle.
+
 ## Still deliberately live
 
 - `public/autouv/version.json` and the installers beside it. Copies of AutoUV

@@ -204,9 +204,8 @@ const engineering = [
     { img: "ig_icsr.jpg", span: 2, ratio: "fill", title: "Senate House", text: "Backstage at the closing performance, 3 July 2026.", alt: "Michael crouched beside a blue stage light at Senate House" },
   ] },
   { title: "Products", note: "M3XI · founded and built end to end", plates: [
-    { type: "M3XI", label: "Founder · We are connected", kind: "network", href: "/", span: 6, ratio: "band", title: "M3XI", text: "The brand the products stem from. I founded it and build its products end to end: software today, a mixture of software and hardware over time." },
-    { type: "Breeze", label: "Fitness app · Waitlist open", tone: "sky", logo: "/img/breeze/breeze-icon-192.png", href: "/breeze/", span: 3, title: "Breeze", text: "A fitness app with an AI coach that builds meal plans and daily workouts." },
-    { type: "CallMe", label: "Video calls · On Google Play", tone: "paper", logo: "/callme-icon.png", screen: "/img/callme/app/home-720.webp", href: "/callme/", span: 3, title: "CallMe", text: "Video calls with ID-checked adults, and a way to keep in touch with the people you click with. Shipped to Google Play." },
+    { type: "M3XI", label: "Founder · We are connected", kind: "network", href: "/", span: 3, title: "M3XI", text: "The brand the products stem from. I founded it and build its products end to end." },
+    { type: "CallMe", label: "Video calls · On Google Play", tone: "paper", logo: "/callme-icon.png", screen: "/img/callme/app/home-720.webp", href: "/callme/", span: 3, title: "CallMe", text: "Video calls with age-checked adults, and a way to keep in touch with the people you click with. Shipped to Google Play." },
   ] },
   { title: "Robotics and motion", note: "UAL Creative Robotics · ongoing", plates: [
     { type: "Magnetophoretic gesture", label: "Live sketch · move across it", kind: "magnet", span: 3, title: "Magnetophoretic gesture", text: "An art piece testing how robotic gesture and mimicry change how people feel about machines, using magnetic particles that move through fluid under a field. In development." },

@@ -172,6 +172,36 @@
       "permanent": false
     },
     {
+      "source": "/breeze",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/breeze/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/glasses",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/glasses/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/research",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/research/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/links",
       "destination": "/callme/links",
       "permanent": false

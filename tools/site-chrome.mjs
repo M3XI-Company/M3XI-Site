@@ -9,7 +9,8 @@
  * editing sixteen files by hand. tools/build-team.mjs imports header() and
  * footer() for the pages it generates.
  *
- * Products, research, services, company, support and a contextual call to action.
+ * Products, services, company, support and a contextual call to action. Only
+ * what M3XI does today belongs here: nothing unreleased and no plans.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -31,10 +32,7 @@ export const PAGES = {
   "michael/portfolio/cv.html": {path: "/michael/portfolio/", section: "/team/"},
   "index.html": { path: "/", cta: "breeze" },
   "about/index.html": { path: "/about/" },
-  "research/index.html": { path: "/research/" },
   "services/index.html": { path: "/services/" },
-  "glasses/index.html": { path: "/glasses/" },
-  "breeze/index.html": { path: "/breeze/", cta: "breeze" },
   "callme/index.html": { path: "/callme/", cta: "callme" },
   "design/index.html": { path: "/design/", cta: "callme" },
   "events/index.html": { path: "/events/", cta: "callme" },
@@ -57,15 +55,13 @@ export function header({path, cta, section}){
   const link = (url, name, img) => '<a href="' + url + '"' + cur(url,section || path) + '>' + (img ? '<img src="'+img+'" alt="" width="25" height="25">' : '') + name + '</a>';
   const menu = (name, contents) => '<details class="m3-drop"><summary>' + name + '</summary><div class="m3-menu">' + contents + '</div></details>';
   const action = cta === "callme" ? '<a class="m3-get" data-store="auto" href="https://play.google.com/store/apps/details?id=com.m3xi.callme">Get CallMe</a>'
-    : path === "/breeze/" ? '<a class="m3-get m3-get--breeze" href="#waitlist">Join the waitlist</a>'
-    : path === "/contact/" ? '<a class="m3-get m3-get--breeze" href="/#products">Our products</a>'
+    : path === "/contact/" ? '<a class="m3-get m3-get--breeze" href="/#products">Our app</a>'
     : '<a class="m3-get m3-get--breeze" href="/contact/">Get in touch</a>';
   return `<header class="m3-head">
   <div class="m3-bar">
     ${wordmark}
     <nav class="m3-nav" aria-label="Main" id="mx-nav">
-      ${menu('Products',link('/#products','All products')+link('/callme/','CallMe','/callme-icon.png')+link('/breeze/','Breeze','/img/breeze/breeze-icon-192.png')+link('/design/','CallMe Create')+link('/events/','CallMe Events'))}
-      ${link('/research/','Research')}
+      ${menu('Products',link('/callme/','CallMe','/callme-icon.png')+link('/design/','CallMe Create')+link('/events/','CallMe Events'))}
       ${link('/services/','Services')}
       ${menu('Company',link('/about/','About M3XI')+link('/team/','Team')+link('/jobs/','Careers'))}
       ${menu('Support',link('/questions/','Questions')+link('/safety/','Safety')+link('/contact/','Contact'))}
@@ -84,7 +80,6 @@ export function footer({ path, cta = "breeze" }) {
   <nav class="m3-footnav" aria-label="Footer">
     <div><p class="m3-fh">Products</p><ul>
       ${a("/callme/", "CallMe")}
-      ${a("/breeze/", "Breeze")}
       ${a("/design/", "CallMe Create")}
       ${a("/events/", "CallMe Events")}
     </ul></div>
@@ -96,8 +91,6 @@ export function footer({ path, cta = "breeze" }) {
     </ul></div>
     <div><p class="m3-fh">Company</p><ul>
       ${a("/about/", "About M3XI")}
-      ${a("/research/", "Research")}
-      ${a("/glasses/", "Smart glasses")}
       ${a("/services/", "Services")}
       ${a("/team/", "Team")}
       ${a("/jobs/", "Careers")}

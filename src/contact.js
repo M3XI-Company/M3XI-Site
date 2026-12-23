@@ -6,9 +6,6 @@
 const topics = new Map([
   ['services', 'Website / Software project'],
   ['research', 'Research collaboration'],
-  ['control', 'Glasses / Robot control'],
-  ['coaching', 'Glasses / Coaching'],
-  ['mobility', 'Glasses / Mobility'],
 ]);
 const topic = topics.get(new URLSearchParams(location.search).get('topic'));
 if (topic) document.getElementById('cf-type').value = topic;
