@@ -650,6 +650,10 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       box.appendChild(el('div', { class: 'muted', text: 'The messages around it were cleared 183 days after the decision.' }));
       return box;
     }
+    if (!(cx.before || []).length && !(cx.after || []).length) {   // or the switch report_table_talk is off
+      box.appendChild(el('div', { class: 'muted', text: 'No messages around it were kept.' }));
+      return box;
+    }
     var one = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
     var line = function (m, flagged) {
       var at = m.at ? new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
