@@ -175,7 +175,7 @@
 @media (min-width: 761px) {
   .bs-split #approach { position: sticky; top: calc(var(--mx-bar) + 54px) }
 }
-.bs-products:not(:has([role="tablist"])) .bs-screens { display: none }
+.mx-brand .mx-journey .bs-screens[hidden] { display: none }
 .bs-items h3 { font-size: clamp(1.45rem,2.1vw,2.35rem); line-height: 1.16; font-weight: 510; letter-spacing: -.045em }
 .bs-items p { font-size: clamp(1rem,1.27vw,1.33rem); margin-top: 17px; color: #b8becc }
 .bs-items div + div { border-top: 1px solid var(--mx-line); padding-top: 34px; margin-top: 34px }

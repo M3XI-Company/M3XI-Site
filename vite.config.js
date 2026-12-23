@@ -111,14 +111,13 @@ export default defineConfig({
       input: {
         ...privatePages,
         ...spatialPages,
-        // The front page is M3XI itself, the brand (19 Nov 2026). The Breeze
-        // waitlist is /breeze/ and CallMe, once the front page, is /callme/. Cornelia, AutoUV and the old CallMe
-        // waitlist page moved to _on_hold/ on 13 Sep 2026; vercel.json
+        // The front page is M3XI itself, the brand (19 Nov 2026). CallMe, once
+        // the front page, is /callme/. Cornelia, AutoUV and the old CallMe
+        // waitlist page moved to _on_hold/ on 13 Sep 2026, and the Breeze,
+        // research and smart glasses pages on 23 Dec 2026; vercel.json
         // redirects their old URLs.
         index: resolve(__dirname, "index.html"),
         about: resolve(__dirname, "about/index.html"),
-        glasses: resolve(__dirname, "glasses/index.html"),
-        breeze: resolve(__dirname, "breeze/index.html"),
         callme: resolve(__dirname, "callme/index.html"),
         // CallMe questions and safety have their own pages; the front page
         // forwards the old #faq / #safety links to them.
@@ -133,7 +132,6 @@ export default defineConfig({
         // a published CSAE standards page; the Play declaration links here.
         childSafety: resolve(__dirname, "child-safety/index.html"),
         contact: resolve(__dirname, "contact/index.html"),
-        research: resolve(__dirname, "research/index.html"),
         services: resolve(__dirname, "services/index.html"),
         jobs: resolve(__dirname, "jobs/index.html"),
         michael: resolve(__dirname, "michael/index.html"),
