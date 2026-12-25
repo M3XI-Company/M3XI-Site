@@ -371,7 +371,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
   }
 
   /* ── Decisions ───────────────────────────────────────── */
-  async function viewActions(root) {
+  /* `opts.action`: opened from the 24-hour list on one decision, which then stands first. */
+  async function viewActions(root, opts) {
     var only = el('select', {}, [el('option', { value: 'human', text: 'Needs a person' }), el('option', { value: 'all', text: 'All decisions' })]);
     var list = el('div');
     root.appendChild(el('div', { class: 'row spread' }, [el('h2', { text: 'Decisions' }), only]));
@@ -381,6 +382,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       list.textContent = 'Loading…';
       var rows = await rpc('staff_enforcement_list', { p_needs_human_only: only.value === 'human', p_limit: 300 });
       list.textContent = '';
+      // The server puts one whose time has run out below every one in force. Not when it may be about a child and
+      // still waits: those come first, whatever became of the suspension. The rest keeps the server's order.
+      function first(e) {
+        return String(e.action_id).toLowerCase() === ((opts && opts.action) || '-') ? 2
+          : e.needs_human && e.priority === 'p0' && (e.status === 'active' || e.status === 'expired') ? 1 : 0;
+      }
+      rows = rows.slice().sort(function (a, b) { return first(b) - first(a); });
       if (!rows.length) list.appendChild(el('p', { class: 'muted', text: 'Nothing here.' }));
       rows.forEach(function (e) {
         var open = e.status === 'active' || e.status === 'expired';
@@ -2660,6 +2668,9 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
      counted on this machine's clock. */
   var DUE_MS = 24 * 3600 * 1000;
   function dueRows(d) { return Array.isArray(d) ? d : (d && (d.reports || d.rows || d.items)) || []; }
+  /* A decision that waits for a person is in this list too (CallMe 0264), as 'action:<uuid>': its id, or '' for
+     anything else. It is confirmed or reversed under Decisions. */
+  function decisionId(ref) { var m = /^action:([0-9a-f-]{36})$/i.exec(String(ref || '')); return m ? m[1].toLowerCase() : ''; }
   function dueAt(r) {
     var t = new Date(r.due_at || r.deadline || '').getTime();
     if (!isNaN(t)) return t;
@@ -2701,7 +2712,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       el('h3', { text: 'Due within 24 hours' }),
       el('button', { class: 'btn', text: 'Refresh', onclick: function () { load(); } }),
     ]));
-    root.appendChild(el('p', { class: 'muted', text: 'Every open report, oldest first. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Every open report. What may be about a child or exploitation comes first, then the oldest. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports. A decision our checks made that waits for a person is here too: confirm or reverse it under Decisions, and it leaves this list.' }));
     root.appendChild(summary);
     root.appendChild(list);
 
@@ -2724,12 +2735,15 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       // and sends no names. A safety_flag: row is a severe words card: it lives under Flagged text.
       var ref = r.id || r.ref || '';
       var words = String(ref).indexOf('safety_flag:') === 0;
+      // An action: row (CallMe 0264) is a decision that waits for a person: it is answered under Decisions.
+      var action = decisionId(ref);
       var DUE_SOURCE = { snapshot: 'Snapshot', words: 'Flagged words (severe)' };
       var p = { r: r, left: el('span', { class: 'dueleft' }), fill: el('div', { class: 'fill' }) };
       p.meter = el('div', { class: 'meter', role: 'img', 'aria-label': 'How much of the 24 hours has gone' }, [p.fill]);
       p.card = el('div', { class: 'card' });
       p.card.appendChild(el('div', { class: 'row spread' }, [
-        el('h3', { text: (SOURCE_LABEL[r.source] || DUE_SOURCE[r.source] || r.source || 'Report') + (r.kind ? ' · ' + (KIND_LABEL[r.kind] || r.kind) : '') }),
+        el('h3', { text: (action ? 'A decision that waits for a person' : SOURCE_LABEL[r.source] || DUE_SOURCE[r.source] || r.source || 'Report')
+          + (r.kind ? ' · ' + (action && r.kind === 'underage' ? 'May be about a child' : KIND_LABEL[r.kind] || r.kind) : '') }),
         el('div', { class: 'row' }, [r.severe ? el('span', { class: 'pill sev', text: 'severe' }) : null, p.left]),
       ]));
       p.card.appendChild(p.meter);
@@ -2740,7 +2754,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (cx.reported_paused) p.card.appendChild(el('div', { class: 'muted', text: 'Their account is paused while this waits.' }));
       var acts = el('div', { class: 'row', style: 'margin-top:8px' });
       if (r.reported_id) acts.appendChild(el('button', { class: 'btn', text: 'Look up ' + (r.reported_name || 'them') + ' in People', onclick: function () { show('people', { query: r.reported_id }); } }));
-      if (opts && opts.open) acts.appendChild(el('button', { class: 'btn primary', text: words ? 'Open it in Flagged text' : 'Open it in Reports', onclick: function () { opts.open(words ? 'flags' : 'reports', words || !ref ? null : { ref: ref }); } }));
+      if (action) acts.appendChild(el('button', { class: 'btn primary', text: 'Open it in Decisions', onclick: function () { show('actions', { action: action }); } }));
+      else if (opts && opts.open) acts.appendChild(el('button', { class: 'btn primary', text: words ? 'Open it in Flagged text' : 'Open it in Reports', onclick: function () { opts.open(words ? 'flags' : 'reports', words || !ref ? null : { ref: ref }); } }));
       if (r.source === 'design') acts.appendChild(el('button', { class: 'btn', text: 'Open Designs', onclick: function () { show('designs'); } }));
       p.card.appendChild(acts);
       p.card.appendChild(el('details', {}, [el('summary', { class: 'muted', text: 'Everything we hold on it' }), el('pre', { text: JSON.stringify(r, null, 2) })]));
@@ -2758,10 +2773,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (!root.isConnected) return;
       list.textContent = '';
       if (res.error) { list.appendChild(notInstalled(res.error, '0122', 'the 24-hour list (staff_reports_due)')); return; }
-      var rows = dueRows(res.data).slice().sort(function (a, b) { return dueAt(a) - dueAt(b); });
+      // The order our child safety procedure asks for: a decision that may be about a child, then everything else
+      // about a child or exploitation, then the rest; within each, oldest first.
+      function rank(r) { return r.kind !== 'underage' && r.kind !== 'exploitation' ? 0 : decisionId(r.id || r.ref) ? 2 : 1; }
+      var rows = dueRows(res.data).slice().sort(function (a, b) { return rank(b) - rank(a) || dueAt(a) - dueAt(b); });
       refreshDueBadge(rows);
       var late = dueLate(rows);
-      summary.textContent = rows.length ? rows.length + ' open' + (late ? ', ' + late + ' past the 24 hours' : ', none late') + '. Oldest first.' : '';
+      summary.textContent = rows.length ? rows.length + ' open' + (late ? ', ' + late + ' past the 24 hours' : ', none late') + (rows.some(rank) ? '. What may be about a child or exploitation first, then oldest first.' : '. Oldest first.') : '';
       if (!rows.length) { list.appendChild(el('p', { class: 'muted', text: 'Nothing waiting. Every report has had its person. 🌷' })); return; }
       rows.forEach(function (r) { list.appendChild(dueCard(r)); });
     }
@@ -3518,6 +3536,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     var m = /^reports\/(.*)$/.exec(h), ref = '';
     if (!m) return null;
     try { ref = decodeURIComponent(m[1]); } catch (e) { ref = ''; }
+    // A decision that waits for a person is answered under Decisions, whatever the link says.
+    if (decisionId(ref)) return { tab: 'actions', opts: { action: decisionId(ref) } };
     if (/^[a-z_]+:[0-9a-f:-]{36,80}$/i.test(ref)) return { tab: 'reports', opts: { ref: ref } };
     // A severe words card (safety_flag:<n>) lives on the Safety tab, not in Reports; any other
     // link that cannot be read still lands on Reports rather than on Appeals.
