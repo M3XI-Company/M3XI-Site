@@ -512,6 +512,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     ['instance', 'Snapshots'],
     ['person', 'People, from their poster'],
     ['idea', 'Ideas on the board'],
+    ['card', 'Cards from our own checks'],
   ];
   /* 'instance' is a snapshot on the friends map: _staff_reports_all calls it
      that, while the Due list and the email call it 'snapshot'. */
@@ -519,11 +520,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     call: 'Person on a call', group_call: 'Group call — nobody named', table: 'Table',
     chat: 'Chat message', note: 'Note after a call', poster: 'Poster', design: 'Card design',
     person: 'Person (reported from their poster)', idea: 'Idea on the board', instance: 'Snapshot',
+    card: 'A card from our own checks',
   };
   var KIND_LABEL = {
     underage: 'Sounds underage', sexual_exposure: 'Sexual content or exposure', threats: 'Threats or danger',
     harassment: 'Harassment or bullying', hate: 'Hate or abuse', scam: 'Scam or spam', other: 'Something else',
     exploitation: 'Exploitation or trafficking',   // CallMe 0142: severe, held like underage
+    identity_in_use: 'An ID another account uses', ban_evasion: 'Getting round a ban',   // CallMe 0262: cards only
   };
   var STATUS_LABEL = { open: 'waiting', dismissed: 'dismissed', actioned: 'dealt with', reviewed: 'reviewed' };
   function who(name, id) { return (name || '(no name)') + (id ? ' · ' + id : ''); }
@@ -557,6 +560,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       case 'note': return by + ' reported a call note about ' + (cx.about_name || 'someone') + why;
       case 'idea': return by + ' reported an idea on the suggestions board' + why;
       case 'words': return 'The words engine caught something (' + reportReason(r.kind) + ')';
+      case 'card': return cx.says || 'One of our safety checks wants a person to look at ' + them;
       // A door added after 0138: still a sentence, with its own name in brackets.
       default: return by + ' reported ' + (r.reported_id ? them : 'something') + ' (' + String(r.source || '?').replace(/_/g, ' ') + ')' + why;
     }
@@ -572,7 +576,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     switch (r.source) {
       case 'chat': case 'table': return cx.reporter_note || '';
       case 'note': return cx.reason || '';
-      case 'group_call': return '';
+      case 'group_call': case 'card': return '';   // nobody reported a card
       case 'person': return x === r.kind ? '' : x;
       case 'poster': m = /^poster rev [^,]*, item [^,]*, [a-z_]+(?:: ([\s\S]*))?$/.exec(x); break;
       case 'design': m = /^design [0-9a-f-]+, [a-z_]+(?:: ([\s\S]*))?$/i.exec(x); break;
@@ -638,6 +642,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       out.push('Reported from their poster, so there is no call or message to show.');
     } else if (r.source === 'idea' && cx.idea_gone) {
       out.push('The board has cleared it since; the words above are the copy taken when it was reported.');
+    } else if (r.source === 'card') {
+      if (cx.detail) out.push(cx.detail);
     }
     return out;
   }
@@ -677,6 +683,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     design: 'Look at the art under Designs: the window where a face goes matters. If it breaks the rules, remove it there, then record what you did.',
     note: 'Read the note. Three flags already hide one. If it is abusive, sanction the author in People, then record what you did.',
     idea: 'Read the idea. If it is abusive, sexual or spam, sanction the author in People, then record what you did.',
+    card: 'Nobody reported this: one of our own checks left it for a person. Look them up in People, and the other account too where one is named. Then answer:',
   };
   /* "Decide within 21 h · by Sun 14:26": 24 hours from the report (Terms
      13.4). Amber under 6 hours, red under 2, solid red once they are up. */
@@ -699,6 +706,40 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     chip.className = 'pill due' + (ms <= 0 ? ' l3' : ms < 2 * 3600000 ? ' l2' : ms < 6 * 3600000 ? ' l1' : '');
     return ms;
   }
+
+  /* ── Cards from our own checks (CallMe 0262) ── */
+  /* What one of our own checks left for a person, with no report behind it.
+     staff_cards_list answers in staff_reports_list's columns, so the cards
+     stand in the same list; staff_report_resolve answers them too. The server
+     writes the sentence, what is behind it and what each of the two answers
+     does (context: says, detail, dismiss_means, actioned_means), so a check
+     added later reads well here without a change. */
+  var cardsMissing = false;
+  async function staffCards(status) {
+    if (cardsMissing) return [];
+    var res = await sb.rpc('staff_cards_list', { p_status: status, p_limit: 500 });
+    if (res.error) {
+      // Before 0262 there is no such list. Any other fault is said out loud: somebody may be waiting on a card.
+      if (missingFn(res.error)) cardsMissing = true;
+      else toast('The cards from our own checks could not be loaded: ' + res.error.message);
+      return [];
+    }
+    return Array.isArray(res.data) ? res.data : [];
+  }
+  /* Both lists as one, in the server's own order: waiting first, severe first, newest first. */
+  function inOrder(rows) {
+    return rows.sort(function (a, b) {
+      return (b.status === 'open') - (a.status === 'open') || !!b.severe - !!a.severe || new Date(b.created_at) - new Date(a.created_at);
+    });
+  }
+  /* The two buttons. The ID check's cards answer one question: may they do the check again? */
+  function cardAnswers(cx) {
+    return /^identity_match:/.test(cx.rule || '')
+      ? { yes: 'Keep them out — record why', no: 'Let them do the ID check again' }
+      : { yes: 'Something is wrong — record what I did', no: 'Nothing wrong — close this card' };
+  }
+  var CARD_PLACE = { reports: 'on its report, in this list', pictures: 'under Safety → Flagged pictures',
+    words: 'under Safety → Flagged text', decisions: 'under Decisions', appeals: 'under Appeals' };
 
   /* ── Reports: the evidence pictures (0138) ── */
   /* staff_report_media (migration 0138, CallMe repo) answers, for each report,
@@ -816,6 +857,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         el('li', { text: 'Look at what was reported: the words, the pictures and what the reporter wrote. Their history helps.' }),
         el('li', { text: 'If it breaks the rules, act: take a poster down from its card, remove a design under Designs, or sanction the person in People. Then press “Breaks the rules — record what I did” and say what you did. The report keeps counting toward the automatic ladder.' }),
         el('li', { text: 'If nothing is wrong, press “Nothing wrong — dismiss”. A dismissed report stops counting toward the ladder. Closing a report never changes an account by itself.' }),
+        el('li', { text: 'A card from our own checks has no report behind it. It says what the check saw and what each of its two answers does. Somebody may be waiting for the answer.' }),
       ]),
       el('div', { class: 'muted', text: 'The 24-hour rule: a person decides every report within 24 hours of it being made (Terms 13.4, Apple guideline 1.2). Each open card shows the time left. Severe ones come first.' }),
     ]));
@@ -828,8 +870,9 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       summary.textContent = '';
       if (io) io.disconnect();
       deadlines = [];
-      var rows = await rpc('staff_reports_list', { p_status: status.value, p_limit: 500 });
+      var got = await Promise.all([rpc('staff_reports_list', { p_status: status.value, p_limit: 500 }), staffCards(status.value)]);
       if (mine !== seq) return;
+      var rows = got[1].length ? inOrder(got[0].concat(got[1])) : got[0];
       // A link names one report. Once it is no longer waiting, look among all of them.
       if (focusRef && status.value !== 'all' && !rows.some(function (r) { return r.id === focusRef; })) {
         status.value = 'all'; source.value = '';
@@ -840,7 +883,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       var parts = REPORT_SOURCES.filter(function (s) { return s[0] && counts[s[0]]; })
         .map(function (s) { return s[1].toLowerCase() + ' ' + counts[s[0]]; });
       summary.textContent = rows.length + (status.value === 'open' ? ' waiting' : status.value === 'resolved' ? ' resolved' : ' in all')
-        + (parts.length ? ' — ' + parts.join(', ') : '') + (rows.length >= 500 ? ' (showing the first 500)' : '');
+        + (parts.length ? ' — ' + parts.join(', ') : '') + (got[0].length >= 500 ? ' (showing the first 500)' : '');
       // Loaded, though perhaps hidden by the kind filter picked meanwhile: that is not "not among the newest 500".
       var focusLoaded = !!focusRef && rows.some(function (r) { return r.id === focusRef; });
       if (source.value) rows = rows.filter(function (r) { return r.source === source.value; });
@@ -943,6 +986,11 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
 
     /* Everything an engineer or an appeal might need, under "Details for the record". */
     function recordLines(r, cx) {
+      if (r.source === 'card') {
+        return ['Card ' + r.id + ' · made ' + when(r.created_at), aboutLine(r, cx),
+          'The check: ' + (cx.rule || '?') + ' · ' + (cx.priority || '?') + (cx.keys && cx.keys.length ? ' · ' + cx.keys.join(', ') : '')]
+          .concat(cx.record ? ['What it wrote down: ' + cx.record] : []);
+      }
       var out = ['Report ' + r.id + ' · made ' + when(r.created_at), 'Reported by ' + who(r.reporter_name, r.reporter_id), aboutLine(r, cx)];
       out = out.concat(contextLines(r, cx));
       if (r.excerpt) out.push('As the report stored it: ' + r.excerpt);
@@ -957,6 +1005,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     function reportCard(r) {
       var cx = r.context || {};
       var open = r.status === 'open';
+      var card = r.source === 'card' ? cardAnswers(cx) : null;   // its two buttons; nobody reported it
       var held = kindHeld(r.kind);
       var box = el('div', { class: 'card rcard' + (open && r.severe ? ' urgent' : ''), 'data-ref': r.id });
 
@@ -971,7 +1020,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         r.source === 'poster' && cx.poster_hidden ? el('span', { class: 'pill ser', text: 'poster hidden: ' + cx.poster_hidden }) : null,
         r.source === 'design' && cx.paused_by ? el('span', { class: 'pill ser', text: 'design paused: ' + cx.paused_by }) : null,
         r.source === 'note' && cx.flags_on_note >= 3 ? el('span', { class: 'pill ser', text: 'note hidden' }) : null,
-        el('span', { class: 'muted', title: when(r.created_at), text: 'Reported ' + agoText(r.created_at) + ' · ' + (SOURCE_LABEL[r.source] || r.source) }),
+        el('span', { class: 'muted', title: when(r.created_at), text: (card ? 'Made ' : 'Reported ') + agoText(r.created_at) + ' · ' + (SOURCE_LABEL[r.source] || r.source) }),
       ]));
       if (deadline) {
         // A late card turns red as a whole, as on the Due list.
@@ -985,7 +1034,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       }
 
       // ── What was reported: their words (marked), the reporter's, the facts, the pictures.
-      var what = el('div', { class: 'rsec' }, [el('div', { class: 'rlabel', text: 'What was reported' })]);
+      var what = el('div', { class: 'rsec' }, [el('div', { class: 'rlabel', text: card ? 'What the check saw' : 'What was reported' })]);
       var said = reportedWords(r, cx);
       if (said && said.text) {
         what.appendChild(el('div', { class: 'muted', text: said.label + ':' }));
@@ -995,7 +1044,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (theirOwn) {
         what.appendChild(el('div', { class: 'muted', text: (r.reporter_name || 'The reporter') + ' wrote:' }));
         what.appendChild(el('div', { class: 'quote', text: theirOwn }));
-      } else if (r.source !== 'group_call') {   // a group-call flag has no box for words
+      } else if (!card && r.source !== 'group_call') {   // a group-call flag has no box for words
         what.appendChild(el('div', { class: 'muted', text: (r.reporter_name || 'The reporter') + ' added nothing in their own words.' }));
       }
       plainFacts(r, cx).forEach(function (l) { what.appendChild(el('div', { class: 'muted', text: l })); });
@@ -1017,12 +1066,18 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       var histBtns = el('div', { class: 'row', style: 'margin-top:6px' });
       if (r.reported_id) histBtns.appendChild(el('button', { class: 'btn', text: 'Look up ' + (r.reported_name || 'them') + ' in People', onclick: function () { show('people', { query: r.reported_id }); } }));
       if (r.reporter_id) histBtns.appendChild(el('button', { class: 'btn', text: 'Look up the reporter', onclick: function () { show('people', { query: r.reporter_id }); } }));
+      if (card) (cx.others || []).forEach(function (o) {   // whose document it is already
+        histBtns.appendChild(el('button', { class: 'btn', text: 'Look up the other account: ' + (o.name || '(no name)') + (o.paused ? ' (paused)' : ''), onclick: function () { show('people', { query: o.id }); } }));
+      });
       hist.appendChild(histBtns);
       box.appendChild(hist);
 
       // ── Decide: what to look for, where to act, then the record.
       var dec = el('div', { class: 'rsec' }, [el('div', { class: 'rlabel', text: 'Decide' })]);
       if (open) dec.appendChild(el('div', { text: DECIDE_HINT[r.source] || 'Look at what was reported. If it broke the rules, act on it where it lives and record what you did; if not, dismiss it.' }));
+      if (open && card) [[card.no, cx.dismiss_means], [card.yes, cx.actioned_means]].forEach(function (a) {
+        if (a[1]) dec.appendChild(el('div', { class: 'muted', style: 'margin-top:4px', text: '“' + a[0] + '”: ' + a[1] }));
+      });
       // An automatic decision that already did something stays visible: closing the report does not undo it.
       var applied = (cx.decisions || []).filter(function (d) { return d.action !== 'none' && !d.reviewed; });
       if (applied.length) {
@@ -1058,7 +1113,9 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       async function resolve(action) {
         var n = note.value.trim();
         if (action === 'actioned' && n.length < 5) return toast('Write what you did (5+ characters) in the note first.');
-        var ask = action === 'dismiss'
+        var ask = card
+          ? (action === 'dismiss' ? card.no + '?\n\n' + (cx.dismiss_means || '') : action === 'actioned' ? card.yes + '?\n\n' + (cx.actioned_means || '') : 'Reopen this card?')
+          : action === 'dismiss'
           ? 'Dismiss this report: nothing wrong?' + (r.id.indexOf('report:') === 0 ? ' It stops counting toward the automatic ladder.' : '')
           : action === 'actioned' ? 'Record that this report broke the rules, with your note saying what you did?' : 'Reopen this report?';
         if (!confirm(ask)) return;
@@ -1066,10 +1123,12 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         if (res && res.ok === false) {
           toast(res.reason === 'already_resolved' ? 'Someone has already resolved it (' + (STATUS_LABEL[res.status] || res.status) + ').'
             : res.reason === 'not_resolved_here' ? 'That one was closed somewhere else, not in this queue, so there is nothing here to undo.'
+            : res.reason === 'answered_elsewhere' ? 'That card is answered ' + (CARD_PLACE[res.where] || 'somewhere else') + '.'
             : 'Not changed: ' + (res.reason || ''));
         } else {
           delete drafts[r.id];
           toast(action === 'reopen' ? 'Reopened.'
+            : card ? (action === 'dismiss' ? 'The card is closed.' : 'Recorded.')
             : (action === 'dismiss' ? 'Dismissed.' : 'Recorded: it broke the rules.')
               + (res && res.closed_decisions ? ' The safety decision waiting on it is closed too.' : ''));
         }
@@ -1082,8 +1141,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (open || canReopen || (r.source === 'poster' && cx.owner_id)) dec.appendChild(note);
       if (open) {
         dec.appendChild(el('div', { class: 'row', style: 'margin-top:8px' }, [
-          el('button', { class: 'btn primary', text: 'Breaks the rules — record what I did', onclick: function () { resolve('actioned'); } }),
-          el('button', { class: 'btn good', text: 'Nothing wrong — dismiss', onclick: function () { resolve('dismiss'); } }),
+          el('button', { class: 'btn primary', text: card ? card.yes : 'Breaks the rules — record what I did', onclick: function () { resolve('actioned'); } }),
+          el('button', { class: 'btn good', text: card ? card.no : 'Nothing wrong — dismiss', onclick: function () { resolve('dismiss'); } }),
         ]));
       } else {
         dec.appendChild(el('div', { class: 'muted', style: 'margin-top:6px', text: (STATUS_LABEL[r.status] || r.status).replace(/^./, function (c) { return c.toUpperCase(); })
@@ -1125,7 +1184,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         var n = x.prior_reports == null ? NaN : Number(x.prior_reports);
         if (r.reported_id && isFinite(n)) {
           // 0138 counts dismissed reports too: say so, so a run of false reports is not read as guilt.
-          histLine.textContent = n > 0 ? n + ' other report' + (n === 1 ? '' : 's') + ' about them in the last 90 days (dismissed ones included).' : 'No other reports about them in the last 90 days.';
+          var other = card ? '' : 'other ';   // a card is no report itself
+          histLine.textContent = n > 0 ? n + ' ' + other + 'report' + (n === 1 ? '' : 's') + ' about them in the last 90 days (dismissed ones included).' : 'No ' + other + 'reports about them in the last 90 days.';
           histLine.classList.toggle('warn', n >= 2);
           histLine.hidden = false;
         }
@@ -2604,6 +2664,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         quiet(sb.rpc('staff_reports_list', { p_status: 'open', p_limit: 500 })),
         quiet(sb.rpc('staff_appeals_list', { p_status: null, p_limit: 200 })),
         quiet(sb.rpc('staff_reports_due')),
+        cardsMissing ? { error: true } : quiet(sb.rpc('staff_cards_list', { p_status: 'open', p_limit: 500 })),
       ]);
       if (!root.isConnected) return;
       var due = got[4].error ? [] : dueRows(got[4].data);
@@ -2613,7 +2674,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         due: due.length,
         flags: got[0].error ? 0 : rowsOf(got[0].data).length,
         images: got[1].error ? 0 : rowsOf(got[1].data).length,
-        reports: got[2].error ? 0 : rowsOf(got[2].data).length,
+        reports: (got[2].error ? 0 : rowsOf(got[2].data).length) + (got[5].error ? 0 : rowsOf(got[5].data).length),
         appeals: got[3].error ? 0 : rowsOf(got[3].data).filter(openAppeal).length,
       };
       SAFETY_PARTS.forEach(function (p) {
@@ -2710,7 +2771,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         el('div', { class: 'row' }, [r.severe ? el('span', { class: 'pill sev', text: 'severe' }) : null, p.left]),
       ]));
       p.card.appendChild(p.meter);
-      p.card.appendChild(el('div', { class: 'muted', text: 'Reported ' + when(made) + ' · due by ' + when(due) + (ref ? ' · ' + ref : '') }));
+      p.card.appendChild(el('div', { class: 'muted', text: (r.source === 'card' ? 'Made ' : 'Reported ') + when(made) + ' · due by ' + when(due) + (ref ? ' · ' + ref : '') }));
       if (r.reported_id || r.reported_name) p.card.appendChild(el('div', { text: 'About ' + who(r.reported_name, r.reported_id) }));
       if (r.reporter_id || r.reporter_name) p.card.appendChild(el('div', { text: 'Reported by ' + who(r.reporter_name, r.reporter_id) }));
       if (r.excerpt && r.source !== 'table') p.card.appendChild(el('div', { class: 'quote', text: r.excerpt }));
