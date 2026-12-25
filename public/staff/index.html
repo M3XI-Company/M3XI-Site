@@ -2738,7 +2738,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       el('h3', { text: 'Due within 24 hours' }),
       el('button', { class: 'btn', text: 'Refresh', onclick: function () { load(); } }),
     ]));
-    root.appendChild(el('p', { class: 'muted', text: 'Every open report. A possible child comes first, then who our own camera check took out (nobody knows their age yet), then the rest that is urgent, then everything else; oldest first in each. Somebody with five urgent reports waiting has the next ones listed as ordinary. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports. A decision our checks made that waits for a person is here too: confirm or reverse it under Decisions, and it leaves this list.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Every open report. A possible child comes first, then exploitation or trafficking, then who our own camera check took out (nobody knows their age yet), then the rest that is urgent, then everything else; oldest first in each. Somebody with five urgent reports waiting has the next ones listed as ordinary. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports. A decision our checks made that waits for a person is here too: confirm or reverse it under Decisions, and it leaves this list.' }));
     root.appendChild(summary);
     root.appendChild(list);
 
@@ -2770,7 +2770,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       p.card.appendChild(el('div', { class: 'row spread' }, [
         el('h3', { text: (action ? 'A decision that waits for a person' : SOURCE_LABEL[r.source] || DUE_SOURCE[r.source] || r.source || 'Report')
           + (r.kind ? ' · ' + (action && r.kind === 'underage' ? 'May be about a child' : KIND_LABEL[r.kind] || r.kind) : '') }),
-        el('div', { class: 'row' }, [r.look_rank <= 20 ? el('span', { class: 'pill sev', text: 'look within the hour' }) : null,
+        el('div', { class: 'row' }, [r.look_rank && r.look_rank <= 20 ? el('span', { class: 'pill sev', text: 'look within the hour' }) : null,
           r.severe ? el('span', { class: 'pill sev', text: 'severe' }) : null, p.left]),
       ]));
       p.card.appendChild(p.meter);
@@ -2811,7 +2811,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       refreshDueBadge(rows);
       var late = dueLate(rows);
       summary.textContent = rows.length ? rows.length + ' open' + (late ? ', ' + late + ' past the 24 hours' : ', none late')
-        + (placed ? '. A possible child first, then by how urgent, oldest first in each.' : rows.some(rank) ? '. What may be about a child or exploitation first, then oldest first.' : '. Oldest first.') : '';
+        + (placed ? '. A possible child first, then exploitation, then by how urgent; oldest first in each.' : rows.some(rank) ? '. What may be about a child or exploitation first, then oldest first.' : '. Oldest first.') : '';
       if (!rows.length) { list.appendChild(el('p', { class: 'muted', text: 'Nothing waiting. Every report has had its person. 🌷' })); return; }
       rows.forEach(function (r) { list.appendChild(dueCard(r)); });
     }
