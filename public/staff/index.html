@@ -194,6 +194,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
   <section id="app" hidden>
     <!-- Usage alerts at 85 % or more, above the tabs so every tab shows them. -->
     <div id="usageBanner" hidden></div>
+    <!-- Urgent safety emails that have not gone out after an hour (CallMe 0266), on every tab. -->
+    <div id="mailBanner" hidden></div>
     <nav class="tabs" role="tablist">
       <button data-tab="appeals" aria-selected="true">Appeals</button>
       <button data-tab="reports" aria-selected="false">Reports</button>
@@ -408,6 +410,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
           ]),
           el('div', { class: 'muted', text: when(e.created_at) + (e.ends_at ? ' · ends ' + when(e.ends_at) : '') + (e.confidence != null ? ' · confidence ' + Number(e.confidence).toFixed(2) : '') + ' · account ' + e.subject_id }),
           el('div', { class: 'quote', text: e.statement || '' }),
+          // CallMe 0266: the check on our own call server only looks for nudity.
+          open && e.evidence && e.evidence.sfu ? el('div', { class: 'history warn', text: 'This check can’t tell how old somebody is. Look at that first. If it may be a child: work by the child safety procedure, save the pictures before anything else (reversing a decision deletes them within ten minutes), and tell them nothing.' }) : null,
           evidenceBlock(e.evidence),
           e.status === 'reversed' ? el('div', { class: 'muted', text: 'Reversed by ' + (e.reversed_by || '?') + ': ' + (e.reversal_reason || '') }) :
           // A replaced decision is handled by the one that replaced it. Reversing it
@@ -2342,6 +2346,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     if (usageTimer) clearInterval(usageTimer);
     usageTimer = null; usageOpen = []; usageUrgent = []; usageSeen = null;
     $('usageBanner').textContent = ''; $('usageBanner').hidden = true;
+    showMailStuck([]);
     document.title = BASE_TITLE;
   }
   // A laptop waking up has missed polls; catch up as soon as the page is looked at.
@@ -2685,6 +2690,26 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
   /* The Safety tab's own button: how many are open and how many are late, on
      every tab, so a late one is seen without opening Safety. Quiet when 0122
      is not applied yet. */
+  /* Urgent safety emails still not out after an hour (CallMe 0266): a line above the tabs, on every tab. The
+     count comes with the 24-hour list's own rows, so nothing more is asked for. */
+  function showMailStuck(rows) {
+    var box = $('mailBanner');
+    var n = rows.length ? Number(rows[0].mail_stuck) || 0 : 0;
+    box.textContent = '';
+    box.hidden = !n || !role;
+    if (box.hidden) return;
+    var since = new Date(rows[0].mail_stuck_since || '');
+    var at = '';
+    if (!isNaN(since.getTime())) {
+      var two = function (x) { return (x < 10 ? '0' : '') + x; };
+      at = ' since ' + (since.toDateString() === new Date().toDateString() ? '' : since.getDate() + '/' + (since.getMonth() + 1) + ' ')
+        + two(since.getHours()) + ':' + two(since.getMinutes());
+    }
+    box.appendChild(el('div', { class: 'ubanner l3', role: 'alert' }, [
+      el('div', { class: 'msg', text: n + (n === 1 ? ' urgent email hasn’t gone out' : ' urgent emails haven’t gone out') + at + '. '
+        + (n === 1 ? 'The case is' : 'The cases are') + ' in the 24-hour list.' }),
+    ]));
+  }
   async function refreshDueBadge(rows) {
     var b = document.querySelector('nav.tabs button[data-tab="safety"]');
     if (!b) return;
@@ -2694,6 +2719,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (r.error || !role) { b.textContent = 'Safety'; b.classList.remove('late'); return; }
       rows = dueRows(r.data);
     }
+    showMailStuck(rows);
     var late = dueLate(rows);
     b.textContent = 'Safety' + (rows.length ? ' (' + rows.length + (late ? ' · ' + late + ' late' : '') + ')' : '');
     b.classList.toggle('late', late > 0);
@@ -2712,7 +2738,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       el('h3', { text: 'Due within 24 hours' }),
       el('button', { class: 'btn', text: 'Refresh', onclick: function () { load(); } }),
     ]));
-    root.appendChild(el('p', { class: 'muted', text: 'Every open report. What may be about a child or exploitation comes first, then the oldest. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports. A decision our checks made that waits for a person is here too: confirm or reverse it under Decisions, and it leaves this list.' }));
+    root.appendChild(el('p', { class: 'muted', text: 'Every open report. A possible child comes first, then who our own camera check took out (nobody knows their age yet), then the rest that is urgent, then everything else; oldest first in each. Somebody with five urgent reports waiting has the next ones listed as ordinary. The Terms (13.4) and Apple’s guideline 1.2 promise that a person reviews each one within 24 hours of it being made, and that when it broke the rules we remove the content and remove the account that posted it: a suspension at the least, a ban for serious harm. Take the content down where it lives (the report card under Reports, Designs, Flagged pictures), apply the sanction from People, then close the report under Reports. A decision our checks made that waits for a person is here too: confirm or reverse it under Decisions, and it leaves this list.' }));
     root.appendChild(summary);
     root.appendChild(list);
 
@@ -2744,12 +2770,14 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       p.card.appendChild(el('div', { class: 'row spread' }, [
         el('h3', { text: (action ? 'A decision that waits for a person' : SOURCE_LABEL[r.source] || DUE_SOURCE[r.source] || r.source || 'Report')
           + (r.kind ? ' · ' + (action && r.kind === 'underage' ? 'May be about a child' : KIND_LABEL[r.kind] || r.kind) : '') }),
-        el('div', { class: 'row' }, [r.severe ? el('span', { class: 'pill sev', text: 'severe' }) : null, p.left]),
+        el('div', { class: 'row' }, [r.look_rank <= 20 ? el('span', { class: 'pill sev', text: 'look within the hour' }) : null,
+          r.severe ? el('span', { class: 'pill sev', text: 'severe' }) : null, p.left]),
       ]));
       p.card.appendChild(p.meter);
       p.card.appendChild(el('div', { class: 'muted', text: (r.source === 'card' ? 'Made ' : 'Reported ') + when(made) + ' · due by ' + when(due) + (ref ? ' · ' + ref : '') }));
       if (r.reported_id || r.reported_name) p.card.appendChild(el('div', { text: 'About ' + who(r.reported_name, r.reported_id) }));
       if (r.reporter_id || r.reporter_name) p.card.appendChild(el('div', { text: 'Reported by ' + who(r.reporter_name, r.reporter_id) }));
+      if (r.reporter_more > 0) p.card.appendChild(el('div', { class: 'muted', text: 'This person has ' + r.reporter_more + ' more open report' + (r.reporter_more === 1 ? '' : 's') + '.' }));
       if (r.excerpt && r.source !== 'table') p.card.appendChild(el('div', { class: 'quote', text: r.excerpt }));
       if (cx.reported_paused) p.card.appendChild(el('div', { class: 'muted', text: 'Their account is paused while this waits.' }));
       var acts = el('div', { class: 'row', style: 'margin-top:8px' });
@@ -2776,10 +2804,14 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       // The order our child safety procedure asks for: a decision that may be about a child, then everything else
       // about a child or exploitation, then the rest; within each, oldest first.
       function rank(r) { return r.kind !== 'underage' && r.kind !== 'exploitation' ? 0 : decisionId(r.id || r.ref) ? 2 : 1; }
-      var rows = dueRows(res.data).slice().sort(function (a, b) { return rank(b) - rank(a) || dueAt(a) - dueAt(b); });
+      // From CallMe 0266 the database says each row's place (look_rank), the same order as the safety email's.
+      var got = dueRows(res.data);
+      var placed = got.some(function (r) { return r.look_rank != null; });
+      var rows = got.slice().sort(function (a, b) { return (placed ? a.look_rank - b.look_rank : rank(b) - rank(a)) || dueAt(a) - dueAt(b); });
       refreshDueBadge(rows);
       var late = dueLate(rows);
-      summary.textContent = rows.length ? rows.length + ' open' + (late ? ', ' + late + ' past the 24 hours' : ', none late') + (rows.some(rank) ? '. What may be about a child or exploitation first, then oldest first.' : '. Oldest first.') : '';
+      summary.textContent = rows.length ? rows.length + ' open' + (late ? ', ' + late + ' past the 24 hours' : ', none late')
+        + (placed ? '. A possible child first, then by how urgent, oldest first in each.' : rows.some(rank) ? '. What may be about a child or exploitation first, then oldest first.' : '. Oldest first.') : '';
       if (!rows.length) { list.appendChild(el('p', { class: 'muted', text: 'Nothing waiting. Every report has had its person. 🌷' })); return; }
       rows.forEach(function (r) { list.appendChild(dueCard(r)); });
     }
