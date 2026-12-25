@@ -551,7 +551,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       case 'call': return by + ' reported ' + them + ' on a call' + why;
       case 'group_call': return by + ' flagged a side of a group call' + why;
       case 'table': return by + ' reported the table “' + (cx.topic || r.excerpt || 'untitled') + '”' + why;
-      case 'chat': return by + ' reported a chat message from ' + them + why;
+      case 'chat': return by + (cx.table ? ' reported a message at a table from ' : ' reported a chat message from ') + them + why;
       case 'instance': case 'snapshot': return by + ' reported ' + them + "'s snapshot" + why;
       case 'design': return by + ' reported the card design “' + (cx.title || 'untitled') + '”' + why;
       case 'note': return by + ' reported a call note about ' + (cx.about_name || 'someone') + why;
@@ -613,6 +613,12 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     } else if (r.source === 'table') {
       out.push('Hosted by ' + (cx.host_name || 'someone') + '.' + (cx.people && cx.people.length ? ' At the table: ' + names(cx.people) + '.' : ''));
       if (cx.from_list) out.push('Reported from the Tables list: the reporter never sat at it.');
+      if (cx.table_gone) out.push('The table has since been deleted. This is what was kept when it was reported.');
+    } else if (r.source === 'chat' && cx.table) {   // 0249: a message at a table
+      var others = (cx.people || []).filter(function (p) { return p.id !== cx.host_id && p.id !== r.reported_id; });
+      out.push('At the table “' + (cx.topic || 'untitled') + '”, hosted by ' + (cx.host_name || 'someone') + '.'
+        + (others.length ? ' Also there: ' + names(others) + '.' : ''));
+      if (cx.message_gone) out.push('The message has since been deleted; the words above are the copy taken when it was reported.');
     } else if (r.source === 'chat') {
       out.push('In a ' + (cx.thread_kind === 'dm' ? 'direct chat' : 'group chat') + (cx.thread_title ? ' “' + cx.thread_title + '”' : '') + '.'
         + (cx.message_gone ? ' The message has since been deleted; the words above are the copy taken when it was reported.' : ''));
@@ -634,6 +640,30 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       out.push('The board has cleared it since; the words above are the copy taken when it was reported.');
     }
     return out;
+  }
+  /* 0249: the messages around a reported table message, the reported one marked in its place.
+     Members' words and names: text only. One line each, the sender in bold, and line breaks in
+     the words become spaces: nobody can write a message that looks like somebody else's. */
+  function tableTalk(r, cx) {
+    var box = el('div');
+    if (cx.nearby_cleared) {
+      box.appendChild(el('div', { class: 'muted', text: 'The messages around it were cleared 183 days after the decision.' }));
+      return box;
+    }
+    if (!(cx.before || []).length && !(cx.after || []).length) {   // or the switch report_table_talk is off
+      box.appendChild(el('div', { class: 'muted', text: 'No messages around it were kept.' }));
+      return box;
+    }
+    var one = function (s) { return String(s || '').replace(/\s+/g, ' ').trim(); };
+    var line = function (m, flagged) {
+      var at = m.at ? new Date(m.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      return el('div', { class: flagged ? 'quote flagged' : 'ctxline' }, [el('b', { text: at + ' ' + (one(m.name) || '(no name)') }), ' ' + one(m.words)]);
+    };
+    box.appendChild(el('div', { class: 'muted', text: 'The talk around it, at most 10 messages before and 5 after:' }));
+    box.appendChild(el('div', { class: 'quote' }, (cx.before || []).map(function (m) { return line(m); })
+      .concat([line({ name: r.reported_name, at: cx.message_at, words: r.excerpt }, true)])
+      .concat((cx.after || []).map(function (m) { return line(m); }))));
+    return box;
   }
   /* One line per door: what to look for, and where to act. */
   var DECIDE_HINT = {
@@ -883,6 +913,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         out.push(cx.from_list
           ? 'Reported from the Tables list (the reporter was not seated). It names the table, never a person; the reporter was muted from the host only, and list reports do not hide a table from everyone.'
           : 'A table flag names the table, never a person. The reporter was muted from everyone seated.');
+      } else if (r.source === 'chat' && cx.table) {   // 0249
+        out.push('Message ' + cx.message_id + ' · sent ' + when(cx.message_at) + (cx.message_gone ? ' · since deleted' : ''));
+        out.push('Table ' + (cx.room_status || '?') + (cx.private ? ' · private' : '') + (cx.house ? ' · a house table' : '')
+          + (cx.discussion ? ' · discussion ' + cx.discussion : '') + ' · ' + (cx.scope === 'local' ? 'My country' : 'International')
+          + ' · opened ' + when(cx.opened_at));
+        if (cx.people && cx.people.length) out.push('At the table: ' + names(cx.people));
+        out.push('The reporter was muted from the writer only.');
       } else if (r.source === 'chat') {
         out.push('In a ' + (cx.thread_kind === 'dm' ? 'direct chat' : 'group chat') + (cx.thread_title ? ' “' + cx.thread_title + '”' : '')
           + (cx.message_gone ? ' · the message has since been deleted (the quote is the copy taken when it was reported)' : ''));
@@ -962,6 +999,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         what.appendChild(el('div', { class: 'muted', text: (r.reporter_name || 'The reporter') + ' added nothing in their own words.' }));
       }
       plainFacts(r, cx).forEach(function (l) { what.appendChild(el('div', { class: 'muted', text: l })); });
+      if (r.source === 'chat' && cx.table) what.appendChild(tableTalk(r, cx));
       var pics = el('div');
       what.appendChild(pics);
       box.appendChild(what);
