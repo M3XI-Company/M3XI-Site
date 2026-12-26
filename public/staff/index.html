@@ -2706,7 +2706,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         + two(since.getHours()) + ':' + two(since.getMinutes());
     }
     box.appendChild(el('div', { class: 'ubanner l3', role: 'alert' }, [
-      el('div', { class: 'msg', text: n + (n === 1 ? ' urgent email hasn’t gone out' : ' urgent emails haven’t gone out') + at + '. '
+      el('div', { class: 'msg', text: (n >= 100 ? 'At least 100' : n) + (n === 1 ? ' urgent email hasn’t gone out' : ' urgent emails haven’t gone out') + at + '. '
         + (n === 1 ? 'The case is' : 'The cases are') + ' in the 24-hour list.' }),
     ]));
   }
