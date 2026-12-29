@@ -720,12 +720,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
   }
 
   /* What holds the reported person now, and what each of the two answers does to it (CallMe 0276, context.pause:
-     until, kind, by_this, until_after, age_check, age_check_after, quiet). The server works it out with the same
-     function that lifts it, so the page only words it. null before 0276, and when nobody is named: the card then says
-     what it said before. */
+     until, kind, by_this, until_after, age_check, age_check_after, checked, quiet). The server works it out with the
+     same function that lifts it, so the page only words it. null before 0276, and when nobody is named: the card then
+     says what it said before. */
   function pauseWords(p) {
     if (!p) return null;
-    var quiet = p.quiet ? ' Keep in touch, their social links and calls from a chat are quietly stopped for them.' : '';
+    var quiet = checkedWords(p.checked)
+      + (p.quiet ? ' Keep in touch, their social links and calls from a chat are quietly stopped for them.' : '');
     if (p.kind === 'banned') {
       return { pill: 'account banned', now: 'Their account is banned' + (p.until ? ' ' + pausedUntil(p.until) : '') + '.' + quiet,
         no: 'the ban stays. It is lifted in People.', yes: 'the ban stays as it is.' };
@@ -738,10 +739,12 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         yes: (p.quiet ? 'the quiet stop stays.' : 'nothing changes on their account by itself.') + ' To pause or ban them, sanction them in People.' };
     }
     var same = p.until_after === p.until && !!p.age_check_after === !!p.age_check;
+    var out = p.checked && stayOut(p.checked, p.age_check_after);
     return {
       pill: 'account ' + word + (p.until ? ' until ' + clockText(p.until) : ' until a new age check'),
       now: 'Their account is ' + word + ' ' + now + (p.by_this ? ', because of this report.' : '. This report did not do that.') + quiet,
-      no: (!then ? 'they can use CallMe again at once.' : same ? 'nothing changes for them: something else holds them.' : 'they stay paused ' + then + ', because of something else.')
+      no: (out && !p.until_after ? (p.until ? 'this pause ends, but ' : '') + out
+          : !then ? 'they can use CallMe again at once.' : same ? 'nothing changes for them: something else holds them.' : 'they stay paused ' + then + ', because of something else.')
         + (p.quiet ? ' The quiet stop ends too, if nothing else is behind it.' : ''),
       yes: 'the ' + (word === 'paused' ? 'pause' : 'suspension') + (p.age_check ? ' stays until then.' : ' stays, and ends by itself then.')
         + ' To keep them out for longer, sanction them in People.',
@@ -752,11 +755,25 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     var t = ts ? 'until ' + clockText(ts) + ' (in ' + spanText(new Date(ts).getTime() - Date.now()) + ')' : '';
     return t + (asks ? (t ? ', and after that ' : '') + 'until they pass a new age check' : '');
   }
+  /* What their age checks say while no passed one has answered it (0276, checked). "Nothing wrong" is an answer to the
+     report, never to a check that read somebody as a child. */
+  function checkedWords(c) {
+    if (!c) return '';
+    if (c.says === 'id_child') return ' Their own ID says they are under 18.';
+    if (c.says === 'child') return ' A new age check (' + agoText(c.at) + ') read them as a child.';
+    return ' They took a new age check (' + agoText(c.at) + ') and did not pass it. That alone says little: it only passes people who look about 35 or older.';
+  }
+  /* The end of "this pause ends, but …"; '' when no check keeps them out. */
+  function stayOut(c, asks) {
+    return c.says === 'id_child' ? 'they stay out until an ID shows they are 18: their own ID says they are not.'
+      : c.says === 'child' && asks ? 'they stay out until they pass a new age check, because the last one read them as a child.' : '';
+  }
   /* What is true after "Nothing wrong", from the answer itself (0276). */
   function pauseAfter(res) {
     if (!res || res.lifted == null) return '';
-    var still = pausedUntil(res.paused_until, res.age_check);
-    return (res.lifted ? ' What it did to their account is undone.' : '') + (still ? ' They stay paused ' + still + ', because of something else.' : '');
+    var still = pausedUntil(res.paused_until, res.age_check), out = res.checked && !res.paused_until && stayOut(res.checked, res.age_check);
+    return (res.lifted ? ' What it did to their account is undone.' : '')
+      + (out ? ' T' + out.slice(1) : still ? ' They stay paused ' + still + ', because of something else.' : '');
   }
 
   /* ── Cards from our own checks (CallMe 0262) ── */
@@ -908,7 +925,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       el('ol', {}, [
         el('li', { text: 'Look at what was reported: the words, the pictures and what the reporter wrote. Their history helps.' }),
         el('li', { text: 'If it breaks the rules, act: take a poster down from its card, remove a design under Designs, or sanction the person in People. Then press “Breaks the rules — record what I did” and say what you did. The report keeps counting toward the automatic ladder.' }),
-        el('li', { text: 'If nothing is wrong, press “Nothing wrong — dismiss”. It stops counting toward the ladder, and what it did to the person ends at once: their pause, and the question for a new age check. A pause that something else asked for stays. Each card says beforehand what its two answers do.' }),
+        el('li', { text: 'If nothing is wrong, press “Nothing wrong — dismiss”. It stops counting toward the ladder, and what it did to the person ends at once: their pause, and the question for a new age check, unless a check since then has read them as a child. A pause that something else asked for stays. Each card says beforehand what its two answers do.' }),
         el('li', { text: 'A card from our own checks has no report behind it. It says what the check saw and what each of its two answers does. Somebody may be waiting for the answer.' }),
       ]),
       el('div', { class: 'muted', text: 'The 24-hour rule: a person decides every report within 24 hours of it being made (Terms 13.4, Apple guideline 1.2). Each open card shows the time left. Severe ones come first.' }),
