@@ -284,7 +284,8 @@ export function drawWords(c: Ctx, w: number, h: number, words: string, atY: numb
   if (!text) return;
   const size = Math.round(h * 0.062);
   c.save();
-  c.font = '600 ' + size + 'px MX, system-ui, sans-serif';
+  // A serif, as on the cards in the app. Georgia is on the computer already, so nothing is fetched.
+  c.font = '600 ' + size + 'px Georgia, "Times New Roman", serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   const width = Math.min(w * 0.86, c.measureText(text).width + size * 1.4);
