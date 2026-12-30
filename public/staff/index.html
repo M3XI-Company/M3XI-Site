@@ -755,10 +755,11 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         + ' To keep them out for longer, sanction them in People.',
     };
   }
-  /* 'until Wed 14:05 (in 11 h), and after that until they pass a new age check'; '' when nothing holds them. */
+  /* 'until Wed 14:05 (in 11 h) and until they pass a new age check (…)'; '' when nothing holds them. A passed check
+     ends a pause because of a child at once (0277); a pause for something else runs on to its hour. */
   function pausedUntil(ts, asks) {
     var t = ts ? 'until ' + clockText(ts) + ' (in ' + spanText(new Date(ts).getTime() - Date.now()) + ')' : '';
-    return t + (asks ? (t ? ', and after that ' : '') + 'until they pass a new age check' : '');
+    return t + (asks ? (t ? ' and ' : '') + 'until they pass a new age check' + (t ? ' (passing it ends a pause because of a child at once)' : '') : '');
   }
   /* What their age checks say while no passed one has answered it (0276, checked). "Nothing wrong" is an answer to the
      report, never to a check that read somebody as a child. */
@@ -1200,7 +1201,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
             + (pause && pause.pill ? '\n\n' + pause.now + '\n“Nothing wrong”: ' + pause.no : '')
           : action === 'actioned' ? 'Record that this report broke the rules, with your note saying what you did?'
             + (pause && pause.pill ? '\n\n' + pause.now + '\n“Breaks the rules”: ' + pause.yes : '')
-          : 'Reopen this report?' + (pause && r.status === 'dismissed' ? ' If it had paused them, the pause comes back, unless its time is over.' : '');
+          : 'Reopen this report?' + (pause && r.status === 'dismissed' ? ' If it had paused them, the pause comes back, unless its time is over or the reports still open are too few for it.' : '');
         if (!confirm(ask)) return;
         var res = await rpc('staff_report_resolve', { p_id: r.id, p_action: action, p_note: n || null });
         if (res && res.ok === false) {
