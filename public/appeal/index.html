@@ -51,6 +51,8 @@ textarea{min-height:180px;resize:vertical;line-height:1.55}
 .filelist button{background:none;border:0;color:var(--danger);cursor:pointer;font:500 13px MX,system-ui,sans-serif}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#46412f;margin-top:20px}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--callme)}
+.use{margin:18px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.use+.btn{margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--callme2);
   background:var(--callme);color:#fff;font:600 16px MX,system-ui,sans-serif;cursor:pointer;margin-top:22px;width:100%}
 .btn:hover{background:var(--callme2)}
@@ -106,6 +108,7 @@ footer.site a{margin:0 8px;color:inherit}
 
       <label class="check"><input id="truth" type="checkbox" required /> <span>What I have written is true, and the files are mine to share.</span></label>
 
+      <p class="use">We use what you send only to decide your appeal, and keep it with the decision. More in our <a href="/privacy/#callme">privacy policy</a>.</p>
       <button class="btn" id="send" type="submit">Send my appeal</button>
       <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
     </form>
