@@ -6,15 +6,13 @@
 <title>CallMe staff console — M3XI</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/connections/letters.css">
 <style>
 :root{--ink:#19150F;--ink2:#605747;--blue:#2B4257;--line:rgba(25,21,15,.14);--panel:#FBF6EC;--callme:#B7566B;--callme2:#9C4357;--danger:#B3402A;--ok:#2E7D4F;--gold:#B6892F;--deep:#8E2419}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:14.5px/1.55 'Inter',system-ui,sans-serif;background:#EFE7D6;
+body{margin:0;color:var(--ink);font:14.5px/1.55 MX,system-ui,sans-serif;background:#EFE7D6;
   background-image:linear-gradient(rgba(43,66,87,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,66,87,.045) 1px,transparent 1px);background-size:30px 30px}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;font-weight:600}
+h1,h2,h3{font-family:MX,system-ui,sans-serif;margin:0;font-weight:600}
 h1{font-size:26px}h2{font-size:21px;margin-bottom:10px}h3{font-size:17px}
 a{color:var(--blue)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(241,234,221,.9);position:sticky;top:0;z-index:5}
@@ -23,7 +21,7 @@ header .who{font-size:13px;color:var(--ink2)}
 .brand img{width:28px;height:28px;border-radius:8px}
 main{max-width:1100px;margin:0 auto;padding:22px}
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-nav.tabs button{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:10px;padding:8px 14px;font:500 14px 'Inter';cursor:pointer}
+nav.tabs button{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:10px;padding:8px 14px;font:500 14px MX,system-ui,sans-serif;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:var(--callme);border-color:var(--callme2);color:#fff}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 20px 40px -36px rgba(43,66,87,.5)}
 .card.urgent{border-left:5px solid var(--callme)}
@@ -36,10 +34,10 @@ nav.tabs button[aria-selected=true]{background:var(--callme);border-color:var(--
 .muted{color:var(--ink2);font-size:13px}
 .quote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:8px 0;font-size:14px}
 pre{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px;max-height:260px;margin:8px 0}
-input,select,textarea{font:14px 'Inter';color:var(--ink);background:#FFFEFA;border:1.5px solid #2A2320;border-radius:10px;padding:8px 10px}
+input,select,textarea{font:14px MX,system-ui,sans-serif;color:var(--ink);background:#FFFEFA;border:1.5px solid #2A2320;border-radius:10px;padding:8px 10px}
 textarea{width:100%;min-height:70px}
 label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
-.btn{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:10px;padding:8px 14px;font:600 14px 'Inter';cursor:pointer}
+.btn{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:10px;padding:8px 14px;font:600 14px MX,system-ui,sans-serif;cursor:pointer}
 .btn.primary{background:var(--callme);border-color:var(--callme2);color:#fff}
 .btn.good{background:var(--ok);border-color:#1f5a38;color:#fff}
 .btn.bad{border-color:var(--danger);color:var(--danger)}
@@ -53,7 +51,7 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-a
 /* The app's letter, for the event preview: cream stock, an ink edge, a serif title. */
 .letter{background:#FFFDF8;border:2px solid #2A2320;border-radius:12px;padding:22px 20px 16px;max-width:360px;position:relative;box-shadow:0 18px 30px -24px rgba(35,28,24,.55)}
 .letter .seal{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:#B3402A;box-shadow:0 2px 4px rgba(0,0,0,.25)}
-.letter h4{font:600 19px 'Playfair Display',Georgia,serif;margin:6px 0 10px;text-align:center}
+.letter h4{font:600 19px MX,system-ui,sans-serif;margin:6px 0 10px;text-align:center}
 .letter p{margin:0 0 14px;white-space:pre-wrap;color:#3a322b;text-align:center}
 .letter .lbtn{display:block;text-align:center;border:1.5px solid #2A2320;border-radius:10px;padding:8px;font-weight:600;background:#B7566B;color:#fff;border-color:#9C4357}
 /* Events (0102): the check-in code, the hook preview, and the printable QR sheet. */
@@ -91,7 +89,7 @@ a.btn{display:inline-block;color:var(--ink);text-decoration:none}
 .ubanner.l3{border-left-color:var(--deep);background:#FFF5F0}
 .ubanner.ask{border-left-color:var(--blue)}
 .ubanner .msg{flex:1;min-width:240px}
-.ubanner .lvl{font:600 16px 'Playfair Display',Georgia,serif}
+.ubanner .lvl{font:600 16px MX,system-ui,sans-serif}
 .ubanner.l2 .lvl{color:var(--callme2)}.ubanner.l3 .lvl{color:var(--deep)}
 .ualert{border-top:1px dashed rgba(25,21,15,.22);border-left:4px solid transparent;padding:10px 0 10px 12px}
 .ualert.l1{border-left-color:var(--gold)}.ualert.l2{border-left-color:var(--callme)}.ualert.l3{border-left-color:var(--deep)}
@@ -100,7 +98,7 @@ a.btn{display:inline-block;color:var(--ink);text-decoration:none}
    stay blurred until clicked, the rules tables, and the letter a Safety
    action asks its question on (the .letter above, over a veil). */
 .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px;padding-bottom:12px;border-bottom:1px dashed rgba(25,21,15,.22)}
-.subtabs button{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:8px;padding:6px 12px;font:500 13.5px 'Inter';cursor:pointer}
+.subtabs button{border:1.5px solid #2A2320;background:#FFFDF8;border-radius:8px;padding:6px 12px;font:500 13.5px MX,system-ui,sans-serif;cursor:pointer}
 .subtabs button[aria-current=true]{background:var(--blue);border-color:#1d2e3d;color:#fff}
 .ctxline{font-size:13.5px;padding:3px 0 3px 10px;border-left:2px solid var(--line);white-space:pre-wrap}
 .quote.flagged{border-left:5px solid var(--danger)}
@@ -160,10 +158,10 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
   body{background:#fff!important;background-image:none!important}
   body>*:not(#printSheet){display:none!important}
   #printSheet{display:block!important;text-align:center;color:#19150F}
-  #printSheet h1{font:600 30px 'Playfair Display',Georgia,serif;margin:0 0 6px}
+  #printSheet h1{font:600 30px MX,system-ui,sans-serif;margin:0 0 6px}
   #printSheet .ps-when{font-size:16px;margin:0}
   #printSheet svg{width:120mm;height:120mm;margin:10mm auto 6mm;display:block}
-  #printSheet .ps-say{font:600 20px 'Playfair Display',Georgia,serif;margin:0 0 6px}
+  #printSheet .ps-say{font:600 20px MX,system-ui,sans-serif;margin:0 0 6px}
   #printSheet .ps-code{font:600 22px ui-monospace,Menlo,Consolas,monospace;letter-spacing:3px;margin:0 0 8px}
   #printSheet .ps-url{font-size:10px;color:#605747;word-break:break-all;margin:0}
 }
