@@ -39,6 +39,8 @@ body .m3-foot{border-top:1px solid var(--mx-line);background:#0c0d10;font-size:.
 .m3-foot ul,.m3-foot li{padding:0;list-style:none;margin:0}
 .m3-foot .mx-colophon{color:#a0a4ae;border-top:1px solid var(--mx-line);padding-block:24px;font-size:.86rem;font-variant-numeric:tabular-nums}
 .m3-foot .mx-colophon time{color:white;margin-left:.45em}
+/* Who we are: one quiet line under everything, on its own so it moves nothing. */
+.m3-foot p.mx-firm{width:var(--mx-w);margin:0 auto;padding:0 0 22px;font:450 .76rem/1.5 var(--mx-font);letter-spacing:0;color:#9599a3}
 .m3-foot .mx-top{border:0;background:transparent;font:inherit;padding:8px;color:#ccc}
 :is(.m3-head,.m3-foot) :focus-visible{outline:2px solid #90acff;outline-offset:3px}
 @media(max-width:1100px){:root{--mx-w:90%}.m3-head .m3-nav{gap:22px;font-size:.91rem}.m3-foot .m3-footin{display:grid}.m3-foot .m3-footnav{width:100%}}

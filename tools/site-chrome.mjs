@@ -106,7 +106,8 @@ export function footer({ path, cta = "breeze" }) {
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>`;
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>`;
 }
 
 const HEAD_RE = /<header class="m3-head">[\s\S]*?<\/header>/;

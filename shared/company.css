@@ -235,6 +235,7 @@ a.co-work-item:hover { border-color: var(--co-ink); }
 .co a.ct-email { display: inline-block; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--co-accent); text-decoration: none; overflow-wrap: anywhere; }
 .co a.ct-email:hover { text-decoration: underline; text-underline-offset: 4px; }
 .co a.ct-email--sm { font-size: 19px; line-height: 1.35; }
+.ct-card p.ct-firm { margin-top: 16px; font-size: 14.5px; line-height: 1.55; }
 .ct-list { margin: 20px 0 0; padding: 0; border-top: 1px solid var(--co-line); font-size: 14.5px; }
 .ct-list div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--co-line); }
 .ct-list dt { color: var(--co-ink2); }
