@@ -6,9 +6,6 @@
 <title>Child safety standards — M3XI · CallMe</title>
 <meta name="description" content="M3XI's published child safety standards for CallMe: how we prevent child sexual abuse and exploitation, keep the service 18+, handle reports, and who to contact." />
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <style>
 /* The CallMe paper kit (cm- classes) and the shared header and footer live in
    /shared/site-chrome.css, which loads AFTER this block: a page rule that
@@ -23,11 +20,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;color:var(--ink);font:400 16px/1.66 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.66 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;color:var(--ink);margin:0}
+h1,h2,h3,h4{font-family:var(--mx-font);letter-spacing:-.012em;color:var(--ink);margin:0}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 
 /* The header and footer are shared by every page: /shared/site-chrome.css. */
@@ -62,7 +59,7 @@ section.wrap{padding:48px 24px 64px} /* this page's section is also the .wrap, w
 .policy .backtop{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;color:var(--ink2);text-decoration:none}
 .policy .backtop:hover{color:var(--rose-deep)}
 /* The product tag at the top of each sheet: the kit's kicker. */
-.policy .p-tag{display:flex;align-items:center;gap:8px;margin:0 0 10px;max-width:none;font:700 12px/1.3 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep)}
+.policy .p-tag{display:flex;align-items:center;gap:8px;margin:0 0 10px;max-width:none;font:700 12px/1.3 var(--mx-font);letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep)}
 .policy .p-tag::before{content:"";flex:none;width:16px;height:16px;background:var(--rose);
   -webkit-mask:var(--cm-tulip-img) center/contain no-repeat;mask:var(--cm-tulip-img) center/contain no-repeat}
 

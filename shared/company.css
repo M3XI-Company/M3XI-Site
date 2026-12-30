@@ -23,7 +23,7 @@
   --co-ink2: #4B5563;
   --co-accent: #1D4ED8;
   --co-line: rgba(11, 13, 18, .12);
-  --co-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --co-sans: var(--mx-font);
   --cm-focus: rgba(29, 78, 216, .55);
 
   margin: 0; background: var(--co-paper); color: var(--co-ink);
@@ -276,7 +276,7 @@ body.m3-co {
   --cm-ink: #0B0D12; --cm-stroke: rgba(11, 13, 18, .3); --cm-focus: rgba(29, 78, 216, .55);
   background: #FFFFFF; background-image: none; color: #0B0D12;
 }
-.m3-co h1, .m3-co h2, .m3-co h3, .m3-co h4 { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -.025em; }
+.m3-co h1, .m3-co h2, .m3-co h3, .m3-co h4 { font-family: var(--mx-font); font-weight: 700; letter-spacing: -.025em; }
 .m3-co h1 { font-weight: 800; letter-spacing: -.035em; }
 .m3-co h1 em, .m3-co h2 em { font-style: normal; font-weight: inherit; color: #1D4ED8; }
 .m3-co .lede { color: #4B5563; }
@@ -299,7 +299,7 @@ body.m3-co {
 .co-btn, .m3-co .btn-primary, .m3-co .btn-gold {
   --pin: var(--co-ink, #0B0D12);
   position: relative; min-height: 46px; padding: 0 26px; border-radius: 4px;
-  font: 600 12.5px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  font: 600 12.5px/1 var(--mx-font); letter-spacing: .1em; text-transform: uppercase;
   transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .co-btn::before, .m3-co .btn-primary::before, .m3-co .btn-gold::before {
@@ -460,7 +460,7 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
   --pin: rgba(11, 13, 18, .5);
   position: relative; display: inline-flex; align-items: center; min-height: 46px; margin: 0 8px; padding: 0 26px;
   background: #fff; color: #0B0D12; border: 1.5px solid rgba(11, 13, 18, .35); border-radius: 4px;
-  font: 600 12.5px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  font: 600 12.5px/1 var(--mx-font); letter-spacing: .1em; text-transform: uppercase;
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .m3-co .btn-ghost::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: -8px; right: -8px; pointer-events: none; background: repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) left / 6px 100% no-repeat, repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) right / 6px 100% no-repeat; }
@@ -472,7 +472,7 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
   --pin: var(--co-ink);
   position: relative; display: inline-flex; align-items: center; align-self: flex-start; min-height: 34px; margin: auto 0 0 8px; padding: 0 14px;
   background: #fff; color: var(--co-ink); border: 1.5px solid var(--co-ink); border-radius: 4px;
-  font: 600 11.5px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  font: 600 11.5px/1 var(--mx-font); letter-spacing: .1em; text-transform: uppercase;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 .co-more::before { content: ''; position: absolute; top: 6px; bottom: 6px; left: -8px; right: -8px; pointer-events: none; background: repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) left / 6px 100% no-repeat, repeating-linear-gradient(to bottom, var(--pin) 0 3px, transparent 3px 8px) right / 6px 100% no-repeat; }
@@ -528,7 +528,7 @@ html.cog-on input:not([type="submit"]):not([type="button"]), html.cog-on textare
 .m3-co .toc { gap: 12px 26px; }
 .m3-co .toc a {
   position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: #fff; color: #0B0D12;
-  border: 1.5px solid #0B0D12; border-radius: 4px; font: 600 11.5px/1 'Inter', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  border: 1.5px solid #0B0D12; border-radius: 4px; font: 600 11.5px/1 var(--mx-font); letter-spacing: .1em; text-transform: uppercase;
   transition: background-color .15s ease, color .15s ease;
 }
 .m3-co .toc a::before { content: ''; position: absolute; top: 7px; bottom: 7px; left: -8px; right: -8px; pointer-events: none; background: repeating-linear-gradient(to bottom, #0B0D12 0 3px, transparent 3px 8px) left / 6px 100% no-repeat, repeating-linear-gradient(to bottom, #0B0D12 0 3px, transparent 3px 8px) right / 6px 100% no-repeat; }

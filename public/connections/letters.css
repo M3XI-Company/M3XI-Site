@@ -1,0 +1,4 @@
+/* Our own two letters, for the pages in public/ that don't load shared/shell.css.
+   Instrument is an italic with one weight: use it with font-style:italic and font-weight:400. */
+@font-face{font-family:MX;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(instrument.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}

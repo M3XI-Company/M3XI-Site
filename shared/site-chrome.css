@@ -31,11 +31,10 @@
  * cream), --cm-wax, --cm-kraft, --cm-sage, --cm-shadow, --cm-shadow-lift,
  * --cm-serif, --cm-sans, --cm-hand. Most pieces tilt with --cm-tilt.
  *
- * Fonts: Playfair Display + Inter as every page already loads. For the full
- * look add to the page's Google Fonts link:
- *   family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800
- *   family=Caveat:wght@500;600          (handwriting: .cm-hand, captions)
- * site-chrome.js adds Caveat itself if a page uses it and forgot to load it.
+ * Fonts: only our own two, from shell.css: MX (--cm-serif and --cm-sans) and
+ * Instrument (--cm-hand). Instrument is an italic with one weight, so set it
+ * only with font-style: italic and font-weight: 400. No page asks another
+ * server for letters.
  *
  * Buttons       .cm-btn + .cm-btn--primary (rose card, ink edge, white serif)
  *               | .cm-btn--secondary (cream card, ink edge) | .cm-btn--quiet
@@ -126,9 +125,9 @@
   --cm-focus: rgba(201, 74, 98, .55);
   --cm-shadow: 0 5px 14px rgba(35, 28, 24, .09);
   --cm-shadow-lift: 0 24px 38px -26px rgba(35, 28, 24, .5);
-  --cm-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --cm-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --cm-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', 'Marker Felt', cursive;
+  --cm-serif: var(--mx-font);
+  --cm-sans: var(--mx-font);
+  --cm-hand: Instrument, 'Segoe Print', 'Bradley Hand', 'Marker Felt', cursive;
   /* Torn washi ends: a small zigzag at each end of a strip. */
   --cm-tape-edge: polygon(3px 0, calc(100% - 3px) 0, 100% 16%, calc(100% - 3px) 33%, 100% 50%, calc(100% - 3px) 67%, 100% 84%, calc(100% - 3px) 100%, 3px 100%, 0 84%, 3px 67%, 0 50%, 3px 33%, 0 16%);
   /* The wax seal (a wobbly red disc with the tulip pressed in) and the tulip
@@ -267,7 +266,7 @@
   font: 400 clamp(17px, 1.55vw, 19px)/1.6 var(--cm-sans); color: var(--cm-ink-muted);
 }
 /* Handwriting, for captions and asides ("go on, say hello"). */
-.cm-hand { font-family: var(--cm-hand); font-weight: 600; font-size: 1.6em; line-height: 1.1; letter-spacing: 0; color: var(--cm-ink); }
+.cm-hand { font-family: var(--cm-hand); font-style: italic; font-weight: 400; font-size: 1.36em; line-height: 1.1; letter-spacing: 0; color: var(--cm-ink); }
 
 /* ── Tags: small paper cards with an ink icon (what replaces pill chips) ── */
 
@@ -463,7 +462,7 @@
 .cm-polaroid > figcaption,
 .cm-polaroid-caption {
   display: block; margin: 0; padding: 10px 6px 14px; min-height: 58px; box-sizing: border-box; text-align: center;
-  font: 600 clamp(22px, 2.4vw, 29px)/1.15 var(--cm-hand); color: var(--cm-ink);
+  font: italic 400 clamp(19px, 2.05vw, 25px)/1.15 var(--cm-hand); color: var(--cm-ink);
 }
 
 /* A perforated postage stamp: the cut-out stamp paper, then either the
@@ -515,7 +514,7 @@
   content: 'Screenshot on its way'; position: absolute; inset: 7px; border-radius: 23px;
   display: flex; align-items: flex-end; justify-content: center; padding: 0 12px 22%;
   background: var(--cm-paper);
-  font: 600 clamp(17px, 1.8vw, 21px)/1.2 var(--cm-hand); color: var(--cm-ink-muted); text-align: center;
+  font: italic 400 clamp(15px, 1.55vw, 18px)/1.2 var(--cm-hand); color: var(--cm-ink-muted); text-align: center;
 }
 .cm-shot-caption { max-width: 28ch; margin: 0; text-align: center; font: 400 14.5px/1.45 var(--cm-sans); color: var(--cm-ink-muted); }
 .cm-shot-caption b,

@@ -225,7 +225,7 @@ If the Help page is ever given a policy of its own, know this first:
   frames on `www.google.com` and `www.gstatic.com`); the consent message on
   `fundingchoicesmessages.google.com`; and measurement pings to `csi.gstatic.com`
   and `www.google.<country>`. It also keeps everything the page itself needs
-  (its own files, the inline `<style>` block and Google Fonts). The JSON-LD block
+  (its own files, its own two letters and the inline `<style>` block). The JSON-LD block
   is data, not script, and is not affected. With Google's script stubbed, the
   loader and the page ran under this policy with no violations.
 
@@ -235,7 +235,7 @@ If the Help page is ever given a policy of its own, know this first:
     "headers": [
       {
         "key": "Content-Security-Policy-Report-Only",
-        "value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.google.co.uk https://www.gstatic.com https://csi.gstatic.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        "value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.googlesyndication.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com https://www.google.co.uk https://www.gstatic.com https://csi.gstatic.com; frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
       }
     ]
   }
@@ -257,7 +257,7 @@ If the Help page is ever given a policy of its own, know this first:
 * View source on `https://www.m3xi.com/` and on `/questions/`: both have
   `<meta name="google-adsense-account" content="ca-pub-3432976752504337" />`.
 * On `/questions/`, in the browser console, `window.M3XI_ADS.enabled` is
-  `false`, and the Network tab filtered on `google` shows nothing but fonts.
+  `false`, and the Network tab filtered on `google` shows nothing.
 
 **After the switch-on push:**
 

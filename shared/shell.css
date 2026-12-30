@@ -1,6 +1,6 @@
 @font-face{font-family:MX;src:url(/connections/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Instrument;src:url(/connections/instrument.woff2) format("woff2");font-style:italic;font-display:swap}
-:root{--mx-font:MX,Inter,system-ui,sans-serif;--mx-serif:Instrument,"Playfair Display",Georgia,serif;--mx-line:#ffffff1e;--mx-w:min(86%,1440px);--mx-bar:78px;scroll-padding-top:var(--mx-bar)}
+:root{--mx-font:MX,Inter,system-ui,sans-serif;--mx-serif:Instrument,Georgia,serif;--mx-line:#ffffff1e;--mx-w:min(86%,1440px);--mx-bar:78px;scroll-padding-top:var(--mx-bar)}
 body .m3-head,body .m3-foot{display:block;position:relative;background:#090a0d;color:#f7f8fc;font:450 1rem/1.5 var(--mx-font);letter-spacing:-.02em;border:0;padding:0;margin:0;text-align:left;z-index:4;text-transform:none}
 .m3-head *,.m3-foot *{box-sizing:border-box}
 body .m3-head{position:sticky;inset:0 0 auto;z-index:50;background:rgba(7,8,9,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--mx-line)}

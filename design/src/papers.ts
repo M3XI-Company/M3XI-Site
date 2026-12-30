@@ -284,7 +284,7 @@ export function drawWords(c: Ctx, w: number, h: number, words: string, atY: numb
   if (!text) return;
   const size = Math.round(h * 0.062);
   c.save();
-  c.font = '600 ' + size + 'px "Playfair Display", Georgia, serif';
+  c.font = '600 ' + size + 'px MX, system-ui, sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   const width = Math.min(w * 0.86, c.measureText(text).width + size * 1.4);

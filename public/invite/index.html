@@ -14,9 +14,7 @@
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#EFE7D6" />
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/connections/letters.css">
 <style>
 :root{
   --paper:#F0E8D8; --panel:#FBF6EC; --white:#fff;
@@ -25,7 +23,7 @@
   --callme:#B7566B; --callme2:#9C4357; --wax:#C0392B;
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+body{margin:0;color:var(--ink);font-family:MX,system-ui,sans-serif;
   line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;
   background-color:#EFE7D6;
   background-image:
@@ -35,10 +33,10 @@ body{margin:0;color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe
   background-size:30px 30px, 30px 30px, 100% 100%;
 }
 a{color:inherit}
-.jp{font-family:'Noto Serif JP',serif;color:var(--ink2)}
+.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;color:var(--ink2)}
 header.site{border-bottom:1px solid var(--line);background:rgba(241,234,221,.82)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:600;font-size:19px;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:MX,system-ui,sans-serif;font-weight:650;font-size:19px;letter-spacing:-.04em;text-decoration:none}
 .brand img{width:30px;height:30px;border-radius:8px}
 .brand .jp{font-size:13px}
 main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:48px 20px 64px}
@@ -51,8 +49,8 @@ main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:4
   background:var(--wax);border:2px solid #9E2F1F;display:grid;place-items:center;box-shadow:0 4px 10px rgba(35,28,24,.25)}
 .seal svg{width:28px;height:28px}
 .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--callme);font-weight:600;text-align:center;margin:4px 0 10px}
-h1{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(30px,6vw,42px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.012em}
-h1 i{color:var(--callme);font-weight:500}
+h1{font-family:MX,system-ui,sans-serif;font-weight:550;font-size:clamp(30px,6vw,42px);line-height:1.08;text-align:center;margin:0;letter-spacing:-.05em;text-wrap:balance}
+h1 i{color:var(--callme);font:italic 400 1.13em/1 Instrument,Georgia,serif;letter-spacing:-.02em}
 .rules{margin:16px auto 6px;width:200px}
 .rules span{display:block;height:1.5px;background:#2A2320;opacity:.14;margin:7px auto;border-radius:1px}
 .rules span:nth-child(2){width:74%}
@@ -60,13 +58,13 @@ h1 i{color:var(--callme);font-weight:500}
 
 .code{margin:26px auto 0;text-align:center;border:1.5px dashed #2A2320;border-radius:12px;padding:14px 16px;max-width:320px;background:#FFFEFA}
 .code small{display:block;font-size:12.5px;color:var(--ink2);letter-spacing:.04em}
-.code strong{display:block;font:600 30px 'Inter',system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.2em;margin:2px 0 6px}
-.copy{font:500 13px 'Inter',sans-serif;color:var(--blue);background:none;border:0;cursor:pointer;padding:6px 10px;border-radius:10px}
+.code strong{display:block;font:600 30px MX,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.2em;margin:2px 0 6px}
+.copy{font:500 13px MX,system-ui,sans-serif;color:var(--blue);background:none;border:0;cursor:pointer;padding:6px 10px;border-radius:10px}
 .copy:hover{background:rgba(43,66,87,.07)}
 
 .actions{display:grid;gap:10px;margin:24px 0 0}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;border-radius:10px;
-  border:1.5px solid #2A2320;background:#FFFDF8;color:var(--ink);font:600 16px 'Inter',sans-serif;text-decoration:none;cursor:pointer}
+  border:1.5px solid #2A2320;background:#FFFDF8;color:var(--ink);font:600 16px MX,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#fff}
 .btn.primary{background:var(--callme);border-color:var(--callme2);color:#fff}
 .btn.primary:hover{background:var(--callme2)}
@@ -76,7 +74,7 @@ h1 i{color:var(--callme);font-weight:500}
 .steps{list-style:none;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:14px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15px;color:#46412f}
 .steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;border:1.5px solid #2A2320;
-  display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:600;color:var(--ink);background:#FFFEFA}
+  display:grid;place-items:center;font-family:MX,system-ui,sans-serif;font-weight:600;color:var(--ink);background:#FFFEFA}
 .steps b{color:var(--ink);font-weight:600}
 .fine{font-size:12.5px;color:var(--ink2);text-align:center;margin:24px 0 0}
 .fine a{color:var(--blue)}

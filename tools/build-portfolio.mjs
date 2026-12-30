@@ -59,9 +59,6 @@ function page({ title, description, path, body, scripts = "" }) {
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="https://www.m3xi.com${path}" />
 <meta property="og:image" content="https://www.m3xi.com${A}suit_chin.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/site-chrome.css">
 <link rel="stylesheet" href="/shared/company.css">
 <link rel="stylesheet" href="/shared/book.css">
