@@ -183,7 +183,7 @@ a.hm-chip:hover img { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(96, 144, 255, .
 .co-crumb { padding: 22px 0 0; font-size: 14px; color: var(--co-ink2); }
 .co-crumb a { text-decoration: none; font-weight: 500; }
 .co-crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.co-crumb span { margin: 0 8px; opacity: .6; }
+.co-crumb span { margin: 0 8px; opacity: .75; }
 
 .co-profile { display: grid; gap: 28px; padding: 22px 0 72px; }
 @media (min-width: 820px) { .co-profile { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 30px; } .co-side { position: sticky; top: 90px; } }
@@ -234,7 +234,7 @@ a.co-work-item:hover { border-color: var(--co-ink); }
 .ct-card p { margin-top: 12px; color: var(--co-ink2); font-size: 15.5px; }
 .co a.ct-email { display: inline-block; font-size: clamp(20px, 3vw, 26px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--co-accent); text-decoration: none; overflow-wrap: anywhere; }
 .co a.ct-email:hover { text-decoration: underline; text-underline-offset: 4px; }
-.co a.ct-email--sm { font-size: 19px; }
+.co a.ct-email--sm { font-size: 19px; line-height: 1.35; }
 .ct-list { margin: 20px 0 0; padding: 0; border-top: 1px solid var(--co-line); font-size: 14.5px; }
 .ct-list div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--co-line); }
 .ct-list dt { color: var(--co-ink2); }

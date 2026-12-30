@@ -45,7 +45,7 @@ input:focus,textarea:focus{border-color:var(--callme);box-shadow:0 0 0 3px rgba(
 textarea{min-height:180px;resize:vertical;line-height:1.55}
 .count{font-size:12.5px;color:var(--ink2);text-align:right;margin-top:4px}
 .files{border:1.5px dashed #2A2320;border-radius:12px;padding:14px;background:#FFFEFA}
-.files input{font:14px MX,system-ui,sans-serif;max-width:100%}
+.files input{font:14px MX,system-ui,sans-serif;max-width:100%;min-height:26px}
 .filelist{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px;color:#46412f}
 .filelist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
 .filelist button{background:none;border:0;color:var(--danger);cursor:pointer;font:500 13px MX,system-ui,sans-serif}
@@ -66,11 +66,12 @@ footer.site a{margin:0 8px;color:inherit}
 <link rel="stylesheet" href="/connections/requests.css">
 </head>
 <body>
+<a class="m3-skip" href="#main">Skip to the page</a>
 <header class="site"><div class="nav">
   <a class="brand" href="/"><img src="/M.png" alt="" /> M3XI <span class="jp">三X一</span></a>
 </div></header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <p class="eyebrow">CallMe safety</p>
   <h1>Appeal a <i>decision.</i></h1>
   <p class="lede">If CallMe gave your account a strike, a suspension or a ban and you think it was wrong, tell us what happened. We look at every appeal.</p>
@@ -97,7 +98,7 @@ footer.site a{margin:0 8px;color:inherit}
       <textarea id="statement" maxlength="4000" placeholder="Tell us in your own words. What was said or shown, and what the context was." required></textarea>
       <div class="count"><span id="count">0</span> / 4,000</div>
 
-      <label>Proof <small>— up to 3 files, images or PDF, 5 MB each (optional)</small></label>
+      <label for="files">Proof <small>— up to 3 files, images or PDF, 5 MB each (optional)</small></label>
       <div class="files">
         <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/heic,.heic,application/pdf" multiple />
         <ul class="filelist" id="filelist"></ul>

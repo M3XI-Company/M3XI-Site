@@ -89,7 +89,7 @@ main{padding:34px 0 48px}
 @media (max-width:520px){.ticket{padding:26px 18px 18px}}
 .ticket .cm-kicker{color:var(--neon-ink);margin-bottom:10px}
 .ticket .cm-kicker::before{background:var(--neon)}
-.ticket .stamp{position:absolute;top:18px;right:18px;color:var(--neon-ink);--cm-tilt:6deg}
+.ticket .stamp{position:absolute;top:18px;right:18px;color:var(--neon-ink);--cm-tilt:6deg;opacity:1}
 .ticket h1{font:600 clamp(30px,5.4vw,44px)/1.1 var(--mx-font);margin:0 0 12px;padding-right:76px}
 .ticket h1 em{font-style:italic;color:var(--neon)}
 @media (max-width:420px){.ticket h1{padding-right:0;margin-top:22px}}
@@ -144,6 +144,7 @@ main{padding:34px 0 48px}
 <link rel="stylesheet" href="/shared/inside.css">
 </head>
 <body class="cm-ground mx-inner mx-support">
+<a class="m3-skip" href="#main">Skip to the page</a>
 
 <header class="m3-head">
   <div class="m3-bar">
@@ -160,7 +161,7 @@ main{padding:34px 0 48px}
   <span class="mx-progress" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
 
     <section class="ticket" aria-labelledby="ticket-h">

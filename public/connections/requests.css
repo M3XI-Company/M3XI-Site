@@ -1,5 +1,7 @@
 @font-face{font-family:MX;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Instrument;src:url(instrument.woff2) format("woff2");font-style:italic;font-display:swap}
+body a.m3-skip{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body a.m3-skip:focus{position:fixed;left:8px;top:8px;z-index:100;width:auto;height:auto;clip-path:none;background:#000;color:#fff;padding:12px 16px;border-radius:6px;font:600 15px/1.2 MX,system-ui,sans-serif;text-decoration:none}
 :root{--panel:white;--ink:#17151b;--ink2:#59565c;--line:#35273926;--callme:#ac2350;--callme2:#851839;--gold:#ac2350;--blue:#313d62}
 body{background:#fcf9f9;letter-spacing:-.014em;font-family:MX,Inter,sans-serif}
 header.site,footer.site{background:#070809;color:white;border:none}
