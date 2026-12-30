@@ -16,9 +16,6 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="CallMe. The call ends. The friend stays." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <!--
   m3xi.com/events — a Vite entry (vite.config.js), not a file in public/.
   It replaced public/events/ on 24 Sep 2026 (Phase 5): the list now comes from
@@ -44,12 +41,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;color:var(--ink);font:400 16px/1.65 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.65 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--mx-font);letter-spacing:-.012em;margin:0;text-wrap:balance}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 [hidden]{display:none!important}
 
@@ -82,10 +79,10 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
 .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;margin:0;
   background:linear-gradient(180deg,rgba(35,28,24,0) 40%,rgba(35,28,24,.35));cursor:pointer;width:100%}
 .play span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--edge);
-  background:var(--white);color:var(--ink);font:600 16px 'Playfair Display',Georgia,serif;box-shadow:0 2px 0 var(--edge)}
+  background:var(--white);color:var(--ink);font:600 16px var(--mx-font);box-shadow:0 2px 0 var(--edge)}
 .play .cm-ico{width:16px;height:16px;color:var(--rose-deep)}
 
-.when{font:700 12px/1.4 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
+.when{font:700 12px/1.4 var(--mx-font);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
 .when .cm-rubber{margin-left:8px;vertical-align:1px;--cm-tilt:-4deg}
 .cm-letter.ev h3{font-size:24px;line-height:1.2;margin:8px 0 8px}
 .cm-letter.ev h3 a{text-decoration:none}
@@ -93,7 +90,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
 .cm-letter.ev .where{display:flex;align-items:flex-start;gap:6px;font-size:14.5px;color:var(--ink2);margin:0 0 12px}
 .where .cm-ico{flex:none;width:16px;height:16px;margin-top:3px;color:var(--rose-deep)}
 .cm-letter.ev .body{margin:0 0 12px;font-size:15.5px;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
-.more{background:none;border:0;padding:0;margin:-4px 0 14px;font:600 14px 'Inter',sans-serif;color:var(--rose-deep);cursor:pointer;text-decoration:underline;
+.more{background:none;border:0;padding:0;margin:-4px 0 14px;font:600 14px var(--mx-font);color:var(--rose-deep);cursor:pointer;text-decoration:underline;
   text-underline-offset:3px;align-self:flex-start;min-height:32px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px dashed var(--line2);padding-top:16px;margin-top:auto}
 
@@ -111,6 +108,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
 <link rel="stylesheet" href="/shared/inside.css">
 </head>
 <body class="cm-ground mx-inner mx-support">
+<a class="m3-skip" href="#main">Skip to the page</a>
 
 <header class="m3-head">
   <div class="m3-bar">
@@ -127,7 +125,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
   <span class="mx-progress" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
   <section class="intro"><div class="wrap intro-grid">
     <header class="cm-heading">
       <p class="cm-kicker">CallMe events</p>
@@ -218,7 +216,8 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 
 <script type="module" src="/shared/site-chrome.js"></script>
 <script type="module" src="./events.js"></script>

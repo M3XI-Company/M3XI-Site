@@ -13,7 +13,7 @@
 /* ── the strip under the header: whose booklet, and its three parts ── */
 .bk-nav { border-bottom: 1px solid var(--co-line); background: #fff; }
 .bk-nav-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 12px; padding-bottom: 12px; }
-.bk-nav-name { font: 700 13px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.bk-nav-name { display: inline-flex; align-items: center; min-height: 24px; font: 700 13px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; }
 .bk-tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
 .bk-tabs a {
   position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--co-ink); border-radius: 4px;

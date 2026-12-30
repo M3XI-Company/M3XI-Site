@@ -6,9 +6,6 @@
 <meta name="description" content="The terms governing use of CallMe and the M3XI website, operated by M3XI LTD." />
 <title>Terms &amp; Conditions — M3XI · CallMe</title>
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <style>
 /* The CallMe paper kit (cm- classes) and the shared header and footer live in
    /shared/site-chrome.css, which loads AFTER this block: a page rule that
@@ -23,12 +20,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;color:var(--ink);font:400 16px/1.62 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.62 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;color:var(--ink);margin:0}
+h1,h2,h3,h4{font-family:var(--mx-font);letter-spacing:-.012em;color:var(--ink);margin:0}
 p{margin:0 0 16px}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 
@@ -48,7 +45,7 @@ section{padding:48px 0;position:relative}
   opacity:.93;mix-blend-mode:multiply;transform:rotate(-4deg);pointer-events:none;-webkit-clip-path:var(--cm-tape-edge);clip-path:var(--cm-tape-edge)}
 @media (max-width:640px){.sheet{padding:36px 18px 24px}}
 .legal h2{font-size:22px;font-weight:600;margin:32px 0 10px;padding-top:20px;border-top:1px dashed var(--line2);scroll-margin-top:76px}
-.legal h3{font-size:15.5px;margin:18px 0 6px;font-family:'Inter',sans-serif;font-weight:600}
+.legal h3{font-size:15.5px;margin:18px 0 6px;font-family:var(--mx-font);font-weight:600}
 .legal p,.legal li{color:var(--ink2);font-size:15px}
 .legal b,.legal strong{color:var(--ink)}
 .legal ul{margin:0 0 14px;padding-left:20px}.legal li{margin:5px 0}
@@ -74,6 +71,7 @@ section{padding:48px 0;position:relative}
 <link rel="canonical" href="https://www.m3xi.com/terms/">
 </head>
 <body class="m3-co mx-inner mx-legal">
+<a class="m3-skip" href="#main">Skip to the page</a>
 <header class="m3-head">
   <div class="m3-bar">
     <a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a>
@@ -89,6 +87,7 @@ section{padding:48px 0;position:relative}
   <span class="mx-progress" aria-hidden="true"></span>
 </header>
 
+<main id="main">
 <section class="hero" style="padding:52px 0 18px"><div class="wrap"><div class="legal-head">
   <header class="cm-heading">
     <p class="cm-kicker">Legal</p>
@@ -219,6 +218,7 @@ section{padding:48px 0;position:relative}
   <h2 id="paused">14. Products on hold or closed</h2>
   <p id="spatial-terms">M3XI Spatial has closed and is no longer offered; these Terms continue to apply to any use of it before it closed. Cornelia and AutoUV are on hold. We are not offering them, and they cannot be downloaded, trialled or signed up to. These Terms continue to apply to any use of them before they were paused. If you hold an AutoUV licence, or have a question about a charge, email <a href="mailto:support@m3xi.com?subject=AutoUV">support@m3xi.com</a>.</p>
 </div></div></div></section>
+</main>
 
 <footer class="m3-foot" data-stores="off"><div class="m3-footin">
   <div><a class="m3-brand" href="/" aria-label="M3XI home"><img src="/M.png" width="34" height="34" alt="">M3XI</a><p class="m3-tag">We are connected.</p></div>
@@ -251,6 +251,7 @@ section{padding:48px 0;position:relative}
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 <script type="module" src="/shared/site-chrome.js"></script>
 </body></html>

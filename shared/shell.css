@@ -1,6 +1,6 @@
 @font-face{font-family:MX;src:url(/connections/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Instrument;src:url(/connections/instrument.woff2) format("woff2");font-style:italic;font-display:swap}
-:root{--mx-font:MX,Inter,system-ui,sans-serif;--mx-serif:Instrument,"Playfair Display",Georgia,serif;--mx-line:#ffffff1e;--mx-w:min(86%,1440px);--mx-bar:78px;scroll-padding-top:var(--mx-bar)}
+:root{--mx-font:MX,Inter,system-ui,sans-serif;--mx-serif:Instrument,Georgia,serif;--mx-line:#ffffff1e;--mx-w:min(86%,1440px);--mx-bar:78px;scroll-padding-top:var(--mx-bar)}
 body .m3-head,body .m3-foot{display:block;position:relative;background:#090a0d;color:#f7f8fc;font:450 1rem/1.5 var(--mx-font);letter-spacing:-.02em;border:0;padding:0;margin:0;text-align:left;z-index:4;text-transform:none}
 .m3-head *,.m3-foot *{box-sizing:border-box}
 body .m3-head{position:sticky;inset:0 0 auto;z-index:50;background:rgba(7,8,9,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--mx-line)}
@@ -12,6 +12,10 @@ body :is(.m3-head,.m3-foot) .m3-brand{font:680 1.56rem/1 var(--mx-font);letter-s
 .m3-head .m3-nav{display:flex;gap:clamp(22px,2.8vw,54px);align-items:center;position:absolute;left:50%;transform:translateX(-50%);color:#c9cbd3;font:480 .94rem/1.5 var(--mx-font)}
 .m3-head details.m3-drop,.m3-head .m3-drop summary{margin:0;padding:0;background:none;border:0;box-shadow:none;list-style:none;position:relative;font:inherit;color:inherit}
 .m3-head .m3-drop summary{display:flex;align-items:center;gap:9px}
+.m3-head .m3-nav>a,.m3-head .m3-drop summary{min-height:24px}
+/* "Skip to the page": out of sight until it gets the keyboard. */
+body a.m3-skip{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body a.m3-skip:focus{position:fixed;left:8px;top:8px;z-index:100;width:auto;height:auto;clip-path:none;background:#000;color:#fff;padding:12px 16px;border-radius:6px;font:600 15px/1.2 MX,system-ui,sans-serif;text-decoration:none}
 .m3-head summary::-webkit-details-marker{display:none}
 .m3-head .m3-drop summary::before{display:none}
 .m3-head .m3-drop summary::after{content:"";width:6px;height:6px;transform:translateY(-2px) rotate(45deg);border:solid;border-width:0 1.4px 1.4px 0;transition:transform .23s}
@@ -35,6 +39,8 @@ body .m3-foot{border-top:1px solid var(--mx-line);background:#0c0d10;font-size:.
 .m3-foot ul,.m3-foot li{padding:0;list-style:none;margin:0}
 .m3-foot .mx-colophon{color:#a0a4ae;border-top:1px solid var(--mx-line);padding-block:24px;font-size:.86rem;font-variant-numeric:tabular-nums}
 .m3-foot .mx-colophon time{color:white;margin-left:.45em}
+/* Who we are: one quiet line under everything, on its own so it moves nothing. */
+.m3-foot p.mx-firm{width:var(--mx-w);margin:0 auto;padding:0 0 22px;font:450 .76rem/1.5 var(--mx-font);letter-spacing:0;color:#9599a3}
 .m3-foot .mx-top{border:0;background:transparent;font:inherit;padding:8px;color:#ccc}
 :is(.m3-head,.m3-foot) :focus-visible{outline:2px solid #90acff;outline-offset:3px}
 @media(max-width:1100px){:root{--mx-w:90%}.m3-head .m3-nav{gap:22px;font-size:.91rem}.m3-foot .m3-footin{display:grid}.m3-foot .m3-footnav{width:100%}}

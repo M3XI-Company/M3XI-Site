@@ -6,9 +6,7 @@
 <title>AutoUV is on hold — M3XI</title>
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/connections/letters.css">
 <!-- AutoUV was paused on 13 September 2026. This page replaced the download and
      free-trial page. version.json is deliberately still beside it: copies of
      AutoUV that are already installed read it to check for updates, and removing
@@ -17,13 +15,14 @@
      downloaded. No new trial can start: the licence and checkout backend
      (Supabase project "AutoUV") is paused. -->
 <style>
-  :root{--paper:#F0E8D8;--panel:#FBF6EC;--ink:#19150F;--ink2:#605747;--gold:#B6892F;--line:rgba(25,21,15,.16)}
+  :root{--paper:#F0E8D8;--panel:#FBF6EC;--ink:#19150F;--ink2:#605747;--gold:#80600F;--line:rgba(25,21,15,.16)}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
-    background:var(--paper);color:var(--ink);font:400 16px/1.65 'Inter',system-ui,sans-serif}
+  .firm{margin:22px 0 0;max-width:560px;text-align:center;font-size:12px;line-height:1.5;color:var(--ink2)}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+    background:var(--paper);color:var(--ink);font:400 16px/1.65 MX,system-ui,sans-serif}
   main{max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 34px}
   .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 12px}
-  h1{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 16px}
+  h1{font-family:MX,system-ui,sans-serif;font-weight:550;font-size:34px;line-height:1.15;letter-spacing:-.045em;margin:0 0 16px}
   p{color:var(--ink2);margin:0 0 14px}
   a{color:var(--ink);text-underline-offset:3px}
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -32,10 +31,11 @@
 </style>
 </head>
 <body>
-<main>
+<a class="m3-skip" href="#main">Skip to the page</a>
+<main id="main">
   <p class="eyebrow">M3XI · AutoUV</p>
   <h1>AutoUV is on hold.</h1>
-  <p>We have paused work on AutoUV, our Blender add-on for UV unwrapping, to focus on CallMe and M3XI Spatial. It is not available to download or to start a trial.</p>
+  <p>We have paused work on AutoUV, our Blender add-on for UV unwrapping, to focus on CallMe. It is not available to download or to start a trial.</p>
   <p>If you already have AutoUV and have a question about your licence, or about a charge, email <a href="mailto:support@m3xi.com?subject=AutoUV">support@m3xi.com</a> and we will sort it out.</p>
   <p>How AutoUV handled your data is still set out in our <a href="/privacy/#autouv">privacy policy</a>.</p>
   <div class="row">
@@ -43,5 +43,6 @@
     <a class="btn" href="mailto:support@m3xi.com?subject=AutoUV">Email support</a>
   </div>
 </main>
+<footer class="firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</footer>
 </body>
 </html>

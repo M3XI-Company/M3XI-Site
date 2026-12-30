@@ -17,9 +17,6 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="CallMe. Video calls with new people. Keep in touch with the ones you click with." />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 
 <style>
 /* The CallMe paper kit (cm- classes) and the shared header and footer live in
@@ -35,13 +32,13 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;color:var(--ink);font:400 16px/1.65 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.65 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit}
 /* height:auto matters: without it the height attribute on a narrowed image stretches it */
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--mx-font);letter-spacing:-.012em;margin:0;text-wrap:balance}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 
 /* The header and footer are shared by every page: /shared/site-chrome.css. */
@@ -54,14 +51,14 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;mar
 .hero .cm-shot{--cm-phone-w:250px;position:relative}
 .hero .cm-phone{--cm-tilt:2deg}
 .hero .cm-shot .cm-tape{top:-10px;z-index:3}
-.hero .cm-shot-caption{font:600 23px/1.2 'Caveat','Segoe Print',cursive;color:var(--ink);max-width:24ch}
+.hero .cm-shot-caption{font:italic 400 20px/1.2 var(--mx-serif);color:var(--ink);max-width:24ch}
 @media (max-width:900px){.hero .cm-shot{--cm-phone-w:220px}}
 
 /* jump list: small paper tags */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
 .jump a{display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 11px;text-decoration:none;
   background:var(--white);border:1.5px solid var(--edge);border-radius:9px;
-  font:500 14px/1.2 'Inter',sans-serif;color:var(--ink)}
+  font:500 14px/1.2 var(--mx-font);color:var(--ink)}
 .jump a:hover{background:#fff;color:var(--rose-deep)}
 .jump a .cm-ico{width:16px;height:16px;color:var(--rose-deep)}
 
@@ -96,7 +93,7 @@ section{padding:72px 0;scroll-margin-top:66px}
 .actions li{display:grid;grid-template-columns:250px 1fr;gap:6px 30px;padding:16px 2px;border-bottom:1px dashed var(--line2)}
 .actions li:last-child{border-bottom:0}
 @media (max-width:760px){.actions li{grid-template-columns:1fr}}
-.actions b{display:flex;align-items:flex-start;gap:9px;font:600 clamp(18px,1.8vw,20px)/1.35 'Playfair Display',serif;color:var(--ink)}
+.actions b{display:flex;align-items:flex-start;gap:9px;font:600 clamp(18px,1.8vw,20px)/1.35 var(--mx-font);color:var(--ink)}
 .actions b .cm-ico{flex:none;margin-top:3px;width:19px;height:19px;color:var(--ink2)}
 .actions b.urgent,.actions b.urgent .cm-ico{color:var(--rose-deep)}
 .actions span{color:var(--ink2);max-width:66ch}
@@ -120,7 +117,7 @@ section{padding:72px 0;scroll-margin-top:66px}
 .contact{display:flex;flex-wrap:wrap;gap:22px}
 .contact .cm-card{min-width:260px;padding:18px 22px}
 .contact b{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:8px}
-.contact a{font:600 21px 'Playfair Display',serif;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--rose)}
+.contact a{font:600 21px var(--mx-font);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--rose)}
 .contact a:hover{color:var(--rose-deep)}
 .contact-note{color:var(--ink2);margin:24px 0 0;max-width:640px}
 </style>
@@ -177,7 +174,7 @@ section{padding:72px 0;scroll-margin-top:66px}
       <a class="cm-btn cm-btn--secondary" href="/terms/#callme-terms">Read the CallMe terms</a>
     </div>
     <ul class="jump" aria-label="On this page">
-      <li><a href="#verified"><i class="cm-ico cm-ico--check" aria-hidden="true"></i>18+ and verified</a></li>
+      <li><a href="#verified"><i class="cm-ico cm-ico--check" aria-hidden="true"></i>The 18+ check</a></li>
       <li><a href="#voice"><i class="cm-ico cm-ico--video" aria-hidden="true"></i>Video</a></li>
       <li><a href="#keep"><i class="cm-ico cm-ico--friend" aria-hidden="true"></i>Keeping in touch</a></li>
       <li><a href="#reporting"><i class="cm-ico cm-ico--flag" aria-hidden="true"></i>Reporting and blocking</a></li>
@@ -198,7 +195,7 @@ section{padding:72px 0;scroll-margin-top:66px}
 <section id="verified" class="band"><div class="wrap">
   <header class="cm-heading">
     <p class="cm-kicker">Who is here</p>
-    <h2 class="cm-title">Everyone is <em>18+ and verified.</em></h2>
+    <h2 class="cm-title">Everyone has passed an <em>18+ check.</em></h2>
     <p class="cm-lede">CallMe is for adults aged 18 and over, and the age check is not a box to tick. Nobody can call anyone, sit at a table or join a crew until they have passed it.</p>
   </header>
   <ul class="cards">
@@ -210,7 +207,7 @@ section{padding:72px 0;scroll-margin-top:66px}
     <li class="cm-card">
       <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--lock"></i></span>
       <h3>No way round it</h3>
-      <p>There is no way to skip verification and reach the calling features, and anyone the check can't confirm as an adult, or whose document shows they are under 18, cannot complete it. Nobody under 18 is ever put on a call, however long you wait.</p>
+      <p>There is no way to skip verification and reach the calling features, and anyone the check can't confirm as an adult, or whose document shows they are under 18, cannot complete it. Nobody is put on a call before they have passed it, however long they wait.</p>
     </li>
     <li class="cm-card">
       <span class="ic" aria-hidden="true"><i class="cm-ico cm-ico--shield"></i></span>
@@ -219,7 +216,7 @@ section{padding:72px 0;scroll-margin-top:66px}
     </li>
   </ul>
   <div class="note">
-    <p>Verification proves someone is a real adult. It is not a background check, so never share financial details or your home address.</p>
+    <p>The age check is not a background check, so never share financial details or your home address.</p>
   </div>
 </div></section>
 
@@ -541,7 +538,8 @@ section{padding:72px 0;scroll-margin-top:66px}
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 
 <script type="module" src="/shared/site-chrome.js"></script>
 </body>

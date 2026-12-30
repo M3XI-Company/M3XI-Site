@@ -118,5 +118,15 @@ if (out) out.addEventListener('click', () => { void signOut(); location.hash = '
 // fires hashchange and nothing else. Both are handled by `render`.
 
 window.addEventListener('hashchange', render);
+
+// "Skip to the page" must not change the hash: here the hash is the route.
+document.querySelector('.m3-skip')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const main = document.getElementById('main');
+  if (!main) return;
+  main.tabIndex = -1;
+  main.focus();
+  main.scrollIntoView();
+});
 resume();
 render();

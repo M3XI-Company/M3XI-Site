@@ -4,14 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Advertise on CallMe — M3XI</title>
-<meta name="description" content="Ask to place an advert in CallMe's Inbox. A person on our team reads every request and every advert, and may decline any of them. No tracking, no targeting." />
+<meta name="description" content="Ask to place an advert in CallMe's Inbox. A person on our team reads every request and every advert, and may decline any of them. Adverts in the Inbox aren't aimed at anybody." />
 <link rel="canonical" href="https://www.m3xi.com/advertise/" />
 <!-- Adverts are switched off in CallMe: keep this page out of search until they are on. -->
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
 <!--
   m3xi.com/advertise: a business asks to advertise in CallMe's Inbox (CallMe migration 0221).
   A hand-written page in public/, like /appeal: no build step, no cookies, no analytics.
@@ -31,26 +28,26 @@
   --line:rgba(25,21,15,.14); --callme:#B7566B; --callme2:#9C4357; --danger:#B3402A; --ok:#2E7D4F;
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.62;
+body{margin:0;color:var(--ink);font-family:MX,system-ui,sans-serif;line-height:1.62;
   -webkit-font-smoothing:antialiased;background-color:#EFE7D6;
   background-image:linear-gradient(rgba(43,66,87,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,66,87,.045) 1px,transparent 1px),
     radial-gradient(1200px 700px at 80% -8%,rgba(255,253,247,.9),transparent 60%);
   background-size:30px 30px,30px 30px,100% 100%}
 a{color:var(--blue)}
-.jp{font-family:'Noto Serif JP',serif;color:var(--ink2)}
+.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;color:var(--ink2)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:2}
 header.site{border-bottom:1px solid var(--line);background:rgba(241,234,221,.82)}
 .nav{display:flex;align-items:center;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:600;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-family:MX,system-ui,sans-serif;font-weight:600;font-size:19px;text-decoration:none;color:var(--ink)}
 .brand img{width:30px;height:30px;border-radius:8px}
 .brand .jp{font-size:13px}
 .wrap{max-width:720px;margin:0 auto;padding:44px 22px 64px}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 14px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
-h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5vw,48px);line-height:1.08;font-weight:600;margin:0;letter-spacing:-.012em}
+h1{font-family:MX,system-ui,sans-serif;font-size:clamp(32px,5vw,48px);line-height:1.08;font-weight:600;margin:0;letter-spacing:-.012em}
 h1 i{color:var(--callme);font-weight:500}
-h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 10px;font-weight:600}
+h2{font-family:MX,system-ui,sans-serif;font-size:22px;margin:0 0 10px;font-weight:600}
 .lede{font-size:17px;color:#3c382f;max-width:60ch;margin:16px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--callme);border-radius:22px;padding:clamp(22px,4vw,36px);margin-top:28px;box-shadow:0 30px 60px -50px rgba(43,66,87,.5)}
 .how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:22px;font-size:14.5px;color:#46412f}
@@ -60,7 +57,7 @@ h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 10px;f
 .refused li{margin-bottom:4px}
 label{display:block;font-weight:600;font-size:14.5px;margin:18px 0 6px}
 label small{font-weight:400;color:var(--ink2)}
-input[type=text],input[type=email],input[type=url],input[type=date],textarea{width:100%;font:16px 'Inter',sans-serif;color:var(--ink);background:#FFFEFA;
+input[type=text],input[type=email],input[type=url],input[type=date],textarea{width:100%;font:16px MX,system-ui,sans-serif;color:var(--ink);background:#FFFEFA;
   border:1.5px solid #2A2320;border-radius:10px;padding:12px 14px;outline:none}
 input:focus,textarea:focus{border-color:var(--callme);box-shadow:0 0 0 3px rgba(183,86,107,.18)}
 textarea{min-height:150px;resize:vertical;line-height:1.55}
@@ -71,7 +68,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#46412f;margin-top:20px}
 .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--callme);flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--callme2);
-  background:var(--callme);color:#fff;font:600 16px 'Inter',sans-serif;cursor:pointer;margin-top:22px;width:100%}
+  background:var(--callme);color:#fff;font:600 16px MX,system-ui,sans-serif;cursor:pointer;margin-top:22px;width:100%}
 .btn:hover{background:var(--callme2)}
 .btn[disabled]{opacity:.6;cursor:default}
 .msg{border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px}
@@ -111,7 +108,7 @@ footer.site a{margin:0 8px;color:inherit}
       <li>It is always labelled <b>Advert</b>, with your organisation's name, and it never looks like a message from a person.</li>
       <li>It shows in the Inbox of members aged 18 and over. Members with CallMe Premium see no adverts.</li>
       <li>No targeting. We do not choose who sees an advert from anything about them or anything they do in CallMe. Everyone who can see adverts is shown the same ones.</li>
-      <li>No tracking. CallMe has no advertising tools from other companies. Your picture is shown from our own servers, so your site does not learn who saw your advert.</li>
+      <li>Your advert isn't aimed at anybody: everyone who isn't on Premium can see the same ones. Your picture is shown from our own servers, so your site does not learn who saw it.</li>
       <li>We count only how many times each advert was shown and tapped each day, and we can share those totals with you. Nothing about who saw it.</li>
       <li>A tap opens your website in the member's browser, after CallMe shows them where it goes.</li>
       <li>Members can hide any advert, or report it to us.</li>
@@ -182,7 +179,7 @@ footer.site a{margin:0 8px;color:inherit}
   </section>
 </main>
 
-<footer class="site">M3XI <span class="jp">三X一</span> · <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></footer>
+<footer class="site">M3XI <span class="jp">三X一</span> · <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><p class="firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 
 <script>
 (function () {

@@ -18,9 +18,6 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="CallMe. The call ends. The friend stays." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <!--
   m3xi.com/e/?id=<event id>[&c=<check-in code>] — one event, and the page the
   venue's QR opens. A Vite entry (vite.config.js), not a file in public/.
@@ -51,12 +48,12 @@
 }
 *{box-sizing:border-box}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-body{margin:0;color:var(--ink);font:400 16px/1.65 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.65 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--mx-font);letter-spacing:-.012em;margin:0;text-wrap:balance}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 [hidden]{display:none!important}
 
@@ -74,14 +71,14 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
 .hook img,.hook video{width:100%;height:100%;object-fit:cover}
 .hook video{background:#15120d}
 
-.when{font:700 12px/1.4 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
+.when{font:700 12px/1.4 var(--mx-font);letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
 .when .cm-rubber{margin-left:8px;vertical-align:1px;--cm-tilt:-4deg}
 .when .cm-rubber.off{color:#8F2E22}
-.event h1{font:600 clamp(30px,4.6vw,44px)/1.1 'Playfair Display',Georgia,serif;margin:10px 0 10px}
+.event h1{font:600 clamp(30px,4.6vw,44px)/1.1 var(--mx-font);margin:10px 0 10px}
 .cm-letter.event .where{display:flex;align-items:flex-start;gap:6px;font-size:15px;color:var(--ink2);margin:0 0 14px}
 .where .cm-ico{flex:none;width:16px;height:16px;margin-top:4px;color:var(--rose-deep)}
 .cm-letter.event .body{margin:0 0 12px;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
-.more{background:none;border:0;padding:0;margin:-4px 0 14px;font:600 14px 'Inter',sans-serif;color:var(--rose-deep);cursor:pointer;text-decoration:underline;
+.more{background:none;border:0;padding:0;margin:-4px 0 14px;font:600 14px var(--mx-font);color:var(--rose-deep);cursor:pointer;text-decoration:underline;
   text-underline-offset:3px;min-height:32px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;border-top:1px dashed var(--line2);padding-top:16px;margin-top:8px}
 
@@ -89,16 +86,16 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
    the thing to do at the venue, with sage tape instead of tulip. */
 .cm-letter.checkin{--cm-tape-img:url("/img/callme/paper/washi-sage.jpg");background-color:#FFF9F6;border-color:var(--rose-deep);--cm-tilt:-.4deg}
 .cm-letter .cm-kicker{margin:0 0 8px;font-size:12px;line-height:1.3;color:var(--cm-rose-ink)}
-.checkin h2{font:600 clamp(25px,3.4vw,32px)/1.2 'Playfair Display',Georgia,serif;margin:0 0 8px}
+.checkin h2{font:600 clamp(25px,3.4vw,32px)/1.2 var(--mx-font);margin:0 0 8px}
 .cm-letter.checkin p{color:var(--ink2)}
 .checkin .go{margin:10px 0 6px;min-height:58px;font-size:19px}
 .stores{border-top:1px dashed var(--line2);margin-top:18px;padding-top:16px}
 .stores .cm-stores{margin:4px 0 10px}
 .cm-letter .small{font-size:14px;color:var(--ink3);margin:10px 0 0}
-.cm-letter .stamp{display:inline-flex;align-items:center;gap:8px;font:600 15px 'Playfair Display',Georgia,serif;color:var(--rose-deep);
+.cm-letter .stamp{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--mx-font);color:var(--rose-deep);
   border:1.5px dashed var(--rose-deep);border-radius:9px;padding:10px 14px;background:var(--white);margin:4px 0 10px;transform:rotate(-1deg)}
 
-.missing h1{font:600 clamp(28px,4vw,38px)/1.15 'Playfair Display',Georgia,serif;margin:0 0 10px}
+.missing h1{font:600 clamp(28px,4vw,38px)/1.15 var(--mx-font);margin:0 0 10px}
 
 /* Get the app, under the event: hidden while the check-in letter shows its own. */
 .getapp{margin:56px 0 0}
@@ -108,6 +105,7 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
 <link rel="stylesheet" href="/shared/inside.css">
 </head>
 <body class="cm-ground mx-inner mx-support">
+<a class="m3-skip" href="#main">Skip to the page</a>
 
 <header class="m3-head">
   <div class="m3-bar">
@@ -124,7 +122,7 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
   <span class="mx-progress" aria-hidden="true"></span>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
     <a class="back" href="/events/"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All events</a>
 
@@ -215,7 +213,8 @@ main .cm-letter{margin:34px 0 0;padding:44px 28px 24px}
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 
 <script type="module" src="/shared/site-chrome.js"></script>
 <script type="module" src="./e.js"></script>

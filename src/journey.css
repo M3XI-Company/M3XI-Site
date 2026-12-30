@@ -22,7 +22,7 @@ body.mx-home{
 .mx-actions,.mx-btn,.tools,.mx-select,.mx-app,.mx-social,.mx-section-head,.mx-section-head nav,.mx-close,.mx-tabs{display:flex;align-items:center}
 .mx-actions{gap:14px;flex-wrap:wrap}
 .mx-home .mx-journey .mx-btn,.mx-journey .co-band .co-btn,.mx-careers .mx-journey .apply .btn{justify-content:center;display:inline-flex;align-items:center;padding:0 24px;min-height:52px;border-radius:40px;font:540 1rem/1.3 var(--mx-font);letter-spacing:-.024em;text-transform:none;gap:10px;white-space:nowrap;background:#17181c;border:1px solid #ffffff21;color:#fff;box-shadow:none;text-decoration:none;transition:transform .28s,box-shadow .2s,background-color .2s}
-.mx-home .mx-journey .mx-primary,.mx-journey .co-band .co-btn:first-child,.mx-careers .mx-journey .apply .btn-gold{background:linear-gradient(138deg,#6a8efa,#315dee 68%);box-shadow:inset 0 1px 2px #ffffff6e,0 3px 24px #315ffd24;border:0;color:#fff}
+.mx-home .mx-journey .mx-primary,.mx-journey .co-band .co-btn:first-child,.mx-careers .mx-journey .apply .btn-gold{background:linear-gradient(138deg,#406af1,#315dee 68%);box-shadow:inset 0 1px 2px #ffffff6e,0 3px 24px #315ffd24;border:0;color:#fff}
 .mx-home .mx-journey :is(.mx-btn,.co-band .co-btn,.apply .btn):hover{transform:translateY(-2px);box-shadow:0 4px 28px #3c66ff45}
 .mx-stage{display:grid;justify-items:center;align-self:center;margin-left:6%}
 .mx-original{width:100%;aspect-ratio:1.22;position:relative;touch-action:pan-y;cursor:grab}
@@ -54,7 +54,7 @@ body:not(.mx-running) [data-sculpt]{background:var(--still) center /contain no-r
 .mx-journey .mx-app{font:570 clamp(1.45rem,2.15vw,2rem)/1 var(--mx-font);gap:14px;margin-bottom:32px;letter-spacing:-.04em}
 .mx-app img{width:clamp(40px,3.8vw,60px);height:auto;border-radius:24%}
 .mx-home .mx-journey .mx-callme .mx-title em{background-image:linear-gradient(110deg,#ffc2d0,#ff507d)}
-.mx-home .mx-journey .mx-callme .mx-primary{background:linear-gradient(138deg,#ff6e92,#bd204f)}
+.mx-home .mx-journey .mx-callme .mx-primary{background:linear-gradient(138deg,#d23964,#bd204f)}
 .mx-machine{display:grid;justify-items:center;align-items:center}
 .mx-device{position:relative;width:min(100%,635px);aspect-ratio:1}
 .mx-callme .mx-device:before{filter:hue-rotate(116deg)}
@@ -110,7 +110,7 @@ body:not(.mx-running) [data-sculpt]{background:var(--still) center /contain no-r
 @media(max-width:860px){.mx-careers .roles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:360px){.mx-careers .mx-journey .role .apply .btn{white-space:normal;text-align:center;padding:9px 12px}}
 .mx-home .mx-journey .honest,.mx-home .mx-journey .role{max-width:none;background:linear-gradient(140deg,#161922,#0e1015);border:1px solid var(--mx-line);border-radius:24px;padding:clamp(24px,3vw,48px);color:#bac0ce;box-shadow:none}
-.mx-careers .mx-journey :is(.role,.honest) h3{font:530 clamp(1.6rem,2.4vw,2.7rem)/1.17 var(--mx-font);letter-spacing:-.043em;color:white;margin:8px 0 18px}
+.mx-careers .mx-journey .role h3,.mx-careers .mx-journey .honest h2{font:530 clamp(1.6rem,2.4vw,2.7rem)/1.17 var(--mx-font);letter-spacing:-.043em;color:white;margin:8px 0 18px}
 .mx-home .mx-journey :is(.role,.honest) :is(p,ul,li){font:400 1.036rem/1.65 var(--mx-font);color:#c2c6d1;margin-block:10px}
 .mx-home .mx-journey .honest ul{columns:2;column-gap:60px}
 .mx-home .mx-journey .honest li{break-inside:avoid;margin:0 0 14px}

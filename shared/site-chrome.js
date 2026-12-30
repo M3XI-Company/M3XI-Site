@@ -146,18 +146,6 @@ var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.m3xi.callme';
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) shotBroken(img);
     else img.addEventListener('error', function () { shotBroken(img); }, { once: true });
   });
-
-  /* ── Handwriting font ──────────────────────────────────────────────────── */
-
-  // Captions are written in Caveat. A page should load it in its <head>; this
-  // is the safety net for one that uses the handwriting and forgot.
-  if (document.querySelector('.cm-hand, .cm-polaroid')
-      && !document.querySelector('link[href*="family=Caveat"]')) {
-    var font = document.createElement('link');
-    font.rel = 'stylesheet';
-    font.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap';
-    document.head.appendChild(font);
-  }
 })();
 
 const panel = document.querySelector('.m3-nav');

@@ -11,9 +11,6 @@
      itself needs a phone to open, so there is nothing private here.
      /p/ keeps its noindex — that one really is a one-time code. -->
 <link rel="icon" type="image/png" href="/M.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,700;1,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
 <style>
 /* The studio's own classes below are drawn in the CallMe paper kit's terms
    (cream stock, a 1.5-2px ink edge, radius 9-12, serif labels, washi tape and
@@ -32,18 +29,18 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;color:var(--ink);font:400 16px/1.65 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+body{margin:0;color:var(--ink);font:400 16px/1.65 var(--mx-font);
   -webkit-font-smoothing:antialiased;background-color:var(--paper)}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--mx-font);letter-spacing:-.012em;margin:0;text-wrap:balance}
 h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 /* The kit's kicker: small caps in rose, a tulip in front. */
-.eyebrow{font:700 12px/1.3 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.eyebrow{font:700 12px/1.3 var(--mx-font);letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .eyebrow::before{content:"";flex:none;width:16px;height:16px;background:var(--rose);
   -webkit-mask:var(--cm-tulip-img) center/contain no-repeat;mask:var(--cm-tulip-img) center/contain no-repeat}
-.jp{font-family:'Noto Serif JP',serif;font-weight:500;font-size:.8em;color:var(--gold);letter-spacing:.05em}
+.jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:500;font-size:.8em;color:var(--gold);letter-spacing:.05em}
 :focus-visible{outline:3px solid rgba(201,74,98,.55);outline-offset:3px;border-radius:4px}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Every display rule below is a class, and a class beats the browser's own
@@ -55,7 +52,7 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 
 /* studio tabs */
 .tabsbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 0}
-.tabsbar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:600 15.5px/1.2 'Playfair Display',Georgia,serif;padding:8px 14px;border-radius:9px;
+.tabsbar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:600 15.5px/1.2 var(--mx-font);padding:8px 14px;border-radius:9px;
   border:2px solid var(--edge);background:var(--white);color:var(--ink);box-shadow:0 2px 0 var(--edge)}
 .tabsbar a:hover{background:#fff}
 .tabsbar a[aria-current="page"]{background:var(--rose-deep);color:#fff}
@@ -104,7 +101,7 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .howcard:nth-child(2) .tape{background-image:url("/img/callme/paper/washi-sage.jpg")}
 .howcard:nth-child(3) .tape{background-image:url("/img/callme/paper/washi-gingham.jpg")}
 .hownum{position:absolute;top:14px;right:18px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;
-  font:italic 700 40px/1 'Playfair Display',Georgia,serif;color:var(--rose-deep);transform:rotate(-4deg)}
+  font:700 40px/1 var(--mx-font);color:var(--rose-deep);transform:rotate(-4deg)}
 .howart{display:block;width:64px;height:64px;margin:0 0 10px}
 .howcard h3{font-size:20px;line-height:1.25;margin:0 0 6px;padding-right:48px}
 .howcard p{margin:0;color:var(--ink2);font-size:15px}
@@ -137,7 +134,7 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 /* Buttons are paper cards, the kit's .cm-btn: an ink edge with a 2px ink
    shadow under it, a serif label, rose for the one thing to do. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:600 15.5px/1.2 'Playfair Display',Georgia,serif;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:600 15.5px/1.2 var(--mx-font);
   padding:9px 15px;border-radius:9px;border:2px solid var(--edge);background:var(--white);color:var(--ink);cursor:pointer;min-height:44px;
   box-shadow:0 2px 0 var(--edge);transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
 .btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 3px 0 var(--edge)}
@@ -153,9 +150,9 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .pairbox{display:grid;gap:14px;justify-items:start}
 .qrpaper{background:var(--white);border:1.5px solid var(--ink);border-radius:8px;padding:12px;width:min(230px,62vw)}
 .qrpaper svg{width:100%;height:auto;display:block}
-.bigcode{font:600 clamp(26px,5vw,38px)/1.1 'Playfair Display',Georgia,serif;letter-spacing:.1em}
+.bigcode{font:600 clamp(26px,5vw,38px)/1.1 var(--mx-font);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 .matchbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:420px}
-.matchno{font:600 40px/1.1 'Playfair Display',Georgia,serif;color:var(--rose);letter-spacing:.06em;margin:4px 0}
+.matchno{font:600 40px/1.1 var(--mx-font);color:var(--rose);letter-spacing:.06em;margin:4px 0}
 .fuse{position:relative;width:min(340px,86vw);height:16px;background:#2A2320;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
 .fuse .paper{display:block;height:100%;background:var(--white);
   box-shadow:3px 0 0 0 #E0761F,6px 0 7px 1px rgba(224,118,31,.75);transition:width .25s linear}
@@ -195,7 +192,7 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
    city. CreatorCard.tsx is the original; this mirrors it so a creator is not
    surprised by where their title ends up. */
 .cardtwin .bandwords{min-width:0;width:100%}
-.cardtwin .bname{font:600 16px 'Playfair Display',Georgia,serif;font-size:5.6cqw;color:var(--ink);
+.cardtwin .bname{font:600 16px Georgia,"Times New Roman",serif;font-size:5.6cqw;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cardtwin .bandline{display:flex;align-items:baseline;justify-content:space-between;gap:3cqw;min-width:0}
 .cardtwin .btitle{font-size:9px;font-size:2.6cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);
@@ -214,7 +211,7 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .previewrow{display:flex;gap:16px;align-items:flex-start;margin-top:12px}
 .previewrow .thumbwords{font-size:13px;color:var(--ink2);max-width:240px}
 .clip{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;background:var(--white);
-  border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;transform:rotate(-3deg);font:600 13px 'Inter'}
+  border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;transform:rotate(-3deg);font:600 13px var(--mx-font)}
 .clipmark{width:12px;height:20px;border:2px solid var(--ink);border-radius:8px;border-bottom-color:transparent}
 
 /* the editor */
@@ -230,15 +227,15 @@ h1 em,h2 em{font-style:italic;font-weight:inherit;color:var(--rose-deep)}
 .block h4{font-size:16px;margin-bottom:4px}
 .field{margin:12px 0}
 .field > label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
-input[type=text],input[type=number],input[type=file]{font:15px 'Inter';color:var(--ink);background:#FFFEFA;
+input[type=text],input[type=number],input[type=file]{font:15px var(--mx-font);color:var(--ink);background:#FFFEFA;
   border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;width:100%;max-width:420px;min-height:44px}
 input[type=range]{width:min(320px,100%);min-height:44px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{font:600 15px 'Playfair Display',Georgia,serif;padding:8px 14px;border-radius:9px;border:2px solid var(--edge);background:var(--white);
+.tab{font:600 15px var(--mx-font);padding:8px 14px;border-radius:9px;border:2px solid var(--edge);background:var(--white);
   color:var(--ink);cursor:pointer;min-height:44px;box-shadow:0 2px 0 var(--edge)}
 .tab.on{background:var(--ink);color:var(--white)}
 .twoup{display:flex;gap:8px;flex-wrap:wrap}
-.choice{font:600 15px 'Playfair Display',Georgia,serif;padding:8px 14px;border-radius:9px;border:2px solid var(--edge);background:var(--white);
+.choice{font:600 15px var(--mx-font);padding:8px 14px;border-radius:9px;border:2px solid var(--edge);background:var(--white);
   color:var(--ink);cursor:pointer;min-height:44px;box-shadow:0 2px 0 var(--edge)}
 .choice.on{background:var(--rose-deep);color:#fff}
 /* The gate on every upload, so it gets a real target: 24px is the WCAG 2.2
@@ -283,6 +280,7 @@ input[disabled],select[disabled],textarea[disabled]{opacity:.55;cursor:default}
 <link rel="canonical" href="https://www.m3xi.com/design/">
 </head>
 <body class="cm-ground mx-inner mx-support">
+<a class="m3-skip" href="#main">Skip to the page</a>
 
 <header class="m3-head">
   <div class="m3-bar">
@@ -299,7 +297,7 @@ input[disabled],select[disabled],textarea[disabled]{opacity:.55;cursor:default}
   <span class="mx-progress" aria-hidden="true"></span>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <nav class="tabsbar" id="tabs" aria-label="Creator studio" hidden>
     <a href="#/" data-route="home">The studio</a>
     <a href="#/cards" data-route="cards">Design a card</a>
@@ -360,7 +358,8 @@ input[disabled],select[disabled],textarea[disabled]{opacity:.55;cursor:default}
   <span>&copy; <span id="year">2026</span> M3XI LTD</span>
   <button class="mx-top" type="button">Back to top</button>
   <span>London, UK <time></time></span>
-</div></footer>
+</div>
+<p class="mx-firm">M3XI LTD, registered in England and Wales, no. 17425819, 128 City Road, London EC1V 2NX</p></footer>
 
 <script type="module" src="/shared/site-chrome.js"></script>
 <script type="module" src="./src/main.ts"></script>
