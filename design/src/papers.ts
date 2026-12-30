@@ -282,10 +282,17 @@ export function paintPaper(c: Ctx, w: number, h: number, key: PaperKey, seed: nu
 export function drawWords(c: Ctx, w: number, h: number, words: string, atY: number): void {
   const text = words.trim();
   if (!text) return;
-  const size = Math.round(h * 0.062);
+  let size = Math.round(h * 0.062);
   c.save();
   // A serif, as on the cards in the app. Georgia is on the computer already, so nothing is fetched.
-  c.font = '600 ' + size + 'px Georgia, "Times New Roman", serif';
+  const font = () => '600 ' + size + 'px Georgia, "Times New Roman", serif';
+  c.font = font();
+  // The field takes 40 letters: long words are set smaller instead of running off their strip.
+  const wide = c.measureText(text).width + size * 1.4;
+  if (wide > w * 0.86) {
+    size = Math.floor((size * w * 0.86) / wide);
+    c.font = font();
+  }
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   const width = Math.min(w * 0.86, c.measureText(text).width + size * 1.4);
