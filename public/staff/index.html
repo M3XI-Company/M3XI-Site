@@ -717,6 +717,63 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     return ms;
   }
 
+  /* What holds the reported person now, and what each of the two answers does to it (CallMe 0276, context.pause:
+     until, kind, by_this, until_after, age_check, age_check_after, checked, quiet). The server works it out with the
+     same function that lifts it, so the page only words it. null before 0276, and when nobody is named: the card then
+     says what it said before. */
+  function pauseWords(p) {
+    if (!p) return null;
+    var quiet = checkedWords(p.checked)
+      + (p.quiet ? ' Keep in touch, their social links and calls from a chat are quietly stopped for them.' : '');
+    if (p.kind === 'banned') {
+      return { pill: 'account banned', now: 'Their account is banned' + (p.until ? ' ' + pausedUntil(p.until) : '') + '.' + quiet,
+        no: 'the ban stays. It is lifted in People.', yes: 'the ban stays as it is.' };
+    }
+    var now = pausedUntil(p.until, p.age_check), then = pausedUntil(p.until_after, p.age_check_after);
+    var word = p.kind === 'suspended' ? 'suspended' : 'paused';
+    if (!now) {
+      return { pill: '', now: 'This report has not paused them.' + quiet,
+        no: p.quiet ? 'the quiet stop ends, if nothing else is behind it.' : 'nothing changes on their account.',
+        yes: (p.quiet ? 'the quiet stop stays.' : 'nothing changes on their account by itself.') + ' To pause or ban them, sanction them in People.' };
+    }
+    var same = p.until_after === p.until && !!p.age_check_after === !!p.age_check;
+    var out = p.checked && stayOut(p.checked, p.age_check_after);
+    return {
+      pill: 'account ' + word + (p.until ? ' until ' + clockText(p.until) : ' until a new age check'),
+      now: 'Their account is ' + word + ' ' + now + (p.by_this ? ', because of this report.' : '. This report did not do that.') + quiet,
+      no: (out && !p.until_after ? (p.until ? 'this pause ends, but ' : '') + out
+          : !then ? 'they can use CallMe again at once.' : same ? 'nothing changes for them: something else holds them.' : 'they stay paused ' + then + ', because of something else.')
+        + (p.quiet ? ' The quiet stop ends too, if nothing else is behind it.' : ''),
+      yes: 'the ' + (word === 'paused' ? 'pause' : 'suspension') + (p.age_check ? ' stays until then.' : ' stays, and ends by itself then.')
+        + ' To keep them out for longer, sanction them in People.',
+    };
+  }
+  /* 'until Wed 14:05 (in 11 h), and after that until they pass a new age check'; '' when nothing holds them. */
+  function pausedUntil(ts, asks) {
+    var t = ts ? 'until ' + clockText(ts) + ' (in ' + spanText(new Date(ts).getTime() - Date.now()) + ')' : '';
+    return t + (asks ? (t ? ', and after that ' : '') + 'until they pass a new age check' : '');
+  }
+  /* What their age checks say while no passed one has answered it (0276, checked). "Nothing wrong" is an answer to the
+     report, never to a check that read somebody as a child. */
+  function checkedWords(c) {
+    if (!c) return '';
+    if (c.says === 'id_child') return ' Their own ID says they are under 18.';
+    if (c.says === 'child') return ' A new age check (' + agoText(c.at) + ') read them as a child.';
+    return ' They took a new age check (' + agoText(c.at) + ') and did not pass it. That alone says little: it only passes people who look about 35 or older.';
+  }
+  /* The end of "this pause ends, but …"; '' when no check keeps them out. */
+  function stayOut(c, asks) {
+    return c.says === 'id_child' ? 'they stay out until an ID shows they are 18: their own ID says they are not.'
+      : c.says === 'child' && asks ? 'they stay out until they pass a new age check, because the last one read them as a child.' : '';
+  }
+  /* What is true after "Nothing wrong", from the answer itself (0276). */
+  function pauseAfter(res) {
+    if (!res || res.lifted == null) return '';
+    var still = pausedUntil(res.paused_until, res.age_check), out = res.checked && !res.paused_until && stayOut(res.checked, res.age_check);
+    return (res.lifted ? ' What it did to their account is undone.' : '')
+      + (out ? ' T' + out.slice(1) : still ? ' They stay paused ' + still + ', because of something else.' : '');
+  }
+
   /* ── Cards from our own checks (CallMe 0262) ── */
   /* What one of our own checks left for a person, with no report behind it.
      staff_cards_list answers in staff_reports_list's columns, so the cards
@@ -866,7 +923,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       el('ol', {}, [
         el('li', { text: 'Look at what was reported: the words, the pictures and what the reporter wrote. Their history helps.' }),
         el('li', { text: 'If it breaks the rules, act: take a poster down from its card, remove a design under Designs, or sanction the person in People. Then press “Breaks the rules — record what I did” and say what you did. The report keeps counting toward the automatic ladder.' }),
-        el('li', { text: 'If nothing is wrong, press “Nothing wrong — dismiss”. A dismissed report stops counting toward the ladder. Closing a report never changes an account by itself.' }),
+        el('li', { text: 'If nothing is wrong, press “Nothing wrong — dismiss”. It stops counting toward the ladder, and what it did to the person ends at once: their pause, and the question for a new age check, unless a check since then has read them as a child. A pause that something else asked for stays. Each card says beforehand what its two answers do.' }),
         el('li', { text: 'A card from our own checks has no report behind it. It says what the check saw and what each of its two answers does. Somebody may be waiting for the answer.' }),
       ]),
       el('div', { class: 'muted', text: 'The 24-hour rule: a person decides every report within 24 hours of it being made (Terms 13.4, Apple guideline 1.2). Each open card shows the time left. Severe ones come first.' }),
@@ -1017,6 +1074,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       var open = r.status === 'open';
       var card = r.source === 'card' ? cardAnswers(cx) : null;   // its two buttons; nobody reported it
       var held = kindHeld(r.kind);
+      var pause = card ? null : pauseWords(cx.pause);
       var box = el('div', { class: 'card rcard' + (open && r.severe ? ' urgent' : ''), 'data-ref': r.id });
 
       // ── The headline, and where it stands.
@@ -1026,7 +1084,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         r.severe ? el('span', { class: 'pill sev', text: 'Severe' }) : null,
         el('span', { class: 'pill' + (open ? '' : ' shadow'), text: open ? 'Open' : 'Resolved · ' + (STATUS_LABEL[r.status] || r.status) }),
         deadline,
-        cx.reported_paused ? el('span', { class: 'pill ser', text: 'account paused' }) : null,
+        cx.reported_paused || (pause && pause.pill) ? el('span', { class: 'pill ser', text: (pause && pause.pill) || 'account paused' }) : null,
         r.source === 'poster' && cx.poster_hidden ? el('span', { class: 'pill ser', text: 'poster hidden: ' + cx.poster_hidden }) : null,
         r.source === 'design' && cx.paused_by ? el('span', { class: 'pill ser', text: 'design paused: ' + cx.paused_by }) : null,
         r.source === 'note' && cx.flags_on_note >= 3 ? el('span', { class: 'pill ser', text: 'note hidden' }) : null,
@@ -1088,8 +1146,13 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
       if (open && card) [[card.no, cx.dismiss_means], [card.yes, cx.actioned_means]].forEach(function (a) {
         if (a[1]) dec.appendChild(el('div', { class: 'muted', style: 'margin-top:4px', text: '“' + a[0] + '”: ' + a[1] }));
       });
-      // An automatic decision that already did something stays visible: closing the report does not undo it.
-      var applied = (cx.decisions || []).filter(function (d) { return d.action !== 'none' && !d.reviewed; });
+      // What it did to them, and what each answer does to that.
+      if (pause && (open || pause.pill)) dec.appendChild(el('div', { style: 'margin-top:6px', text: pause.now }));
+      if (pause && open) [['Nothing wrong', pause.no], ['Breaks the rules', pause.yes]].forEach(function (a) {
+        dec.appendChild(el('div', { class: 'muted', style: 'margin-top:4px', text: '“' + a[0] + '”: ' + a[1] }));
+      });
+      // Before 0276 closing a report undid nothing: an automatic decision that already did something is said out loud.
+      var applied = pause ? [] : (cx.decisions || []).filter(function (d) { return d.action !== 'none' && !d.reviewed; });
       if (applied.length) {
         dec.appendChild(el('div', { class: 'warnline', style: 'font-size:13px;margin-top:4px', text: 'An automatic safety decision has already put something on their account ('
           + applied.map(function (d) { return d.action; }).join(', ') + '). Closing this report does not lift it. See Details for the record.' }));
@@ -1127,7 +1190,10 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
           ? (action === 'dismiss' ? card.no + '?\n\n' + (cx.dismiss_means || '') : action === 'actioned' ? card.yes + '?\n\n' + (cx.actioned_means || '') : 'Reopen this card?')
           : action === 'dismiss'
           ? 'Dismiss this report: nothing wrong?' + (r.id.indexOf('report:') === 0 ? ' It stops counting toward the automatic ladder.' : '')
-          : action === 'actioned' ? 'Record that this report broke the rules, with your note saying what you did?' : 'Reopen this report?';
+            + (pause && pause.pill ? '\n\n' + pause.now + '\n“Nothing wrong”: ' + pause.no : '')
+          : action === 'actioned' ? 'Record that this report broke the rules, with your note saying what you did?'
+            + (pause && pause.pill ? '\n\n' + pause.now + '\n“Breaks the rules”: ' + pause.yes : '')
+          : 'Reopen this report?' + (pause && r.status === 'dismissed' ? ' If it had paused them, the pause comes back, unless its time is over.' : '');
         if (!confirm(ask)) return;
         var res = await rpc('staff_report_resolve', { p_id: r.id, p_action: action, p_note: n || null });
         if (res && res.ok === false) {
@@ -1139,7 +1205,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
           delete drafts[r.id];
           toast(action === 'reopen' ? 'Reopened.'
             : card ? (action === 'dismiss' ? 'The card is closed.' : 'Recorded.')
-            : (action === 'dismiss' ? 'Dismissed.' : 'Recorded: it broke the rules.')
+            : (action === 'dismiss' ? 'Dismissed.' + pauseAfter(res) : 'Recorded: it broke the rules.')
               + (res && res.closed_decisions ? ' The safety decision waiting on it is closed too.' : ''));
         }
         load();
@@ -1174,7 +1240,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         decisions.forEach(function (d) {
           rec.appendChild(el('div', { class: 'muted', text: '· ' + d.rule + ' — ' + d.action + ' · ' + d.priority + ' · ' + when(d.at)
             + (d.reviewed ? ' · reviewed' + (d.outcome ? ': ' + d.outcome : '') : ' · not reviewed')
-            + (d.action !== 'none' && !d.reviewed ? ' (this one put something on the account; closing the report does not lift it)' : '') }));
+            + (d.action !== 'none' && !d.reviewed ? ' (this one put something on the account' + (pause ? '' : '; closing the report does not lift it') + ')' : '') }));
         });
       }
       rec.appendChild(el('pre', { text: JSON.stringify(r, null, 2) }));
