@@ -455,6 +455,20 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
     ['abusive_language', 'Abusive language (minor → strike)'],
     ['abusive_tone', 'Abusive behaviour (minor → strike)'],
   ];
+  /* "Their phone said under 18, until 30 March 2027" (CallMe 0280), so that staff can answer somebody who asks why
+     the selfie check isn't open. The server answers with a date only while it counts, for this one account. Nothing
+     before 0280, and nothing is said when there is nothing to say. */
+  var phoneAgeMissing = false;
+  async function phoneAgeLine(userId, line) {
+    if (phoneAgeMissing) return;
+    var res = await sb.rpc('staff_phone_age_until', { p_user: userId });
+    if (res.error) {
+      if (missingFn(res.error)) phoneAgeMissing = true;
+      else toast('Could not ask what their phone said: ' + res.error.message);
+      return;
+    }
+    if (res.data) line.textContent = 'Their phone said under 18, until ' + new Date(res.data).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
   async function viewPeople(root, opts) {
     var q = el('input', { type: 'search', placeholder: 'Email, name or account id', style: 'flex:1;min-width:240px' });
     var go = el('button', { class: 'btn primary', text: 'Find' });
@@ -471,6 +485,8 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
         var cat = el('select', {}, CATEGORIES.map(function (c) { return el('option', { value: c[0], text: c[1] }); }));
         var days = el('input', { type: 'number', min: '1', max: '365', placeholder: 'Days (optional)', style: 'width:150px' });
         var statement = el('textarea', { placeholder: 'What they will read on their letter: what happened, in plain words.' });
+        var phoneAge = el('div');
+        phoneAgeLine(u.user_id, phoneAge);
         list.appendChild(el('div', { class: 'card' }, [
           el('div', { class: 'row spread' }, [
             el('h3', { text: (u.display_name || '(no name)') + ' · ' + (u.email || '') }),
@@ -481,6 +497,7 @@ nav.tabs button.late{border-color:var(--deep);box-shadow:inset 0 -3px 0 var(--de
             ]),
           ]),
           el('div', { class: 'muted', text: 'Account ' + u.user_id + ' · joined ' + when(u.created_at) }),
+          phoneAge,
           el('details', {}, [el('summary', { text: 'Take action on this account' }),
             el('label', { text: 'Rule broken' }), cat,
             el('label', { text: 'Length' }), days,
